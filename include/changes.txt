@@ -15,9 +15,12 @@ New Features and Enhancements
   provided by C++17.
 
 * Added the TestCArchive unit test.
+  This program tests the features of the CArchive class.
 
 * Removed the CWebBrowser class.
-  It is obsolete and no longer fit for purpose.
+  CWebBrowser was based on the IWebBrowser2 interface, a legacy COM interface
+  tied to Internet Explorer. Microsoft flags Internet Explorer as no longer
+  supported. It is obsolete and no longer fit for purpose.
 
 Changes in detail
 -----------------

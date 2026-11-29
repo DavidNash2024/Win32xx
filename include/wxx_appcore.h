@@ -785,9 +785,6 @@ namespace Win32xx
     inline CString CWinApp::MsgAppThread() const
     { return _T("Failed to create thread."); }
 
-    inline CString CWinApp::MsgAppThreadEnd() const
-    { return _T("The thread failed to terminate normally."); }
-
     inline CString CWinApp::MsgCriticalSection() const
     { return _T("Failed to create critical section."); }
 
@@ -799,13 +796,6 @@ namespace Win32xx
 
     inline CString CWinApp::MsgMtxSemaphore() const
     { return _T("Unable to create semaphore."); }
-
-    // Winsock Messages.
-    inline CString CWinApp::MsgSocWSAStartup() const
-    { return _T("WSAStartup failed."); }
-
-    inline CString CWinApp::MsgSocWS2Dll() const
-    { return _T("Failed to load WS2_2.dll."); }
 
     // Window creation Messages.
     inline CString CWinApp::MsgWndCreate() const

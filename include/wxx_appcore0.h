@@ -275,16 +275,11 @@ namespace Win32xx
 
         // Thread and Semaphore Messages.
         virtual CString MsgAppThread() const;
-        virtual CString MsgAppThreadEnd() const;
         virtual CString MsgCriticalSection() const;
         virtual CString MsgMtxEvent() const;
         virtual CString MsgMtxMutex() const;
         virtual CString MsgMtxSemaphore() const;
         virtual CString MsgWndGlobalLock() const;
-
-        // Winsock Messages.
-        virtual CString MsgSocWSAStartup() const;
-        virtual CString MsgSocWS2Dll() const;
 
         // Window Creation Messages.
         virtual CString MsgWndCreate() const;

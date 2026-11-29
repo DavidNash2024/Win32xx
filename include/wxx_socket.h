@@ -201,7 +201,7 @@ namespace Win32xx
             // first socket.
             WSADATA wsaData;
             if (::WSAStartup(MAKEWORD(2, 2), &wsaData) != 0)
-                throw CNotSupportedException(GetApp()->MsgSocWSAStartup());
+                throw CNotSupportedException(_T("WSAStartup failed."));
         }
     }
 
@@ -677,7 +677,7 @@ namespace Win32xx
 
             DWORD result = ::WaitForSingleObject(*m_threadPtr, INFINITE);
             if (result != WAIT_OBJECT_0)
-                throw CWinException(GetApp()->MsgAppThreadEnd());
+                throw CWinException(_T("The thread failed to terminate normally."));
 
             // Destroy the worker thread object; its destructor will close the handle.
             m_threadPtr.reset();
