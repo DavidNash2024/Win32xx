@@ -83,15 +83,15 @@ void CMainFrame::DetermineEncoding(CFile& file)
         try
         {
             file.SeekToBegin();
-            DWORD testlen = std::min(1024, static_cast<int>(fileLength));
+            DWORD testlen = static_cast<DWORD>(std::min<ULONGLONG>(1024, fileLength));
             std::vector<byte> buffer(testlen);
             file.Read(buffer.data(), testlen);
 
-            // look UTF Byte Order Mark (BOM)
+            // Check for UTF Byte Order Mark (BOM).
             if (buffer[0] == 0xef && buffer[1] == 0xbb && buffer[2] == 0xbf)
-                    encoding = UTF8;
+                encoding = UTF8;
 
-            // check for UTF-16 LE with Byte Order Mark (BOM)
+            // Check for UTF-16 LE with Byte Order Mark (BOM).
             int tests = IS_TEXT_UNICODE_SIGNATURE;
             int textLength = static_cast<int>(testlen);
             if (::IsTextUnicode(buffer.data(), textLength, &tests) != 0)
@@ -123,7 +123,7 @@ int CMainFrame::GetTextPartWidth(LPCWSTR text) const
 }
 
 // The stream in callback function. Reads from the file.
-DWORD CALLBACK CMainFrame::MyStreamInCallback(DWORD_PTR cookie, LPBYTE pBuffer, LONG cb, LONG *pcb)
+DWORD CALLBACK CMainFrame::MyStreamInCallback(DWORD_PTR cookie, LPBYTE pBuffer, LONG cb, LONG* pcb)
 {
     HANDLE file = reinterpret_cast<HANDLE>(cookie);
     LPDWORD bytesRead = reinterpret_cast<LPDWORD>(pcb);
@@ -136,7 +136,7 @@ DWORD CALLBACK CMainFrame::MyStreamInCallback(DWORD_PTR cookie, LPBYTE pBuffer, 
 }
 
 // The stream out callback function. Writes to the file.
-DWORD CALLBACK CMainFrame::MyStreamOutCallback(DWORD_PTR cookie, LPBYTE pBuffer, LONG cb, LONG *pcb)
+DWORD CALLBACK CMainFrame::MyStreamOutCallback(DWORD_PTR cookie, LPBYTE pBuffer, LONG cb, LONG* pcb)
 {
     HANDLE file = reinterpret_cast<HANDLE>(cookie);
     LPDWORD bytesWritten = reinterpret_cast<LPDWORD>(pcb);
@@ -595,7 +595,14 @@ void CMainFrame::OnInitialUpdate()
     std::vector<CString> args = GetCommandLineArgs();
     // The second argument (if any) contains our file name.
     if (args.size() > 1)
-        ReadFile(args[1]);
+    {
+        if (ReadFile(args[1]))
+        {
+            SetPathName(args[1]);
+            AddMRUEntry(args[1]);
+            SetWindowTitle();
+        }
+    }
 }
 
 // Updates menu items before they are displayed.
@@ -815,18 +822,16 @@ BOOL CMainFrame::ReadFile(LPCWSTR fileName)
 {
     try
     {
-        // Open the file for reading
+        // Open the file for reading.
         CFile file;
         file.Open(fileName, OPEN_EXISTING | CFile::modeRead);
 
         // Restrict the file size to something a richedit control can handle.
         ULONGLONG fileLength = file.GetLength();
-        if (fileLength > 100000000)
-        {
+        if (fileLength > 100'000'000)
             throw CFileException(fileName, L"File is too large!");
-        }
 
-        // Use RFT mode if the file has an rtf extension
+        // Use RTF mode if the file has an rtf extension.
         CString ext = file.GetFileNameExt();
         ext.MakeLower();
         if (ext == L"rtf")
@@ -834,28 +839,26 @@ BOOL CMainFrame::ReadFile(LPCWSTR fileName)
         else
             OnFileNewPlain();
 
-        // set the EDITSTREAM mode
+        // Set the EDITSTREAM mode.
         int stream_mode = m_isRTF? SF_RTF : SF_TEXT;
-        // try to determine the file encoding: Note that ANSI and UTF-8 are
-        // handled by default, and only UTF-16 LE is accommodated by RichEdit.
+
         DetermineEncoding(file);
         if (m_encoding == UTF16LE)
+        {
             stream_mode |= SF_UNICODE;
-
-        // Skip the BOM for UTF16LE encoding
-        if (m_encoding == UTF16LE)
             file.Seek(2, FILE_BEGIN);
+        }
 
-        // Skip the BOM for UTF8 encoding
+        // Skip the BOM for UTF-8 encoding in RTF mode.
         if ((m_encoding == UTF8) && m_isRTF)
             file.Seek(3, FILE_BEGIN);
 
-        EDITSTREAM es;
+        EDITSTREAM es{};
         es.dwCookie = reinterpret_cast<DWORD_PTR>(file.GetHandle());
         es.pfnCallback = MyStreamInCallback;
         m_richView.StreamIn(stream_mode, es);
 
-        //Clear the modified text flag
+        // Clear the modified text flag.
         m_richView.SetModify(FALSE);
 
         SetStatusIndicators();
@@ -1080,16 +1083,16 @@ BOOL CMainFrame::WriteFile(LPCWSTR szFileName)
 {
     try
     {
-        // Open the file for writing
+        // Open the file for writing.
         CFile file;
         file.Open(szFileName, CREATE_ALWAYS);
 
-        // Use Rich Text mode if the file has an rtf extension
+        // Use Rich Text mode if the file has an rtf extension.
         CString ext = file.GetFileNameExt();
         ext.MakeLower();
         m_isRTF = (ext == L"rtf");
 
-        // set the EDITSTREAM mode
+        // Set the EDITSTREAM mode.
         int stream_mode = m_isRTF ? SF_RTF : SF_TEXT;
 
         if (m_encoding == UTF16LE)
@@ -1098,35 +1101,37 @@ BOOL CMainFrame::WriteFile(LPCWSTR szFileName)
         if (m_encoding == UTF8)
             stream_mode |= (CP_UTF8 << 16) | SF_USECODEPAGE;
 
-        // Write the BOM for UTF16LE_BOM encoding.
+        // Write the BOM for UTF-16LE encoding.
         if (m_encoding == UTF16LE)
         {
-            byte buffer[2] = { 0xff, 0xfe };
-            file.Write(buffer, 2);
+            const unsigned char bom[2] = { 0xff, 0xfe };
+            file.Write(bom, 2);
         }
 
         // Write the BOM for UTF encoding
         if (m_encoding == UTF8)
         {
-            byte buffer[3] = { 0xef, 0xbb, 0xbf };
-            file.Write(buffer, 3);
+            const unsigned char bom[3] = { 0xef, 0xbb, 0xbf };
+            file.Write(bom, 3);
         }
 
-        EDITSTREAM es;
+        EDITSTREAM es{};
         es.dwCookie = reinterpret_cast<DWORD_PTR>(file.GetHandle());
         es.dwError = 0;
         es.pfnCallback = MyStreamOutCallback;
         m_richView.StreamOut(stream_mode, es);
 
-        //Clear the modified text flag
+        // Clear the modified text flag.
         m_richView.SetModify(FALSE);
     }
 
-    catch (const CFileException&)
+    catch (const CFileException& e)
     {
         CString str = L"Failed to write:  ";
         str += szFileName;
-        ::MessageBox(nullptr, str, L"Warning", MB_ICONWARNING);
+        str += "\n";
+        str += e.GetText();
+        ::MessageBox(nullptr, str, AtoW(e.what()), MB_ICONWARNING);
         return FALSE;
     }
 

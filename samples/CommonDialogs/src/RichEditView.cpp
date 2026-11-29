@@ -81,7 +81,7 @@ void CRichEditView::SetWrapping(int wrap)
 BOOL CRichEditView::StreamInFile(const CFile& file)
 {
     UINT format = SF_TEXT;
-    EDITSTREAM es;
+    EDITSTREAM es{};
     es.dwCookie = reinterpret_cast<DWORD_PTR>(file.GetHandle());
     es.pfnCallback = StreamInCallback;
     StreamIn(format, es);
@@ -95,7 +95,7 @@ BOOL CRichEditView::StreamInFile(const CFile& file)
 BOOL CRichEditView::StreamOutFile(const CFile& file)
 {
     UINT format = SF_TEXT;
-    EDITSTREAM es;
+    EDITSTREAM es{};
     es.dwCookie = reinterpret_cast<DWORD_PTR>(file.GetHandle());
     es.dwError = 0;
     es.pfnCallback = StreamOutCallback;

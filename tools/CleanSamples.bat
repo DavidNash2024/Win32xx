@@ -19,7 +19,7 @@ FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\ipch"
 FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\GNU64"
 FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\.sarif
 FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\.vs
-FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\Embarcadero"
+FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\C++ Builder"
 FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\__astcache"
 FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\__recovery"
 FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\%%f"

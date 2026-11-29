@@ -49,11 +49,11 @@ private:
     std::map<size_t,std::unique_ptr<Tab>> m_tabs;
     size_t m_activeTabId = 0;
 
-    EventRegistrationToken m_controlsUIMessageBrokerToken = {};  // Token for the UI message handler in controls WebView
-    EventRegistrationToken m_controlsZoomToken = {};
-    EventRegistrationToken m_optionsUIMessageBrokerToken = {};  // Token for the UI message handler in options WebView
-    EventRegistrationToken m_optionsZoomToken = {};
-    EventRegistrationToken m_lostOptionsFocus = {};  // Token for the lost focus handler in options WebView
+    EventRegistrationToken m_controlsUIMessageBrokerToken{};  // Token for the UI message handler in controls WebView
+    EventRegistrationToken m_controlsZoomToken{};
+    EventRegistrationToken m_optionsUIMessageBrokerToken{};  // Token for the UI message handler in options WebView
+    EventRegistrationToken m_optionsZoomToken{};
+    EventRegistrationToken m_lostOptionsFocus{};  // Token for the lost focus handler in options WebView
     Microsoft::WRL::ComPtr<ICoreWebView2WebMessageReceivedEventHandler> m_uiMessageBroker;
 
     HRESULT InitUIWebViews();

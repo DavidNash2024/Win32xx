@@ -289,7 +289,7 @@ void CMainFrame::FillImageData(const CString& source, std::vector<BYTE>& dest)
             IStream* stream = SHCreateMemStream(nullptr, 0);
             if (stream)
             {
-                CLSID gifClsid = {};
+                CLSID gifClsid{};
                 GetEncoderClsid(L"image/gif", &gifClsid);
                 if (Gdiplus::Ok == img->Save(stream, &gifClsid, nullptr))
                 {

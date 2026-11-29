@@ -185,7 +185,7 @@ BOOL CRichView::ReadFile(LPCWSTR filePath)
         CFile file;
         file.Open(filePath, OPEN_EXISTING | CFile::modeRead);
         SetDocName(filePath);
-        EDITSTREAM es;
+        EDITSTREAM es{};
         es.dwCookie = (DWORD_PTR) file.GetHandle();
         es.pfnCallback = RVStreamInCallback;
         StreamIn(SF_TEXT, es);
@@ -262,7 +262,7 @@ BOOL CRichView::WriteFile(LPCWSTR filePath)
         file.Open(filePath, CREATE_ALWAYS);
 
         // Stream the contents to the file via its handle.
-        EDITSTREAM es;
+        EDITSTREAM es{};
         es.dwCookie = reinterpret_cast<DWORD_PTR>(file.GetHandle());
         es.dwError  = 0;
         es.pfnCallback = RVStreamOutCallback;

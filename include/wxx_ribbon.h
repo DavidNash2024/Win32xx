@@ -535,7 +535,7 @@ namespace Win32xx
 
         for (const CString& fileName : fileNames)
         {
-            WCHAR curFileName[MAX_PATH] = {};
+            WCHAR curFileName[MAX_PATH]{};
             StrCopyW(curFileName, TtoW(fileName), MAX_PATH);
 
             m_recentFiles.push_back(Microsoft::WRL::Make<CRecentFiles>(curFileName));
@@ -592,7 +592,7 @@ namespace Win32xx
     template <class T>
     inline CRibbonFrameT<T>::CRecentFiles::CRecentFiles(PWSTR fullPath)
     {
-        SHFILEINFOW sfi = {};
+        SHFILEINFOW sfi{};
         DWORD_PTR ptr = 0;
         m_fullPath[0] = L'\0';
         m_displayName[0] = L'\0';

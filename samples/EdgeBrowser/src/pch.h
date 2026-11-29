@@ -37,6 +37,7 @@
 #include <wxx_dockframe.h>      // Add CDockFrame, CMDIDockFrame
 #include <wxx_docking.h>        // Add CDocker, CDockContainer
 #include <wxx_exception.h>      // Add CException, CFileException, CNotSupportedException, CResourceException, CUserException, CWinException
+#include <wxx_file.h>           // Add CFile
 #include <wxx_filefind.h>       // Add CFileFind
 #include <wxx_folderdialog.h>   // Add CFolderDialog
 #include <wxx_frame.h>          // Add CFrame

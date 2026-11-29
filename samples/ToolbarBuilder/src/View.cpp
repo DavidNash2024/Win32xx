@@ -62,7 +62,7 @@ CBitmap CView::GetBitmapFromImageList() const
 {
     // Retrieves the IMAGEINFO struct from the image list.
     // The IMAGEINFO's hbmImage member holds the vertical bitmap.
-    IMAGEINFO info = {};
+    IMAGEINFO info{};
     m_toolbarImages.GetImageInfo(0, &info);
     CMemDC dcHorizontal(nullptr);
 
@@ -86,7 +86,7 @@ CBitmap CView::GetBitmapFromImageList() const
         int imageCount = m_toolbarImages.GetImageCount();
         int cx = m_toolbarImages.GetIconSize().cx;
         int cy = m_toolbarImages.GetIconSize().cy;
-        BITMAP bm = {};
+        BITMAP bm{};
         bm.bmWidth = cx * imageCount;
         bm.bmHeight = cy;
         bm.bmBitsPixel = pbmi->bmiHeader.biBitCount;

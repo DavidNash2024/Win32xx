@@ -20,14 +20,14 @@
 bool CDXView::CreatePipelineState()
 {
     // Define and configure the Root Signature parameters.
-    D3D12_ROOT_PARAMETER root_parameters[1] = {};
+    D3D12_ROOT_PARAMETER root_parameters[1]{};
     root_parameters[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;
     root_parameters[0].Constants.Num32BitValues = 1;
     root_parameters[0].Constants.ShaderRegister = 0;
     root_parameters[0].Constants.RegisterSpace = 0;
     root_parameters[0].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;
 
-    D3D12_ROOT_SIGNATURE_DESC root_signature_desc = {};
+    D3D12_ROOT_SIGNATURE_DESC root_signature_desc{};
     root_signature_desc.NumParameters = _countof(root_parameters);
     root_signature_desc.pParameters = root_parameters;
     root_signature_desc.NumStaticSamplers = 0;
@@ -82,7 +82,7 @@ bool CDXView::CreatePipelineState()
     }
 
     // Populate and configure the Pipeline State Description (PSO).
-    D3D12_GRAPHICS_PIPELINE_STATE_DESC pso_desc = {};
+    D3D12_GRAPHICS_PIPELINE_STATE_DESC pso_desc{};
     pso_desc.pRootSignature = m_rootSignature.Get();
     pso_desc.VS.pShaderBytecode = vertex_shader->GetBufferPointer();
     pso_desc.VS.BytecodeLength = vertex_shader->GetBufferSize();
@@ -122,7 +122,7 @@ bool CDXView::InitDevice()
     if (FAILED(hr)) return false;
 
     // Create the command queue.
-    D3D12_COMMAND_QUEUE_DESC queue_desc = {};
+    D3D12_COMMAND_QUEUE_DESC queue_desc{};
     queue_desc.Type = D3D12_COMMAND_LIST_TYPE_DIRECT;
     queue_desc.Flags = D3D12_COMMAND_QUEUE_FLAG_NONE;
     hr = m_device->CreateCommandQueue(&queue_desc, IID_PPV_ARGS(&m_commandQueue));
@@ -148,7 +148,7 @@ bool CDXView::InitDevice()
     if (FAILED(hr)) return false;
 
     // Configure and create the Swap Chain.
-    DXGI_SWAP_CHAIN_DESC swap_chain_desc = {};
+    DXGI_SWAP_CHAIN_DESC swap_chain_desc{};
     swap_chain_desc.BufferCount = 2;
     swap_chain_desc.BufferDesc.Width = m_width;
     swap_chain_desc.BufferDesc.Height = m_height;
@@ -168,7 +168,7 @@ bool CDXView::InitDevice()
     if (FAILED(hr)) return false;
 
     // Allocate a descriptor heap to hold Render Target Views (RTV).
-    D3D12_DESCRIPTOR_HEAP_DESC rtv_heap_desc = {};
+    D3D12_DESCRIPTOR_HEAP_DESC rtv_heap_desc{};
     rtv_heap_desc.NumDescriptors = 2;
     rtv_heap_desc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_RTV;
     hr = m_device->CreateDescriptorHeap(&rtv_heap_desc, IID_PPV_ARGS(&m_rtvHeap));
@@ -275,7 +275,7 @@ void CDXView::Render()
     UINT backBufferIndex = m_swapChain->GetCurrentBackBufferIndex();
 
     // Transition back buffer from PRESENT state to RENDER_TARGET state.
-    D3D12_RESOURCE_BARRIER barrier = {};
+    D3D12_RESOURCE_BARRIER barrier{};
     barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
     barrier.Flags = D3D12_RESOURCE_BARRIER_FLAG_NONE;
     barrier.Transition.pResource = m_renderTargets[backBufferIndex].Get();
@@ -415,7 +415,7 @@ void set_blend_state(D3D12_BLEND_DESC& blend_desc)
     blend_desc.AlphaToCoverageEnable = FALSE;
     blend_desc.IndependentBlendEnable = FALSE;
 
-    D3D12_RENDER_TARGET_BLEND_DESC default_render_target_blend_desc = {};
+    D3D12_RENDER_TARGET_BLEND_DESC default_render_target_blend_desc{};
     default_render_target_blend_desc.BlendEnable = FALSE;
     default_render_target_blend_desc.LogicOpEnable = FALSE;
     default_render_target_blend_desc.SrcBlend = D3D12_BLEND_ONE;

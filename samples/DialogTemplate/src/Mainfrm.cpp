@@ -635,7 +635,7 @@ BOOL CMainFrame::WriteFile(LPCWSTR szFileName)
         CFile file;
         file.Open(szFileName, CREATE_ALWAYS);
 
-        EDITSTREAM es;
+        EDITSTREAM es{};
         es.dwCookie = reinterpret_cast<DWORD_PTR>(file.GetHandle());
         es.dwError = 0;
         es.pfnCallback = MyStreamOutCallback;

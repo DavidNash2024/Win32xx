@@ -137,7 +137,7 @@ void CImageView::QuickPrint(LPCWSTR docName)
     try
     {
         // Create a DOCINFO structure.
-        DOCINFO di = {};
+        DOCINFO di{};
         di.cbSize = sizeof(DOCINFO);
         di.lpszDocName = docName;
 

@@ -499,10 +499,10 @@ BOOL CMainFrame::OnOptionsBackground()
 BOOL CMainFrame::OnOptionsFont()
 {
     // Retrieve the current character format.
-    CHARFORMAT cf = {};
+    CHARFORMAT cf{};
     cf.cbSize = sizeof(cf);
     cf.dwMask = CFM_COLOR | CFM_FACE | CFM_EFFECTS | CFM_BOLD | CFM_ITALIC | CFM_SIZE | CFM_UNDERLINE;
-    char faceName[LF_FACESIZE] = {};
+    char faceName[LF_FACESIZE]{};
     m_view.StyleGetFont(STYLE_DEFAULT, faceName);
     StrCopy(cf.szFaceName, AtoW(faceName), LF_FACESIZE);
     cf.yHeight = m_view.StyleGetSize(STYLE_DEFAULT) * 20;

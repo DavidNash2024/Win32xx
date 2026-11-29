@@ -235,7 +235,7 @@ namespace Win32xx
     // Refer to bind in the Windows API documentation for additional information.
     inline int CSocket::Bind(LPCTSTR addr, UINT port) const
     {
-        ADDRINFOT hints = {};
+        ADDRINFOT hints{};
         hints.ai_family = AF_UNSPEC;
         hints.ai_socktype = 0;
         hints.ai_flags = AI_NUMERICHOST | AI_PASSIVE;
@@ -275,7 +275,7 @@ namespace Win32xx
     // Refer to connect in the Windows API documentation for additional information.
     inline int CSocket::Connect(LPCTSTR addr, UINT port) const
     {
-        ADDRINFOT hints = {};
+        ADDRINFOT hints{};
         hints.ai_family = AF_UNSPEC;
         hints.ai_socktype = SOCK_STREAM;
         hints.ai_flags = AI_NUMERICHOST;
@@ -374,7 +374,7 @@ namespace Win32xx
         SOCKET localSocket = pSocket->GetSocket();
         if (localSocket == INVALID_SOCKET) return 0;
 
-        WSAEVENT allEvents[2] = {};
+        WSAEVENT allEvents[2]{};
         allEvents[0] = ::WSACreateEvent();
         allEvents[1] = pSocket->m_stopRequest.GetHandle();
 
@@ -608,7 +608,7 @@ namespace Win32xx
     inline int CSocket::SendTo(const char* send, int len, int flags,
         LPCTSTR addr, UINT port) const
     {
-        ADDRINFOT hints = {};
+        ADDRINFOT hints{};
         hints.ai_family = AF_UNSPEC;     // Automatically support both IPv4 and IPv6
         hints.ai_socktype = SOCK_DGRAM;  // Default for SendTo/UDP typologies
         hints.ai_flags = AI_NUMERICHOST;

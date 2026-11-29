@@ -60,8 +60,8 @@ BOOL CMainMDIFrame::OnFileSave()
 BOOL CMainMDIFrame::OnFilePrint()
 {
     // Bring up a dialog to choose the printer
-    PRINTDLG pd = {};
-    pd.lStructSize = sizeof( pd );
+    PRINTDLG pd{};
+    pd.lStructSize = sizeof(pd);
     pd.Flags = PD_RETURNDC;
     pd.hwndOwner = GetHwnd();
 

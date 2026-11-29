@@ -36,7 +36,7 @@ void CMyCombo::RestoreItems() const
 {
     for (const auto& item : m_items)
     {
-        COMBOBOXEXITEM comboItem = {};
+        COMBOBOXEXITEM comboItem{};
         comboItem.mask = CBEIF_TEXT;
         comboItem.pszText = const_cast<LPWSTR>(item.c_str());
         InsertItem(comboItem);

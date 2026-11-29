@@ -89,7 +89,7 @@ private:
     DirectX::XMFLOAT4X4 m_view = m_world;
     DirectX::XMFLOAT4X4 m_projection = m_world;
 
-    LARGE_INTEGER m_frequency = {};
-    LARGE_INTEGER m_lastTime = {};
+    LARGE_INTEGER m_frequency{};
+    LARGE_INTEGER m_lastTime{};
     float m_rotationAngle = 0.0f;
 };

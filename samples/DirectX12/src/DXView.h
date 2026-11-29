@@ -47,7 +47,7 @@ private:
     // Swap chain & Render Targets (Converted to ComPtr)
     Microsoft::WRL::ComPtr<IDXGISwapChain3> m_swapChain = nullptr;
     Microsoft::WRL::ComPtr<ID3D12DescriptorHeap> m_rtvHeap = nullptr;
-    Microsoft::WRL::ComPtr<ID3D12Resource> m_renderTargets[2] = {};
+    Microsoft::WRL::ComPtr<ID3D12Resource> m_renderTargets[2]{};
     UINT m_rtvIncrementSize = 0;
 
     // Pipeline & Resources (Converted to ComPtr)

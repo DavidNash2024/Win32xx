@@ -57,7 +57,7 @@ void CMainFrame::AddStringToCombo(LPCWSTR str)
     if (index == CB_ERR)
     {
         // Add the string to the list box if it is not already there.
-        COMBOBOXEXITEM item = {};
+        COMBOBOXEXITEM item{};
         item.mask = CBEIF_TEXT;
         item.pszText = const_cast<LPWSTR>(str);
         m_combo.InsertItem(item);

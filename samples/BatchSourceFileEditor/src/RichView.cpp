@@ -212,7 +212,7 @@ void CRichView::QuickPrint(LPCTSTR docName)
     CDC printerDC = printDlg.GetPrinterDC();
 
     // Assign values to the FORMATRANGE struct
-    FORMATRANGE fr = {};
+    FORMATRANGE fr{};
     fr.hdc = printerDC;
     fr.hdcTarget = printerDC;
 
@@ -224,7 +224,7 @@ void CRichView::QuickPrint(LPCTSTR docName)
     fr.chrg.cpMax = -1;
 
     // Start print job.
-    DOCINFO di = {};
+    DOCINFO di{};
     di.cbSize = sizeof(DOCINFO);
     di.lpszDocName = docName;
     di.lpszOutput = nullptr;   // Do not print to file.

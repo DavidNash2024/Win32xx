@@ -79,7 +79,7 @@ LRESULT CDialogsTree::OnClickTreeItem(WPARAM, LPARAM lparam)
     ::ScreenToClient(hTreeView, &pt);
 
     // Retrieve the hit test info.
-    TVHITTESTINFO tvht = {};
+    TVHITTESTINFO tvht{};
     tvht.pt = pt;
     HTREEITEM hClickedItem = TreeView_HitTest(hTreeView, &tvht);
 

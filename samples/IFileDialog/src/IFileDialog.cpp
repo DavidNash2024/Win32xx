@@ -36,7 +36,7 @@ const COMDLG_FILTERSPEC c_rgSaveTypes[] =
 // Helper function to add a key and value to the specified property store.
 void AddPropertyToStore(IPropertyStore* pps, REFPROPERTYKEY key, LPCWSTR value)
 {
-    PROPVARIANT variant = {};
+    PROPVARIANT variant{};
     if (SUCCEEDED(InitPropVariantFromString(value, &variant)))
     {
         if (SUCCEEDED(pps->SetValue(key, variant)))
@@ -358,7 +358,7 @@ HRESULT SetDefaultValuesForProperties()
                         hr = PSCreateMemoryPropertyStore(IID_PPV_ARGS(&pps));
                         if (SUCCEEDED(hr))
                         {
-                            PROPVARIANT propvarValue = {};
+                            PROPVARIANT propvarValue{};
                             hr = InitPropVariantFromString(L"SampleKeywordsValue", &propvarValue);
                             if (SUCCEEDED(hr))
                             {
@@ -421,7 +421,7 @@ HRESULT WritePropertiesUsingHandlers()
     HRESULT hr = CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&pfsd));
     if (SUCCEEDED(hr))
     {
-        WCHAR szFullPathToTestFile[MAX_PATH] = {};
+        WCHAR szFullPathToTestFile[MAX_PATH]{};
 
         // For this exercise, let's just support only one file type to make things simpler.
         // Also, let's use the jpg format for sample purpose because the Windows ships with

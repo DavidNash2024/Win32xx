@@ -93,7 +93,7 @@ DWORD CDoc::RegQueryDWORDValue(CRegKey& key, LPCWSTR pName)
 
 SYSTEMTIME CDoc::RegQuerySYSTEMTIMEValue(CRegKey& key, LPCWSTR pName)
 {
-    SYSTEMTIME value = {};
+    SYSTEMTIME value{};
     ULONG size = sizeof(SYSTEMTIME);
     if (ERROR_SUCCESS != key.QueryBinaryValue(pName, &value, &size))
         ::GetLocalTime(&value);
