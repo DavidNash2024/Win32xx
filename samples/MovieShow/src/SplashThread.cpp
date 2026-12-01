@@ -26,7 +26,7 @@ CSplashThread::~CSplashThread()
 // Called when the thread is started by CreateThread.
 BOOL CSplashThread::InitInstance()
 {
-    m_splash.Create();
+    m_splash.Create(m_owner);
     m_splashCreated.SetEvent();
     return TRUE;
 }

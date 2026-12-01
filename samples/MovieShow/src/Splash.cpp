@@ -119,7 +119,7 @@ void CSplash::OnDraw(CDC& dc)
 void CSplash::PreCreate(CREATESTRUCT& cs)
 {
     cs.style = WS_POPUP;           // Initially hidden.
-    cs.dwExStyle = WS_EX_TOPMOST | WS_EX_NOACTIVATE; // Topmost and hidden from taskbar.
+    cs.dwExStyle = WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE; // Hidden from the taskbar and never activated.
 
     cs.cx = DpiScaleInt(256);
     cs.cy = DpiScaleInt(256);
@@ -154,8 +154,8 @@ void CSplash::ShowText(LPCWSTR text, CWnd* parent)
     int x = parentRect.left + (parentRect.Width()  - xImage) / 2;
     int y = parentRect.top  + (parentRect.Height() - yImage) / 2;
 
-    // Show the window on top without activating it.
-    SetWindowPos(HWND_TOPMOST, x, y, xImage, yImage, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+    // Show the owned window above its owner without activating it.
+    SetWindowPos(HWND_TOP, x, y, xImage, yImage, SWP_NOACTIVATE | SWP_SHOWWINDOW);
 
     UpdateWindow();
     Invalidate();

@@ -18,6 +18,7 @@ public:
     CSplashThread(const CSplashThread&) = delete;
     CSplashThread& operator=(const CSplashThread&) = delete;
 
+    void SetOwner(HWND owner) { m_owner = owner; }
     CSplash* GetSplash() { return &m_splash; }
     CEvent& GetSplashCreated() { return m_splashCreated; }
 
@@ -27,5 +28,6 @@ protected:
 private:
     CSplash m_splash;
     CEvent  m_splashCreated;
+    HWND    m_owner = nullptr;
 };
 

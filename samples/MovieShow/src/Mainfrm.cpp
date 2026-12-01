@@ -8,17 +8,10 @@
 #include "SearchDialog.h"
 #include "UserMessages.h"
 
-#if defined (_MSC_VER) && (_MSC_VER == 1900) // == VS2015
-#pragma warning (disable : 4458) // disable warning: declaration hides class member.
 using std::min;
 using std::max;
-#endif
 
 #include <gdiplus.h>
-
-#if defined(_MSC_VER) && (_MSC_VER == 1900)
-#pragma warning (default : 4458) // return warning to default.
-#endif
 
 #if defined (_MSC_VER) && (_MSC_VER >= 1400)
 #pragma warning ( push )
@@ -108,6 +101,7 @@ UINT WINAPI CMainFrame::AddFilesProc(void* pVoid)
 
     // Create splash thread for progress UI.
     CSplashThread splashThread;
+    splashThread.SetOwner(*pFrame);
     splashThread.CreateThread();
     CSplash* splash = splashThread.GetSplash();
 
@@ -558,26 +552,6 @@ void CMainFrame::FillTreeItems()
     GetViewTree().Expand(moviesItem, TVE_EXPAND);
 
     GetViewTree().SelectItem(libraryItem);
-}
-
-// Force the window to the foreground.
-void CMainFrame::ForceToForeground()
-{
-    BYTE keyState[256] = { 0 };
-    if (::GetKeyboardState(keyState))
-    {
-        if (!(keyState[VK_MENU] & 0x80))
-        {
-            // Simulate Alt Key down.
-            ::keybd_event(VK_MENU, 0, KEYEVENTF_EXTENDEDKEY | 0, 0);
-
-            ShowWindow(SW_SHOW);
-            SetForegroundWindow();
-
-            // Simulate Alt Key up.
-            ::keybd_event(VK_MENU, 0, KEYEVENTF_EXTENDEDKEY | KEYEVENTF_KEYUP, 0);
-        }
-    }
 }
 
 // Returns a vector of CString holding the box set names.
@@ -1068,7 +1042,8 @@ int CMainFrame::OnCreate(CREATESTRUCT& cs)
     // UseThemes(FALSE);             // Don't use themes.
     // UseToolBar(FALSE);            // Don't use a ToolBar.
 
-    // Create the splash screen.
+    // Create the splash screen owned by the main frame.
+    m_splashThread.SetOwner(*this);
     m_splashThread.CreateThread();
 
     // Call the base class function.
@@ -1179,7 +1154,6 @@ void CMainFrame::OnInitialUpdate()
     FillTreeItems();
     SetRedraw(TRUE);
     RedrawWindow();
-    ForceToForeground();
 }
 
 // Called when a menu is about to be displayed.

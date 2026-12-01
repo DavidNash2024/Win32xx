@@ -85,7 +85,6 @@ private:
     void FillListFromSearch();
     void FillListFromType(LPCWSTR videoType);
     void FillTreeItems();
-    void ForceToForeground();
     void LoadMovieInfoFromFile(const FoundFileInfo& ffi, MovieInfo& movie);
     void LoadMovies();
     void OnFilesLoaded();
