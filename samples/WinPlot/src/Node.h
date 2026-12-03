@@ -4,23 +4,14 @@
 
 #pragma once
 
-#include <iostream>
-
 namespace Calc
 {
 
-#if defined (_MSC_VER) && (_MSC_VER >= 1400)
-#pragma warning ( push )
-#pragma warning ( disable : 26812 )       // enum type is unscoped.
-#endif // (_MSC_VER) && (_MSC_VER >= 1400)
-
-
-    ///////////////////////////////////////////////////////////
-    // "Node" is the parent class of all nodes
-    // The member function "Calc" is a pure virtual function,
-    // This makes "Node" and abstract class, so no instances of
-    // can be made of this class.  Classes inherited from this
-    // must implement the Calc function.
+    ///////////////////////////////////////////////////////////////////////
+    // Node is the parent class of all nodes
+    // The member function Calc is a pure virtual function. This makes Node
+    // an abstract class, so no instances of can be made of this class.
+    // Classes inherited from this must implement the Calc function.
     class Node
     {
     public:
@@ -31,10 +22,11 @@ namespace Calc
         Node& operator=(const Node&) = delete;
     };
 
+    using NodePtr = std::unique_ptr<Node>;
 
-    /////////////////////////////////////////////////////
-    // A node type that holds a simple number, but not a
-    // variable or constant from the SymbolTable.
+    /////////////////////////////////////////////////////////////////////////
+    // A node type that holds a simple number, but not a variable or constant
+    // from the SymbolTable.
     class Node_Number : public Node
     {
     public:
@@ -47,37 +39,35 @@ namespace Calc
     };
 
 
-    ///////////////////////////////////////////////////////////
-    // A branch node has one or more leaf nodes.
-    // All leaves will have the same precedence, so a branch
-    // will combine add with subtract, or multiply with divide,
-    // but not add with multiply.
-    // Each leaf will in turn be either a branch node, a number
-    // node, a variable node or a function node.
+    ///////////////////////////////////////////////////////////////////////////
+    // A branch node has one or more leaf nodes. All leaves will have the same
+    // precedence, so a branch will combine add with subtract, or multiply with
+    // divide, but not add with multiply.
+    // Each leaf will in turn be either a branch node, a number node, a
+    // variable node or a function node.
     class Node_Branch : public Node
     {
     public:
-        Node_Branch(Node * pNode)
+        explicit Node_Branch(NodePtr node)
         {
-            // Branch is constructed with it's first leaf.
-            m_leaves.push_back(pNode);
-            m_tokens.push_back(tPlus);
+            // Branch is constructed with its first leaf.
+            m_leaves.push_back(std::move(node));
+            m_tokens.push_back(eToken::tPlus);
         }
-        virtual ~Node_Branch();
-        void AddLeaf(Node * pNode, eToken Token)
+        void AddLeaf(NodePtr node, eToken Token)
         {
-            m_leaves.push_back(pNode);
+            m_leaves.push_back(std::move(node));
             m_tokens.push_back(Token);
         }
         virtual double Calc() const;
 
     private:
-        std::vector<Node*>  m_leaves;
-        std::vector<eToken> m_tokens;
+        std::vector<NodePtr> m_leaves;
+        std::vector<eToken>  m_tokens;
     };
 
 
-    /////////////////////////////////////////
+    //////////////////////////////////////////
     // Retrieves values from the symbol table.
     class Node_Variable : public Node
     {
@@ -92,39 +82,33 @@ namespace Calc
     };
 
 
-    ///////////////////////////////////////////////////
+    ////////////////////////////////////////////////////
     // Assigns the value of an expression to a variable.
     class Node_Assign : public Node
     {
     public:
-        Node_Assign(Node* pNode, SymbolTable& symTab, const CString& symbol);
-        virtual ~Node_Assign();
+        Node_Assign(NodePtr node, SymbolTable& symTab, const CString& symbol);
         virtual double Calc() const;
 
     private:
-        Node* m_node;
+        NodePtr m_node;
         SymbolTable& m_symTab;
         CString m_symbol;
     };
 
 
     //////////////////////////////////////////////////////////////
-    // Calls a math function on the expression pointed to by pnode.
+    // Calls a math function on the expression pointed to by node.
     class Node_Function : public Node
     {
     public:
-        Node_Function(CString funName, Node* pnode);
-        virtual ~Node_Function();
+        Node_Function(CString funName, NodePtr node);
         virtual double Calc() const;
 
     private:
-        CString         m_funcName;
-        Node*           m_pNode;
+        CString m_funcName;
+        NodePtr m_pNode;
     };
-
-#if defined (_MSC_VER) && (_MSC_VER >= 1400)
-#pragma warning ( pop )  // ( disable : 26812 )    enum type is unscoped.
-#endif // (_MSC_VER) && (_MSC_VER >= 1400)
 
 }
 

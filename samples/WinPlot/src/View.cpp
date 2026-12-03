@@ -3,6 +3,7 @@
 //
 
 #include "pch.h"
+#include <cmath>
 #include "View.h"
 #include "FrameApp.h"
 #include "enums.h"
@@ -47,7 +48,7 @@ void CView::CalcPoints(double xmin, double xmax)
 
     // Find the first valid value.
     auto index = m_points.begin();
-    while (index != m_points.end() && (*index).status != st_OK)
+    while (index != m_points.end() && (*index).status != eStatus::st_OK)
         index++;
 
     // Find the maximum and minimum y values.
@@ -58,7 +59,7 @@ void CView::CalcPoints(double xmin, double xmax)
 
         for (auto it = index; it != m_points.end(); ++it)
         {
-            if ((*it).status == st_OK)
+            if ((*it).status == eStatus::st_OK)
             {
                 ymin = std::min(ymin, (*it).y);
                 ymax = std::max(ymax, (*it).y);
@@ -147,7 +148,7 @@ void CView::DrawLabel(CDC& dc)
 // Called when part or all of the window needs to be redrawn.
 void CView::OnDraw(CDC& dc)
 {
-    if (m_calc.Get_Status() != st_ERROR)
+    if (m_calc.Get_Status() != eStatus::st_ERROR)
     {
         CalcPoints(GetXMin(), GetXMax());
         DoPlot(dc);
@@ -291,21 +292,21 @@ void CView::PlotFunction(CDC& dc, double xnorm, double ynorm, double xoffset, do
 
     // Find the first valid value.
     size_t index = 0;
-    while ((m_points[index].status != st_OK) && (index < m_points.size() - 1))
+    while ((m_points[index].status != eStatus::st_OK) && (index < m_points.size() - 1))
         index++;
 
     // Draw the function.
     dc.MoveTo((int)(xnorm * (m_points[index].x - xoffset)), (int)(ynorm * (m_points[index].y - yoffset)));
     while (index < m_points.size())
     {
-        if (m_points[index].status == st_OK)
+        if (m_points[index].status == eStatus::st_OK)
         {
             dc.LineTo((int)(xnorm * (m_points[index].x - xoffset)), (int)(ynorm * (m_points[index].y - yoffset)));
             index++;
         }
         else
         {   // Skip plotting invalid points.
-            while ((index < m_points.size()) && (m_points[index].status != st_OK))
+            while ((index < m_points.size()) && (m_points[index].status != eStatus::st_OK))
                 index++;
 
             if (index < m_points.size())

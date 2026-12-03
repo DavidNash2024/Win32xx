@@ -4,12 +4,8 @@
 
 #include "pch.h"
 #include <cmath>
-#include <math.h>
-#include <vector>
-#include <map>
 #include "enums.h"
 #include "Table.h"
-#include "Node.h"
 
 namespace Calc
 {
@@ -94,7 +90,7 @@ namespace Calc
         return value;
     }
 
-    // Adds or modifies a symbol table entry
+    // Adds or modifies a symbol table entry.
     void SymbolTable::SetValue(const CString& symbol, double value)
     {
         auto it = m_symbolMap.find(symbol);

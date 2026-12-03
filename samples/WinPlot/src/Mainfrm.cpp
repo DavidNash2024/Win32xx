@@ -62,17 +62,19 @@ int CMainFrame::OnCreate(CREATESTRUCT& cs)
 
 BOOL CMainFrame::OnInputFunction()
 {
+    using namespace Calc;
+
     if (m_view.GetInput().DoModal(*this) == IDOK)
     {
         CString str = m_view.GetInput().GetFunction();
         m_view.GetCalc().Input(str);
         m_view.RedrawWindow();
 
-        if (m_view.GetCalc().Get_Status() == Calc::st_ERROR)
+        if (m_view.GetCalc().Get_Status() == eStatus::st_ERROR)
         {
             MessageBox(L"Invalid Function Input", L"Error", MB_ICONEXCLAMATION);
         }
-        else if (m_view.GetCalc().Get_Status() == Calc::st_OVERFLOW)
+        else if (m_view.GetCalc().Get_Status() == eStatus::st_OVERFLOW)
         {
             MessageBox(L"Overflow", L"Error", MB_ICONEXCLAMATION);
         }

@@ -9,7 +9,7 @@ namespace Calc
     // Declare a function pointer for the math functions.
     using PFun = double (*)(double);
 
-    enum eToken
+    enum class eToken
     {
         tNumber,
         tPlus,
@@ -26,7 +26,7 @@ namespace Calc
         tEnd
     };
 
-    enum eStatus
+    enum class eStatus
     {
         st_ERROR,
         st_OK,                  // Invalid sequence of numbers and operators

@@ -608,7 +608,7 @@ void CMainFrame::ReadFile(const CString& fileName)
     file.seekg(0, std::ios::beg); // Rewind to the beginning before reading
     if (!file.read(buffer.data(), fileSize))
         throw CFileException(fileName, L"Failed to read file contents");
-        
+
     file.close();
 
     // Estimate line count to minimize vector reallocations (approx 40 chars/line)
@@ -701,7 +701,7 @@ void CMainFrame::WriteFile(const CString& fileName)
 {
     std::ofstream file(fileName, std::ios::binary);
 
-    // Write each line of text to the file.     
+    // Write each line of text to the file.
     bool first = true;
     for (const auto& line : m_fileContents)
     {

@@ -744,7 +744,7 @@ namespace Win32xx
         *this >> chars;
         const ULONGLONG byteCount = isUnicode ?
             static_cast<size_t>(chars) * sizeof(WCHAR) : static_cast<size_t>(chars);
-        
+
         if (chars < 0 ||
             static_cast<size_t>(chars) > kMaxArchiveStringChars ||
             byteCount > GetRemainingBytes())

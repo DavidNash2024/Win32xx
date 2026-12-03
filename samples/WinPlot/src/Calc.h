@@ -13,12 +13,9 @@
 
 #pragma once
 
-#include <vector>
-#include <map>
-#include <math.h>
-
 #include "enums.h"
 #include "Table.h"
+#include "Node.h"
 
 // An Expression:
 //   - is any valid self-contained function
@@ -47,52 +44,52 @@
 
 namespace Calc
 {
-    class Node;
 
-    //////////////////////////////////////////////////////
-    // Calculator evaluates the expression supplied by the
-    // Input function.
+    //////////////////////////////////////////////////////////////////////
+    // Calculator evaluates the expression supplied by the Input function.
     class Calculator
     {
     public:
         Calculator(const CString& buffer = "0");
         ~Calculator();
 
-        void        Input(const CString& buffer);
-        double      Eval();
-        int         Get_Status() const;
-        void        SetVar(const CString& szVar, double Val);
+        void    Input(const CString& buffer);
+        double  Eval();
+        eStatus Get_Status() const;
+        void    SetVar(const CString& szVar, double Val);
 
     private:
-        bool IsOverflow(double value);
 
-        ////////////////////////////////////////////////////////////////////////
-        // A class used by the Calculator.  It loads m_buffer with the expression.
-        // It identifies the parts of the expression as tokens.
+        /////////////////////////////////////////////////////////////////////
+        // Parser is a nested class used by the Calculator.
+        // It loads m_buffer with the expression, and identifies the parts of
+        // the expression as tokens.
         class Parser
         {
         public:
             Parser(const CString& buffer = "0");
             virtual ~Parser();
+
             eToken  GetToken();
             bool    AcceptToken();
             void    Input(const CString& buffer);
-            const CString& GetAlphaName() const { return m_alphaName; };
-            double GetNumber() const { return m_number; };
+            const   CString& GetAlphaName() const { return m_alphaName; };
+            double  GetNumber() const { return m_number; };
 
         private:
-            CString         m_buffer;
-            int             m_index;
-            double          m_number;
-            CString         m_alphaName;
+            CString  m_buffer;
+            int      m_index;
+            double   m_number;
+            CString  m_alphaName;
         };
 
-        Node*       Expression();
-        Node*       Product();
-        Node*       Power();
-        Node*       Unit();
+        NodePtr Expression();
+        NodePtr Product();
+        NodePtr Power();
+        NodePtr Unit();
+        bool    IsOverflow(double value);
 
-        Node*       m_pTree;
+        NodePtr     m_tree;
         eStatus     m_status;
         SymbolTable m_symTab;
         Parser      m_parse;

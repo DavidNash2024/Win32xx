@@ -14,13 +14,13 @@ class CView : public CWnd
 public:
     struct PointData
     {
-        PointData(double x, double y, int status) : x(x), y(y), status(status)
+        PointData(double x, double y, Calc::eStatus status) : x(x), y(y), status(status)
         {}
-        PointData() : x(0), y(0), status(0) {}
+        PointData() : x(0), y(0), status(Calc::eStatus::st_ERROR) {}
 
         double x;
         double y;
-        int status;
+        Calc::eStatus status;
     };
 
     CView();

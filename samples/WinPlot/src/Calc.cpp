@@ -4,10 +4,6 @@
 
 #include "pch.h"
 #include <cmath>
-#include <float.h>
-#include <vector>
-#include <map>
-#include <cctype>
 #include "enums.h"
 #include "Table.h"
 #include "Node.h"
@@ -28,10 +24,6 @@ using namespace std;
 namespace Calc
 {
 
-#if defined (_MSC_VER) && (_MSC_VER >= 1400)
-#pragma warning ( push )
-#pragma warning ( disable : 26812 )       // enum type is unscoped.
-#endif // (_MSC_VER) && (_MSC_VER >= 1400)
 
     ////////////////////////////////////////
     // Calculator function definitions.
@@ -39,16 +31,12 @@ namespace Calc
 
     // Constructor.
     Calculator::Calculator(const CString& buffer)
-        : m_status(st_ERROR), m_parse(buffer)
+        : m_status(eStatus::st_ERROR), m_parse(buffer)
     {
-        m_pTree = nullptr;
     }
 
     // Destructor.
-    Calculator::~Calculator()
-    {
-        delete m_pTree; //deletes all nodes created
-    }
+    Calculator::~Calculator() = default;
 
     // Loads the calculator buffer, and checks for correct syntax.
     // Use Get_Status() to verify the expression syntax.
@@ -57,20 +45,18 @@ namespace Calc
         m_parse.Input(buffer);
 
         // Delete the old node tree
-        delete m_pTree;
-        m_pTree = nullptr;
+        m_tree.reset();
 
-        m_status = st_OK;
-        m_pTree = Expression();
+        m_status = eStatus::st_OK;
+        m_tree = Expression();
 
-        // Should be at the end of the buffer, otherwise the expression is invalid
+        // Should be at the end of the buffer, otherwise the expression is invalid.
         eToken Token = m_parse.GetToken();
-        if ((Token != tEnd) || (m_status == st_ERROR))
+        if ((Token != eToken::tEnd) || (m_status == eStatus::st_ERROR))
         {
-            m_status = st_ERROR;
+            m_status = eStatus::st_ERROR;
             // delete the invalid tree if it exists
-            delete m_pTree;
-            m_pTree = nullptr;
+            m_tree.reset();
         }
     }
 
@@ -80,7 +66,7 @@ namespace Calc
     // 0 = Syntax Error in Expression
     // 1 = OK
     // 2 = Expression valid, but calculation produced overflow
-    int Calculator::Get_Status() const
+    eStatus Calculator::Get_Status() const
     {
         return m_status;
     }
@@ -93,129 +79,126 @@ namespace Calc
     {
         double RetValue = 0;
 
-        if (m_status != st_ERROR)
+        if (m_status != eStatus::st_ERROR)
         {
-            RetValue = m_pTree->Calc(); //calculate the value
+            RetValue = m_tree->Calc(); //calculate the value
             if (IsOverflow(RetValue))
             {
-                m_status = st_OVERFLOW;
+                m_status = eStatus::st_OVERFLOW;
             }
             else
-                m_status = st_OK;
+                m_status = eStatus::st_OK;
         }
         return RetValue;
     }
 
     // Builds the expression from branch nodes which are added or subtracted.
     // x-y+z is evaluated as:  (x-y) + z.
-    Node* Calculator::Expression()
+    NodePtr Calculator::Expression()
     {
-        Node* pnode = Product();
+        NodePtr node = Product();
         eToken Token = m_parse.GetToken();
-        if (Token == tPlus || Token == tMinus)
+        if (Token == eToken::tPlus || Token == eToken::tMinus)
         {
             // Create a BranchNode to hold one or more products.
             // {Product} +- {Product} +- {Product} ....
             // Products can be: Units or Powers or Products
-            Node_Branch * pBranchNode = new Node_Branch(pnode);
+            auto branch = std::make_unique<Node_Branch>(std::move(node));
             do
             {
                 m_parse.AcceptToken();
-                Node * pNew = Product();
-                pBranchNode->AddLeaf(pNew, Token);
+                branch->AddLeaf(Product(), Token);
                 Token = m_parse.GetToken();
-            } while (Token == tPlus || Token == tMinus);
-            pnode = pBranchNode;
+            } while (Token == eToken::tPlus || Token == eToken::tMinus);
+            node = std::move(branch);
         }
-        return pnode;
+        return node;
     }
 
     // Builds the expression from branch nodes which are multiplied or divided.
     // x/y/z  is evaluated as (x / y)/z
-    Node* Calculator::Product()
+    NodePtr Calculator::Product()
     {
         // x/y/z  is evaluated as (x / y)/z
-        Node* pnode = Power();
+        NodePtr node = Power();
         eToken Token = m_parse.GetToken();
-        if (Token == tMultiply || Token == tDivide)
+        if (Token == eToken::tMultiply || Token == eToken::tDivide)
         {
-            // Create a BranchNode to hold one or more powers
+            // Create a BranchNode to hold one or more powers.
             // {Power} */ {Power} */ {Power} ...
             // Powers can be:  Units or Powers
-            Node_Branch * pBranchNode = new Node_Branch(pnode);
+            auto branch = std::make_unique<Node_Branch>(std::move(node));
             do
             {
                 m_parse.AcceptToken();
-                Node * pNew = Power();
-                pBranchNode->AddLeaf(pNew, Token);
+                branch->AddLeaf(Power(), Token);
                 Token = m_parse.GetToken();
-            } while (Token == tMultiply || Token == tDivide);
-            pnode = pBranchNode;
+            } while (Token == eToken::tMultiply || Token == eToken::tDivide);
+
+            node = std::move(branch);
         }
 
-        return pnode;
+        return node;
     }
 
     // Builds the expression from branch nodes which are raised to the power of.
-    Node* Calculator::Power()
+    NodePtr Calculator::Power()
     {
-        Node* pnode = Unit();
+        NodePtr node = Unit();
         eToken Token = m_parse.GetToken();
-        if (Token == tPower)
+        if (Token == eToken::tPower)
         {
             // Create a BranchNode to hold one or more units
             // {Unit} ^ {Unit} ^ {Unit} ...
-            Node_Branch * pBranchNode = new Node_Branch(pnode);
+            auto branch = std::make_unique<Node_Branch>(std::move(node));
             do
             {
                 m_parse.AcceptToken();
-                Node * pNew = Unit();
-                pBranchNode->AddLeaf(pNew, Token);
+                branch->AddLeaf(Unit(), Token);
                 Token = m_parse.GetToken();
-            } while (Token == tPower);
-            pnode = pBranchNode;
+            } while (Token == eToken::tPower);
+
+            node = std::move(branch);
         }
-        return pnode;
+
+        return node;
     }
 
     // Builds the expression from nodes which are constants or variables.
-    Node* Calculator::Unit()
+    NodePtr Calculator::Unit()
     {
-        Node* pnode = nullptr;
+        NodePtr node;
         eToken Token = m_parse.GetToken();
 
         switch (Token)
         {
-        case tNumber:    // number
+        case eToken::tNumber:    // number
             if (m_parse.AcceptToken())
-            {
-                pnode = new Node_Number(m_parse.GetNumber());
-            }
-            else m_status = st_ERROR;
+                node = std::make_unique<Node_Number>(m_parse.GetNumber());
+            else
+                m_status = eStatus::st_ERROR;
             break;
-        case tMinus:     // unary Minus
+        case eToken::tMinus:     // unary Minus
             m_parse.AcceptToken();
-            if (m_parse.GetToken() == tNumber)
+            if (m_parse.GetToken() == eToken::tNumber)
             {
                 m_parse.AcceptToken();
-                pnode = new Node_Number(-m_parse.GetNumber());
+                node = std::make_unique<Node_Number>(-m_parse.GetNumber());
             }
             else
-            {
-                m_status = st_ERROR;
-            }
+                m_status = eStatus::st_ERROR;
             break;
-        case tLeftParenth: // An expression within parenthesis
+        case eToken::tLeftParenth: // An expression within parenthesis
             m_parse.AcceptToken();
-            pnode = Expression();
+            node = Expression();
 
             // Expression began with '(' so must end with ')'
-            if (m_parse.GetToken() == tRightParenth)
+            if (m_parse.GetToken() == eToken::tRightParenth)
                 m_parse.AcceptToken();
             else
-                m_status = st_ERROR;
+                m_status = eStatus::st_ERROR;
             break;
-        case tVariable:
+        case eToken::tVariable:
         {
             m_parse.AcceptToken();
             if (!m_symTab.IsSymbol(m_parse.GetAlphaName()))
@@ -224,21 +207,19 @@ namespace Calc
                 m_symTab.SetValue(m_parse.GetAlphaName(), 0);
             }
 
-            if (m_parse.GetToken() == tEqual)
+            if (m_parse.GetToken() == eToken::tEqual)
             {
                 m_parse.AcceptToken();
-                Node* pNew = Expression();
-                pnode = new Node_Assign(pNew, m_symTab, m_parse.GetAlphaName());
+                auto child = Expression();
+                node = std::make_unique<Node_Assign>(std::move(child), m_symTab, m_parse.GetAlphaName());
             }
             else
-            {
-                pnode = new Node_Variable(m_symTab, m_parse.GetAlphaName());
-            }
+                node = std::make_unique<Node_Variable>(m_symTab, m_parse.GetAlphaName());
         }
         break;
-        case tFunction:
+        case eToken::tFunction:
             m_parse.AcceptToken();
-            if (m_parse.GetToken() == tLeftParenth)
+            if (m_parse.GetToken() == eToken::tLeftParenth)
             {
                 FunctionTable funTab;
                 CString FunctionName = m_parse.GetAlphaName();
@@ -248,34 +229,29 @@ namespace Calc
                     m_parse.AcceptToken();
 
                     // Create node tree for expression between parenthesis.
-                    Node* pnodeTree = Expression();
+                    auto nodeTree = Expression();
 
-                    if (m_status != st_ERROR)
-                        pnode = new Node_Function(FunctionName, pnodeTree);
-
-                    // Normally the destructor for Node_Function does this but
-                    // we need to do it manually if a Node_Function isn't created.
-                    else delete pnodeTree;
+                    if (m_status != eStatus::st_ERROR)
+                        node = std::make_unique<Node_Function>(FunctionName, std::move(nodeTree));
 
                     // Expression began with '(' so must end with ')'
-                    if (m_parse.GetToken() == tRightParenth) m_parse.AcceptToken();
-                    else m_status = st_ERROR;
+                    if (m_parse.GetToken() == eToken::tRightParenth) m_parse.AcceptToken();
+                    else m_status = eStatus::st_ERROR;
                 }
-                else m_status = st_ERROR;
+                else m_status = eStatus::st_ERROR;
             }
-            else m_status = st_ERROR;
+            else
+                m_status = eStatus::st_ERROR;
             break;
         default:
-            m_status = st_ERROR;
+            m_status = eStatus::st_ERROR;
             break;
         }
-        // Clean up any mess before returning the pnode.
-        if (m_status == st_ERROR)
-        {
-            delete pnode;
-            pnode = nullptr;
-        }
-        return pnode;
+        // Clean up any mess before returning the node.
+        if (m_status == eStatus::st_ERROR)
+            node.reset();
+
+        return node;
     }
 
     void Calculator::SetVar(const CString& Var, double Val)
@@ -330,35 +306,35 @@ namespace Calc
         switch (charArray[Index])
         {
         case '+':
-            Token = tPlus;
+            Token = eToken::tPlus;
             break;
         case '-':
-            Token = tMinus;
+            Token = eToken::tMinus;
             break;
         case '*':
-            Token = tMultiply;
+            Token = eToken::tMultiply;
             break;
         case '/':
-            Token = tDivide;
+            Token = eToken::tDivide;
             break;
         case '^':
-            Token = tPower;
+            Token = eToken::tPower;
             break;
         case '0': case '1': case '2': case '3': case '4': case '5':
         case '6': case '7': case '8': case '9': case '.':
-            Token = tNumber;
+            Token = eToken::tNumber;
             break;
         case '(':
-            Token = tLeftParenth;
+            Token = eToken::tLeftParenth;
             break;
         case ')':
-            Token = tRightParenth;
+            Token = eToken::tRightParenth;
             break;
         case '=':
-            Token = tEqual;
+            Token = eToken::tEqual;
             break;
         case '\0':
-            Token = tEnd;
+            Token = eToken::tEnd;
             break;
         default:
             if (isalpha(charArray[Index]) || charArray[Index] == '_')
@@ -372,15 +348,16 @@ namespace Calc
 
                 // AlphaName could be either a function or a variable.
                 FunctionTable funTab;
-                if (funTab.IsFunction(m_alphaName)) Token = tFunction;
-                else Token = tVariable;
+                if (funTab.IsFunction(m_alphaName))
+                    Token = eToken::tFunction;
+                else
+                    Token = eToken::tVariable;
             }
             else
-            {
-                Token = tUnknown;
-            }
+                Token = eToken::tUnknown;
             break;
         }
+
         return Token;
     }
 
@@ -396,7 +373,7 @@ namespace Calc
 
         switch (Token)
         {
-        case tNumber:
+        case eToken::tNumber:
         {
             LPWSTR p;
             LPCWSTR charArray = m_buffer.c_str();
@@ -414,10 +391,10 @@ namespace Calc
             }
             break;
         }
-        case tVariable:
+        case eToken::tVariable:
             m_index += m_alphaName.GetLength();
             break;
-        case tFunction:
+        case eToken::tFunction:
             m_index += m_alphaName.GetLength();
             break;
         default:
@@ -435,8 +412,5 @@ namespace Calc
         m_index = 0;
     }
 
-#if defined (_MSC_VER) && (_MSC_VER >= 1400)
-#pragma warning ( pop )  // ( disable : 26812 )    enum type is unscoped.
-#endif // (_MSC_VER) && (_MSC_VER >= 1400)
 
 } // namespace Calc
