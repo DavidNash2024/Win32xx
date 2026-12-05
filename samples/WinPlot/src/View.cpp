@@ -5,10 +5,10 @@
 #include "pch.h"
 #include <cmath>
 #include "View.h"
-#include "FrameApp.h"
 #include "enums.h"
+#include "resource.h"
 
-using namespace Calc;
+using namespace Calculation;
 
 //////////////////////////////
 // CView function definitions.
@@ -20,7 +20,7 @@ CView::CView() : m_inputDlg(IDD_INPUT), m_ymin(0), m_ymax(0)
 }
 
 // Fills the m_points vector with values to plot.
-void CView::CalcPoints(double xmin, double xmax)
+void CView::CalculatePoints(double xmin, double xmax)
 {
     assert(xmin < xmax);
     m_points.clear();
@@ -41,14 +41,14 @@ void CView::CalcPoints(double xmin, double xmax)
         else
             x = xmin + i * d_incr;
 
-        m_calc.SetVar("x", x);
-        double y = m_calc.Eval();
-        m_points.push_back(PointData(x, y, m_calc.Get_Status()));
+        m_calculator.SetVariable("x", x);
+        double y = m_calculator.Evaluate();
+        m_points.push_back(PointData(x, y, m_calculator.GetStatus()));
     }
 
     // Find the first valid value.
     auto index = m_points.begin();
-    while (index != m_points.end() && (*index).status != eStatus::st_OK)
+    while (index != m_points.end() && (*index).status != eStatus::stOK)
         index++;
 
     // Find the maximum and minimum y values.
@@ -59,7 +59,7 @@ void CView::CalcPoints(double xmin, double xmax)
 
         for (auto it = index; it != m_points.end(); ++it)
         {
-            if ((*it).status == eStatus::st_OK)
+            if ((*it).status == eStatus::stOK)
             {
                 ymin = std::min(ymin, (*it).y);
                 ymax = std::max(ymax, (*it).y);
@@ -84,9 +84,7 @@ void CView::CalcPoints(double xmin, double xmax)
         m_ymax = ymax;
     }
     else
-    {
         m_points.clear();
-    }
 }
 
 // Plot the function to the window.
@@ -148,9 +146,9 @@ void CView::DrawLabel(CDC& dc)
 // Called when part or all of the window needs to be redrawn.
 void CView::OnDraw(CDC& dc)
 {
-    if (m_calc.Get_Status() != eStatus::st_ERROR)
+    if (m_calculator.GetStatus() != eStatus::stERROR)
     {
-        CalcPoints(GetXMin(), GetXMax());
+        CalculatePoints(GetXMin(), GetXMax());
         DoPlot(dc);
     }
 }
@@ -280,6 +278,7 @@ void CView::DrawYAxis(CDC& dc, double xnorm, double ynorm, double xoffset, doubl
             dc.TextOut((int)(xnorm * (xlinepos - xoffset - 2 * ytickwidth) - size.cx),
                 (int)(ynorm * (y - yoffset) + size.cy / 2), str);
         }
+
         y = ++yticknum * ytickgap;
     }
 }
@@ -292,21 +291,21 @@ void CView::PlotFunction(CDC& dc, double xnorm, double ynorm, double xoffset, do
 
     // Find the first valid value.
     size_t index = 0;
-    while ((m_points[index].status != eStatus::st_OK) && (index < m_points.size() - 1))
+    while ((m_points[index].status != eStatus::stOK) && (index < m_points.size() - 1))
         index++;
 
     // Draw the function.
     dc.MoveTo((int)(xnorm * (m_points[index].x - xoffset)), (int)(ynorm * (m_points[index].y - yoffset)));
     while (index < m_points.size())
     {
-        if (m_points[index].status == eStatus::st_OK)
+        if (m_points[index].status == eStatus::stOK)
         {
             dc.LineTo((int)(xnorm * (m_points[index].x - xoffset)), (int)(ynorm * (m_points[index].y - yoffset)));
             index++;
         }
         else
         {   // Skip plotting invalid points.
-            while ((index < m_points.size()) && (m_points[index].status != eStatus::st_OK))
+            while ((index < m_points.size()) && (m_points[index].status != eStatus::stOK))
                 index++;
 
             if (index < m_points.size())

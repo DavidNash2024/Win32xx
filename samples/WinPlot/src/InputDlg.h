@@ -4,8 +4,6 @@
 
 #pragma once
 
-#include "resource.h"
-
 /////////////////////////////////////////////
 // CInputDlg manages the dialog used to input
 // the function for plotting.

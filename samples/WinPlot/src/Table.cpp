@@ -7,7 +7,7 @@
 #include "enums.h"
 #include "Table.h"
 
-namespace Calc
+namespace Calculation
 {
 
     //////////////////////////////////////
@@ -36,21 +36,22 @@ namespace Calc
     {
     }
 
-    PFun FunctionTable::GetFun(const CString& funName)
+    PFunction FunctionTable::GetFunction(const CString& functionName)
     {
-        PFun pFunpointer = 0;
-        auto it = m_functions.find(funName);
+        PFunction pFunction = 0;
+        auto it = m_functions.find(functionName);
         if (it != m_functions.end())
-            pFunpointer = (*it).second;
+            pFunction = (*it).second;
 
-        return pFunpointer;
+        return pFunction;
     }
 
-    bool    FunctionTable::IsFunction(const CString& funName)
+    bool FunctionTable::IsFunction(const CString& functionName)
     {
-        return (m_functions.find(funName) != m_functions.end());
+        return (m_functions.find(functionName) != m_functions.end());
     }
 
+    // Define our own cotan function.
     double FunctionTable::cotan(double x)
     {
         double y = tan(x);
@@ -100,4 +101,4 @@ namespace Calc
             m_symbolMap.insert(std::make_pair(symbol, value));
     }
 
-} // namespace Calc
+} // namespace Calculation

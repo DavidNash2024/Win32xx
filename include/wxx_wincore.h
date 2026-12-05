@@ -1424,18 +1424,19 @@ namespace Win32xx
             reinterpret_cast<LPPOINT>(&rect), 2));
     }
 
-    // The Close function issues a close requests to the window. The OnClose
-    // function is called in response to this function. The default
-    // implementation of OnClose destroys the window.
+    // The Close function issues a close requests to the window.
+    // The OnClose function is called in response to this function.
+    // The default implementation of OnClose destroys a top level window, but
+    // child windows aren't normally destroyed this way.
     // Override OnClose to perform tasks in addition to or instead of
-    // destroying the window.
+    // destroying the window. 
     // Refer to the WM_CLOSE message in the Windows API documentation for more information.
     inline void CWnd::Close() const
     {
         assert(IsWindow());
 
-        // The PostMessage used here allows the Close function to be called from a
-        // different thread from the window being closed.
+        // Posting the message ensures all existing messages in the queue are
+        // processed before closing.
         PostMessage(WM_CLOSE);
     }
 

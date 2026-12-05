@@ -30,11 +30,11 @@ BOOL CMainFrame::OnCommand(WPARAM wparam, LPARAM)
 
     switch(id)
     {
-    case IDM_EDIT_FUNCTION:     return OnInputFunction();
-    case IDM_FILE_EXIT:         return OnFileExit();
-    case IDW_VIEW_STATUSBAR:    return OnViewStatusBar();
-    case IDW_VIEW_TOOLBAR:      return OnViewToolBar();
-    case IDM_HELP_ABOUT:        return OnHelp();
+    case IDM_FILE_NEW:        return OnInputFunction();
+    case IDM_FILE_EXIT:       return OnFileExit();
+    case IDW_VIEW_STATUSBAR:  return OnViewStatusBar();
+    case IDW_VIEW_TOOLBAR:    return OnViewToolBar();
+    case IDM_HELP_ABOUT:      return OnHelp();
 
     default: return FALSE;
     }
@@ -62,7 +62,7 @@ int CMainFrame::OnCreate(CREATESTRUCT& cs)
 
 BOOL CMainFrame::OnInputFunction()
 {
-    using namespace Calc;
+    using namespace Calculation;
 
     if (m_view.GetInput().DoModal(*this) == IDOK)
     {
@@ -70,14 +70,10 @@ BOOL CMainFrame::OnInputFunction()
         m_view.GetCalc().Input(str);
         m_view.RedrawWindow();
 
-        if (m_view.GetCalc().Get_Status() == eStatus::st_ERROR)
-        {
-            MessageBox(L"Invalid Function Input", L"Error", MB_ICONEXCLAMATION);
-        }
-        else if (m_view.GetCalc().Get_Status() == eStatus::st_OVERFLOW)
-        {
+        if (m_view.GetCalc().GetStatus() == eStatus::stERROR)
+            MessageBox(L"Invalid Function Input", L"Error", MB_ICONEXCLAMATION);   
+        else if (m_view.GetCalc().GetStatus() == eStatus::stOVERFLOW)
             MessageBox(L"Overflow", L"Error", MB_ICONEXCLAMATION);
-        }
     }
 
     return TRUE;
@@ -129,27 +125,26 @@ void CMainFrame::SetupToolBar()
     // This function is called when the toobar is created.
 
     // Set the resource IDs for the toolbar buttons.
-    AddToolBarButton( IDM_FILE_NEW   );
-    AddToolBarButton( IDM_FILE_OPEN  );
-    AddToolBarButton( IDM_FILE_SAVE  );
+    AddToolBarButton(IDM_FILE_NEW);
+    AddToolBarButton(IDM_FILE_OPEN, FALSE);   // disabled button
+    AddToolBarButton(IDM_FILE_SAVE, FALSE);   // disabled button
 
-    AddToolBarButton( 0 );                      // Separator
-    AddToolBarButton( IDM_EDIT_CUT,   FALSE );  // disabled button
-    AddToolBarButton( IDM_EDIT_COPY,  FALSE );  // disabled button
-    AddToolBarButton( IDM_EDIT_PASTE, FALSE );  // disabled button
+    AddToolBarButton(0);                      // Separator
+    AddToolBarButton(IDM_EDIT_CUT, FALSE);    // disabled button
+    AddToolBarButton(IDM_EDIT_COPY, FALSE);   // disabled button
+    AddToolBarButton(IDM_EDIT_PASTE, FALSE);  // disabled button
 
-    AddToolBarButton( 0 );                      // Separator
-    AddToolBarButton( IDM_FILE_PRINT );
+    AddToolBarButton(0);                      // Separator
+    AddToolBarButton(IDM_FILE_PRINT, FALSE);  // disabled button
 
-    AddToolBarButton( 0 );                      // Separator
-    AddToolBarButton( IDM_HELP_ABOUT );
+    AddToolBarButton(0);                      // Separator
+    AddToolBarButton(IDM_HELP_ABOUT);
 }
 
 LRESULT CMainFrame::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 {
     try
     {
-
         switch (msg)
         {
         case WM_GETMINMAXINFO:    return OnGetMinMaxInfo(msg, wparam, lparam);

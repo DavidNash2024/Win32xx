@@ -4,10 +4,10 @@
 
 #pragma once
 
-namespace Calc
+namespace Calculation
 {
     // Declare a function pointer for the math functions.
-    using PFun = double (*)(double);
+    using PFunction = double (*)(double);
 
     enum class eToken
     {
@@ -28,10 +28,10 @@ namespace Calc
 
     enum class eStatus
     {
-        st_ERROR,
-        st_OK,                  // Invalid sequence of numbers and operators
-        st_OVERFLOW             // Infinity, or invalid function argument
+        stERROR,
+        stOK,                  // Invalid sequence of numbers and operators
+        stOVERFLOW             // Infinity, or invalid function argument
     };
 
-} // namespace Calc
+} // namespace Calculation
 

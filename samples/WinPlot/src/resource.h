@@ -19,7 +19,6 @@
 #define IDM_EDIT_COPY                   133
 #define IDM_EDIT_PASTE                  134
 #define IDM_EDIT_DELETE                 135
-#define IDM_EDIT_FUNCTION               136
 #define IDM_HELP_ABOUT                  140
 #define IDD_INPUT                       150
 #define IDC_FUNCTION_INPUT              151

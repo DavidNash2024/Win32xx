@@ -38,18 +38,9 @@ IDW_MAIN MENU
 BEGIN
     POPUP "&File"
     BEGIN
-        MENUITEM "New\tCtrl+N",                 IDM_FILE_NEW
-        MENUITEM "&Open...\tCtrl+O",            IDM_FILE_OPEN
-        MENUITEM "&Save\tCtrl+S",               IDM_FILE_SAVE
-        MENUITEM "Save &As...",                 IDM_FILE_SAVEAS
-        MENUITEM SEPARATOR
-        MENUITEM "&Print...\tCtrl+P",           IDM_FILE_PRINT
+        MENUITEM "New function\tCtrl+N",        IDM_FILE_NEW
         MENUITEM SEPARATOR
         MENUITEM "E&xit\tAlt+F4",               IDM_FILE_EXIT
-    END
-    POPUP "&Input"
-    BEGIN
-        MENUITEM "Enter Function",              IDM_EDIT_FUNCTION
     END
     POPUP "&View"
     BEGIN
@@ -214,7 +205,7 @@ END
 
 STRINGTABLE
 BEGIN
-    IDM_FILE_NEW            "Create a New Document"
+    IDM_FILE_NEW            "Enter a new function to plot"
     IDM_FILE_OPEN           "Open Existing Document"
     IDM_FILE_SAVE           "Save the Document"
     IDM_FILE_SAVEAS         "Save the Document with a new name"

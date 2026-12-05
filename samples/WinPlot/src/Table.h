@@ -4,7 +4,7 @@
 
 #pragma once
 
-namespace Calc
+namespace Calculation
 {
     /////////////////////////////
     // A table of math functions.
@@ -14,15 +14,13 @@ namespace Calc
     public:
         FunctionTable();
         ~FunctionTable();
-        PFun    GetFun(const CString& funName);
-        bool    IsFunction(const CString& funName);
+        PFunction GetFunction(const CString& functionName);
+        bool      IsFunction(const CString& functionName);
 
     private:
-        std::map<CString, PFun> m_functions;
-
-        // cotan needs class scope, not just instance scope, so it
-        //  is declared as static
         static double cotan(double x);
+
+        std::map<CString, PFunction> m_functions;
     };
 
 
@@ -44,5 +42,5 @@ namespace Calc
         std::map<CString, double> m_symbolMap;
     };
 
-} // namespace Calc
+} // namespace Calculation
 

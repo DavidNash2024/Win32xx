@@ -4,19 +4,19 @@
 
 #pragma once
 
-namespace Calc
+namespace Calculation
 {
 
     ///////////////////////////////////////////////////////////////////////
     // Node is the parent class of all nodes
-    // The member function Calc is a pure virtual function. This makes Node
-    // an abstract class, so no instances of can be made of this class.
+    // The member function Calculate is a pure virtual function. This makes
+    // Node an abstract class, so no instances of can be made of this class.
     // Classes inherited from this must implement the Calc function.
     class Node
     {
     public:
         Node() {}
-        virtual double Calc() const = 0;
+        virtual double Calculate() const = 0;
         virtual ~Node() {}
     private:
         Node& operator=(const Node&) = delete;
@@ -27,12 +27,12 @@ namespace Calc
     /////////////////////////////////////////////////////////////////////////
     // A node type that holds a simple number, but not a variable or constant
     // from the SymbolTable.
-    class Node_Number : public Node
+    class NodeNumber : public Node
     {
     public:
-        Node_Number(double Number);
-        virtual double Calc() const;
-        virtual ~Node_Number() {}
+        NodeNumber(double Number);
+        virtual double Calculate() const;
+        virtual ~NodeNumber() {}
 
     private:
         const double m_number;
@@ -45,10 +45,10 @@ namespace Calc
     // divide, but not add with multiply.
     // Each leaf will in turn be either a branch node, a number node, a
     // variable node or a function node.
-    class Node_Branch : public Node
+    class NodeBranch : public Node
     {
     public:
-        explicit Node_Branch(NodePtr node)
+        explicit NodeBranch(NodePtr node)
         {
             // Branch is constructed with its first leaf.
             m_leaves.push_back(std::move(node));
@@ -59,7 +59,7 @@ namespace Calc
             m_leaves.push_back(std::move(node));
             m_tokens.push_back(Token);
         }
-        virtual double Calc() const;
+        virtual double Calculate() const;
 
     private:
         std::vector<NodePtr> m_leaves;
@@ -69,44 +69,44 @@ namespace Calc
 
     //////////////////////////////////////////
     // Retrieves values from the symbol table.
-    class Node_Variable : public Node
+    class NodeVariable : public Node
     {
     public:
-        Node_Variable(SymbolTable& symTab, const CString& symbol);
-        virtual ~Node_Variable() {}
-        virtual double Calc() const;
+        NodeVariable(SymbolTable& symbolTable, const CString& symbol);
+        virtual ~NodeVariable() {}
+        virtual double Calculate() const;
 
     private:
-        const SymbolTable& m_symTab;
+        const SymbolTable& m_symbolTable;
         CString m_symbol;
     };
 
 
     ////////////////////////////////////////////////////
     // Assigns the value of an expression to a variable.
-    class Node_Assign : public Node
+    class NodeAssign : public Node
     {
     public:
-        Node_Assign(NodePtr node, SymbolTable& symTab, const CString& symbol);
-        virtual double Calc() const;
+        NodeAssign(NodePtr node, SymbolTable& symbolTable, const CString& symbol);
+        virtual double Calculate() const;
 
     private:
         NodePtr m_node;
-        SymbolTable& m_symTab;
+        SymbolTable& m_symbolTable;
         CString m_symbol;
     };
 
 
     //////////////////////////////////////////////////////////////
     // Calls a math function on the expression pointed to by node.
-    class Node_Function : public Node
+    class NodeFunction : public Node
     {
     public:
-        Node_Function(CString funName, NodePtr node);
-        virtual double Calc() const;
+        NodeFunction(CString functionName, NodePtr node);
+        virtual double Calculate() const;
 
     private:
-        CString m_funcName;
+        CString m_functionName;
         NodePtr m_pNode;
     };
 

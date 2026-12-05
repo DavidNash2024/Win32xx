@@ -4,6 +4,7 @@
 
 #include "pch.h"
 #include "InputDlg.h"
+#include "resource.h"
 
 //////////////////////////////////
 // CInputDlg function definitions.

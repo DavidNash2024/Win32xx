@@ -14,19 +14,19 @@ class CView : public CWnd
 public:
     struct PointData
     {
-        PointData(double x, double y, Calc::eStatus status) : x(x), y(y), status(status)
+        PointData(double x, double y, Calculation::eStatus status) : x(x), y(y), status(status)
         {}
-        PointData() : x(0), y(0), status(Calc::eStatus::st_ERROR) {}
+        PointData() : x(0), y(0), status(Calculation::eStatus::stERROR) {}
 
         double x;
         double y;
-        Calc::eStatus status;
+        Calculation::eStatus status;
     };
 
     CView();
     virtual ~CView() override = default;
 
-    Calc::Calculator& GetCalc() { return m_calc; }
+    Calculation::Calculator& GetCalc() { return m_calculator; }
     CInputDlg& GetInput() { return m_inputDlg; }
 
 protected:
@@ -40,7 +40,7 @@ private:
     CView(const CView&) = delete;
     CView& operator=(const CView&) = delete;
 
-    void CalcPoints(double xmin, double xmax);
+    void CalculatePoints(double xmin, double xmax);
     void DoPlot(CDC& dc);
     void DrawLabel(CDC& dc);
     double GetXMin() const { return m_inputDlg.GetMin(); }
@@ -51,7 +51,7 @@ private:
     void PrepareDC(CDC& dc);
 
     // Member variables
-    Calc::Calculator m_calc;
+    Calculation::Calculator m_calculator;
     std::vector<PointData> m_points;  // vector of Data, stores x, y, & status
     CInputDlg m_inputDlg;
 

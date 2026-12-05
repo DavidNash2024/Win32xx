@@ -9,17 +9,17 @@
 #include "Table.h"
 #include "Node.h"
 
-namespace Calc
+namespace Calculation
 {
 
     ////////////////////////////////////
     // Node_Number function definitions.
     //
-    Node_Number::Node_Number(double number) : m_number(number)
+    NodeNumber::NodeNumber(double number) : m_number(number)
     {
     }
 
-    double Node_Number::Calc() const
+    double NodeNumber::Calculate() const
     {
         return m_number;
     }
@@ -27,28 +27,28 @@ namespace Calc
     ////////////////////////////////////
     // Node_Branch function definitions.
     //
-    double Node_Branch::Calc() const
+    double NodeBranch::Calculate() const
     {
         double Value = 0.0;
         for (unsigned u = 0; u < m_leaves.size(); ++u)
         {
-            double nodeVal = m_leaves[u]->Calc();
+            double nodeValue = m_leaves[u]->Calculate();
             switch (m_tokens[u])
             {
             case eToken::tPlus:
-                Value += nodeVal;
+                Value += nodeValue;
                 break;
             case eToken::tMinus:
-                Value -= nodeVal;
+                Value -= nodeValue;
                 break;
             case eToken::tMultiply:
-                Value *= nodeVal;
+                Value *= nodeValue;
                 break;
             case eToken::tDivide:
-                Value /= nodeVal;
+                Value /= nodeValue;
                 break;
             case eToken::tPower:
-                Value = pow(Value, nodeVal);
+                Value = pow(Value, nodeValue);
                 break;
             default:
                 break;
@@ -60,46 +60,46 @@ namespace Calc
     //////////////////////////////////////
     // Node_Variable function definitions.
     //
-    Node_Variable::Node_Variable(SymbolTable& symTab, const CString& symbol)
-        : m_symTab(symTab), m_symbol(symbol)
+    NodeVariable::NodeVariable(SymbolTable& symbolTable, const CString& symbol)
+        : m_symbolTable(symbolTable), m_symbol(symbol)
     {
     }
 
-    double Node_Variable::Calc() const
+    double NodeVariable::Calculate() const
     {
-        return m_symTab.GetValue(m_symbol);
+        return m_symbolTable.GetValue(m_symbol);
     }
 
     ////////////////////////////////////
     // Node_Assign function definitions.
     //
-    Node_Assign::Node_Assign(NodePtr node, SymbolTable& symTab, const CString& symbol)
-        : m_node(std::move(node)), m_symTab(symTab), m_symbol(symbol)
+    NodeAssign::NodeAssign(NodePtr node, SymbolTable& symbolTable, const CString& symbol)
+        : m_node(std::move(node)), m_symbolTable(symbolTable), m_symbol(symbol)
     {
     }
 
-    double Node_Assign::Calc() const
+    double NodeAssign::Calculate() const
     {
-        double var = m_node->Calc();
-        m_symTab.SetValue(m_symbol, var);
-        return var;
+        double value = m_node->Calculate();
+        m_symbolTable.SetValue(m_symbol, value);
+        return value;
     }
 
     //////////////////////////////////////
     // Node_Function function definitions.
     //
-    Node_Function::Node_Function(CString funName, NodePtr node)
-        : m_funcName(funName), m_pNode(std::move(node))
+    NodeFunction::NodeFunction(CString functionName, NodePtr node)
+        : m_functionName(functionName), m_pNode(std::move(node))
     {
     }
 
-    double Node_Function::Calc() const
+    double NodeFunction::Calculate() const
     {
-        FunctionTable funTab;
-        PFun pFun = funTab.GetFun(m_funcName);
+        FunctionTable functionTable;
+        PFunction pFunction = functionTable.GetFunction(m_functionName);
 
         // Call the function pointed to by pFun on the evaluated expression.
-        return (*pFun)(m_pNode->Calc());
+        return (*pFunction)(m_pNode->Calculate());
     }
 
 } // namespace Calc

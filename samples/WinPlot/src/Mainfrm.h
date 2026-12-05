@@ -5,7 +5,6 @@
 #pragma once
 
 #include "View.h"
-#include "InputDlg.h"
 
 ///////////////////////////////////////////////////////////
 // CMainFrame manages the application's main window.

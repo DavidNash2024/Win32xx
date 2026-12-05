@@ -42,7 +42,7 @@
 //   - can be a function e.g. cos(x)
 //   - can be an expression enclosed within parenthesis
 
-namespace Calc
+namespace Calculation
 {
 
     //////////////////////////////////////////////////////////////////////
@@ -54,9 +54,9 @@ namespace Calc
         ~Calculator();
 
         void    Input(const CString& buffer);
-        double  Eval();
-        eStatus Get_Status() const;
-        void    SetVar(const CString& szVar, double Val);
+        double  Evaluate();
+        eStatus GetStatus() const;
+        void    SetVariable(const CString& variableName, double value);
 
     private:
 
@@ -91,9 +91,9 @@ namespace Calc
 
         NodePtr     m_tree;
         eStatus     m_status;
-        SymbolTable m_symTab;
+        SymbolTable m_symbolTable;
         Parser      m_parse;
     };
 
-} // namespace Calc
+} // namespace Calculation
 
