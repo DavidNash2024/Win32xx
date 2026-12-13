@@ -3,7 +3,7 @@ REM:A batch file to remove unnecessary files from
 REM: each Visual Studio project
 
 REM: Change the directory to the parent
-pushd ..\Samples
+pushd ..\samples
 
 ::Remove directories
 FOR /D %%f IN ("*.") DO RMDIR /S /Q "%%f\ProjectFiles\Debug"

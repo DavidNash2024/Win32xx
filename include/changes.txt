@@ -3,6 +3,18 @@ Version 10.4
 
 New Features and Enhancements
 -----------------------------
+* Added a NewProjectCreator utility.
+  This utility creates a new Win32++ project in the MyProjects folder with a 
+  project name specified by the user. The name of the folder the project is
+  created in is the same as the project's name. This utility creates the 
+  following types of Win32++ applications:
+   - Console App
+   - Dialog App
+   - Frame App
+   - Docking Frame App
+   - Ribbon Frame App
+   - Simple windows App 
+
 * Updated CCriticalSection and CThreadLock.
   CCriticalSection and CThreadLock now use std::recursive_mutex. This replaces
   the InitializeCriticalSection Windows API function call used previously.

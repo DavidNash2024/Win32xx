@@ -1,0 +1,79 @@
+//////////////////////////////////////////////////////////
+// Classes.h - Declaration of CViewClasses, CContainClasses,
+//              and CDockClasses classes
+//
+
+#pragma once
+
+////////////////////////////////////////////
+// CViewClasses manages a tree view control.
+// This is the view window CContainClasses,
+// uses to display classes.
+class CViewClasses : public CTreeView
+{
+public:
+    CViewClasses() = default;
+    virtual ~CViewClasses() override;
+    void SetDPIImages();
+
+protected:
+    virtual void OnAttach() override;
+    virtual void PreCreate(CREATESTRUCT& cs) override;
+    virtual LRESULT WndProc(UINT msg, WPARAM wparam, LPARAM lparam) override;
+
+private:
+    CViewClasses(const CViewClasses&) = delete;
+    CViewClasses& operator=(const CViewClasses&) = delete;
+
+    // Command handlers
+    LRESULT OnDpiChangedBeforeParent(UINT msg, WPARAM wparam, LPARAM lparam);
+    LRESULT OnMouseActivate(UINT msg, WPARAM wparam, LPARAM lparam);
+};
+
+
+/////////////////////////////////////////////////////
+// CContainClasses manages a dock container. It has a
+// CViewClasses view.
+class CContainClasses : public CDockContainer
+{
+public:
+    CContainClasses();
+    virtual ~CContainClasses() override = default;
+
+protected:
+    virtual BOOL OnCommand(WPARAM wparam, LPARAM lparam) override;
+    virtual void SetupToolBar() override;
+    virtual LRESULT WndProc(UINT msg, WPARAM wparam, LPARAM lparam) override;
+
+private:
+    CContainClasses(const CContainClasses&) = delete;
+    CContainClasses& operator=(const CContainClasses&) = delete;
+
+    // Command handlers
+    BOOL OnFileNew();
+    BOOL OnHelpAbout();
+
+    CViewClasses m_viewClasses;
+};
+
+
+///////////////////////////////////////////
+// CDockClasses manages a docker that has a
+// CContainClasses view.
+class CDockClasses : public CDocker
+{
+public:
+    CDockClasses();
+    virtual ~CDockClasses() override = default;
+
+protected:
+    virtual void RecalcDockLayout() override;
+    virtual LRESULT WndProc(UINT msg, WPARAM wparam, LPARAM lparam) override;
+
+private:
+    CDockClasses(const CDockClasses&) = delete;
+    CDockClasses& operator=(const CDockClasses&) = delete;
+
+    CContainClasses m_classes;
+};
+

@@ -13,7 +13,7 @@
 CHyperlink::CHyperlink() : m_isUrlVisited(false), m_isClicked(false), m_crVisited(RGB(128, 0, 128)),
                             m_crNotVisited(RGB(0,0,255))
 {
-    // Create the cursor
+    // Create the cursor.
     m_cursor = ::LoadCursor(nullptr, IDC_HAND);
 }
 
@@ -54,7 +54,7 @@ void CHyperlink::OpenUrl()
     {
         m_isUrlVisited = TRUE;
 
-        // redraw the window to update the color
+        // Redraw the window to update the color.
         Invalidate();
     }
 }
@@ -83,7 +83,7 @@ LRESULT CHyperlink::OnSetCursor()
     // Must use ::SetCursor here. CStatic::SetCursor does not do the same thing.
     ::SetCursor(m_cursor);
 
-    return 1;  // Non-zero return prevents default processing
+    return 1;  // Return non-zero to prevent default processing.
 }
 
 // Process the hyperlink control's window messages.
@@ -96,7 +96,7 @@ LRESULT CHyperlink::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
         case WM_LBUTTONDOWN:  return OnLButtonDown();
         case WM_LBUTTONUP:    return OnLButtonUp(lparam);
         case WM_SETCURSOR:    return OnSetCursor();
-        case WM_NCHITTEST:    return HTCLIENT;      // Claim that the mouse is in a client area
+        case WM_NCHITTEST:    return HTCLIENT;      // Claim that the mouse is in a client area.
 
         default: return WndProcDefault(msg, wparam, lparam);
         }

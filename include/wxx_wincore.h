@@ -1429,7 +1429,7 @@ namespace Win32xx
     // The default implementation of OnClose destroys a top level window, but
     // child windows aren't normally destroyed this way.
     // Override OnClose to perform tasks in addition to or instead of
-    // destroying the window. 
+    // destroying the window.
     // Refer to the WM_CLOSE message in the Windows API documentation for more information.
     inline void CWnd::Close() const
     {

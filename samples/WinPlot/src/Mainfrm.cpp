@@ -71,7 +71,7 @@ BOOL CMainFrame::OnInputFunction()
         m_view.RedrawWindow();
 
         if (m_view.GetCalc().GetStatus() == eStatus::stERROR)
-            MessageBox(L"Invalid Function Input", L"Error", MB_ICONEXCLAMATION);   
+            MessageBox(L"Invalid Function Input", L"Error", MB_ICONEXCLAMATION);
         else if (m_view.GetCalc().GetStatus() == eStatus::stOVERFLOW)
             MessageBox(L"Overflow", L"Error", MB_ICONEXCLAMATION);
     }

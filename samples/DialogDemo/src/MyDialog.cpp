@@ -7,8 +7,8 @@
 #include "UserMessages.h"
 
 
-/////////////////////////////////
-// CMyDialog function definitions
+//////////////////////////////////
+// CMyDialog function definitions.
 //
 
 // Constructor.
@@ -98,31 +98,27 @@ LRESULT CMyDialog::OnDpiChanged(UINT, WPARAM, LPARAM)
 // Called before the dialog is displayed.
 BOOL CMyDialog::OnInitDialog()
 {
-    // Set the application icon
+    // Set the application icon.
     SetIconLarge(IDW_MAIN);
     SetIconSmall(IDW_MAIN);
 
-    // Put some text in the rich edit box
+    // Put some text in the rich edit box.
     SetDlgItemText(IDC_RICHEDIT1, L"Rich Edit Window");
 
-    // Put some text in the list box
+    // Put some text in the list box.
     AttachItem(IDC_LIST1, m_listBox);
     for (int i = 0 ; i < 8 ; i++)
         m_listBox.AddString(L"List Box");
 
-    // Turn our button into a MyButton object
+    // Attach member variables to the dialog controls.
     AttachItem(IDC_BUTTON2, m_button);
-
-    // Turn our static control into a hyperlink
     AttachItem(IDC_STATIC4, m_hyperlink);
-
-    // Attach the rich edit control to m_RichEdit
     AttachItem(IDC_RICHEDIT1, m_richEdit);
 
-    // Select the first radio button
+    // Select the first radio button.
     CheckRadioButton(IDC_RADIO1, IDC_RADIO3, IDC_RADIO1);
 
-    // Update the font for the hyperlink
+    // Update the font for the hyperlink.
     SetURLFont();
 
     return TRUE;
@@ -194,7 +190,7 @@ void CMyDialog::SetStatic(LPCWSTR text)
     SetDlgItemText(IDC_STATIC3, text);
 }
 
-// Sets the hyperlink's font
+// Sets the hyperlink's font.
 void CMyDialog::SetURLFont()
 {
     // Get the dialog's font and add an underline.
