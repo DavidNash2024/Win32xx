@@ -1,0 +1,2 @@
+When the code for NewProjectCreator is compiled, the executable program is
+placed in this folder.

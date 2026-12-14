@@ -4,10 +4,11 @@ Version 10.4
 New Features and Enhancements
 -----------------------------
 * Added a NewProjectCreator utility.
-  This utility creates a new Win32++ project in the MyProjects folder with a 
-  project name specified by the user. The name of the folder the project is
-  created in is the same as the project's name. This utility creates the 
-  following types of Win32++ applications:
+  This utility creates a new Win32++ project. The user can choose the name of
+  the new Win32++ project, as well as the type of Win32++ project to be
+  created.
+
+  This utility creates the following types of Win32++ applications:
    - Console App
    - Dialog App
    - Frame App
@@ -15,12 +16,15 @@ New Features and Enhancements
    - Ribbon Frame App
    - Simple windows App 
 
+  Refer to the Readme.txt file provided with this utility for more information
+  on how to use it.
+
 * Updated CCriticalSection and CThreadLock.
   CCriticalSection and CThreadLock now use std::recursive_mutex. This replaces
   the InitializeCriticalSection Windows API function call used previously.
 
-* Updated Win32++ for C++ Builder 13 CE. Previous versions of C++ Builder are
-  no longer supported by Win32++.
+* Updated Win32++ projects for C++ Builder 13 CE. Previous versions of
+  C++ Builder are no longer supported by Win32++.
 
 * Updated CPoint, CRect and CSize.
   The constructors for these classes now use the aggregate initialization
@@ -36,7 +40,13 @@ New Features and Enhancements
 
 Changes in detail
 -----------------
-Added CStringT::GetBuffer                - additional overload
+Added MyProjects                         - a folder for new Win32++ projects
+Added NewProjectCreator                  - a utility for creating Win32++ projects
+Added CStringT::GetBuffer                - additional member function overload
+Added CTestArchive                       - a unit test
+Removed CWebBrowser
+
+Updated sample projects for C++ Builder 13 support 
 
 
 Version 10.3
@@ -80,8 +90,7 @@ New Features and Enhancements
 * Added the BatchSourceFileEditor Sample
   This utility edits source files in the selected folder and any subfolders.
   For each source file (*.cpp, *.h, *.rc) tabs are replaced with spaces,
-  lines with trailing spaces have the trailing spaces removed, and non-ascii
-  characters are removed.
+  and lines with trailing spaces have the trailing spaces removed.
 
 * CWebBrower has been deprecated.
   For modern applications, using IWebBrowser2 is heavily discouraged due to
@@ -110,7 +119,7 @@ New Features and Enhancements
 Changes in detail
 -----------------
 Added BrowserEx                          - sample (replaces Browser)
-Added DirectX12                            sample
+Added DirectX12                          - sample
 Added CRibbonT                           - class template (replaces CRibbon)
 Added CAtoA::GetLength                   - member function
 Added CAtoBSTR::GetLength                - member function

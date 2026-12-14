@@ -120,6 +120,8 @@ BOOL CMyDialog::OnCommand(WPARAM wparam, LPARAM)
 // Creates the new project using the name specified in the dialog.
 BOOL CMyDialog::OnCreateProject()
 {
+    Trace(L"\n*** Creating a new Win32++ project ***\n");
+
     // Retrieve the project name from the dialog.
     std::wstring projectName = m_projectName.GetWindowText().c_str();
 
@@ -136,7 +138,10 @@ BOOL CMyDialog::OnCreateProject()
 
         if (fs::exists(pathName))
         {
-            TaskDialogBox(*this, L"Folder already exists", L"Failed!", TD_WARNING_ICON);
+            CString output;
+            output << L"Folder: '" << projectName.c_str() << L"' already exists";
+            Trace(L"*** Win32++ project creation failed. " + output + L" ***\n\n");
+            TaskDialogBox(*this, output, L"Failed!", TD_WARNING_ICON);
             return FALSE;
         }
 
@@ -152,22 +157,33 @@ BOOL CMyDialog::OnCreateProject()
             // Replace "NewProject" text with the project name in each of the project files.
             ReplaceTextInFiles(projectName);
 
-            std::wstring output = L"Project:  " + projectName + L"  succesfully created";
+            CString output;
+            output <<  L"Win32++ Project: '" << projectName << L"' succesfully created";
+            Trace(L"*** " + output + L" ***\n\n");
             TaskDialogBox(*this, output.c_str(), L"Succeeded!");
             EndDialog(0);
         }
         else
-            TaskDialogBox(*this, L"Failed to create folder", L"Failed!", TD_WARNING_ICON);
+        {
+            CString output = L"Failed to create folder";
+            Trace(L"*** Win32++ project creation failed. " + output + L" ***\n\n");
+            TaskDialogBox(*this, output, L"Failed!", TD_WARNING_ICON);
+            return FALSE;
+        }
     }
     catch (const fs::filesystem_error& e)
     {
-        TaskDialogBox(*this, AtoW(e.what()), L"Failed!", TD_ERROR_ICON);
+        CString output(e.what());
+        Trace(L"*** Win32++ project creation failed. " + output + L" ***\n\n");
+        TaskDialogBox(*this, output, L"Failed!", TD_ERROR_ICON);
+        return FALSE;
     }
     catch (const CFileException& e)
     {
-        CString str;
-        str << e.GetFilePath() << L"\n" << e.GetText();
-        TaskDialogBox(*this, str, L"Failed!", TD_ERROR_ICON);
+        CString output;
+        output << e.GetFilePath() << L"\n" << e.GetText();
+        Trace(L"*** Win32++ project creation failed. " + output + L" ***\n\n");
+        TaskDialogBox(*this, output, L"Failed!", TD_ERROR_ICON);
         return FALSE;
     }
 
@@ -239,7 +255,6 @@ void CMyDialog::ReplaceTextInFiles(std::wstring_view projectName)
         std::wifstream inFile(entry.path(), std::ios::binary);
         if (!inFile)
             throw CFileException(entry.path().c_str(), L"Failed to read from file");
-
         std::wostringstream buffer;
         buffer << inFile.rdbuf();
         std::wstring content = buffer.str();
@@ -258,7 +273,10 @@ void CMyDialog::ReplaceTextInFiles(std::wstring_view projectName)
         std::wofstream outFile(entry.path(), std::ios::binary | std::ios::trunc);
         if (!outFile)
             throw CFileException(entry.path().c_str(), L"Failed to write to file");
-
         outFile << content;
+
+        CString output;
+        output << L"Replaced text in" << entry.path().c_str() << "\n";
+        Trace(output);
     }
 }
