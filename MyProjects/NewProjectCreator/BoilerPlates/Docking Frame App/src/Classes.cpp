@@ -7,7 +7,7 @@
 #include "pch.h"
 #include "Classes.h"
 #include "resource.h"
-#include "TabbedMDIApp.h"
+#include "DockingFrameApp.h"
 #include "resource.h"
 
 constexpr COLORREF lightgray = RGB(192, 192, 192);

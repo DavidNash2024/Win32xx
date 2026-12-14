@@ -1,15 +1,15 @@
 /////////////////////////////
-// SimpleApp.cpp
+// WindowApp.cpp
 //
 
-#include "SimpleApp.h"
+#include "WindowApp.h"
 
 ///////////////////////////////////
-// CSimpleApp function definitions.
+// CWindowApp function definitions.
 //
 
 // This function is called automatically when the application starts.
-BOOL CSimpleApp::InitInstance()
+BOOL CWindowApp::InitInstance()
 {
     // Create the Window
     m_view.Create();

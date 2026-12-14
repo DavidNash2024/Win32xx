@@ -1,16 +1,16 @@
 /////////////////////////////
-// TabbedMDIApp.cpp
+// DockingFrameApp.cpp
 //
 
 #include "pch.h"
-#include "TabbedMDIApp.h"
+#include "DockingFrameApp.h"
 
-/////////////////////////////////////////
-// CDockContainerApp function definitions
+////////////////////////////////////////
+// CDockingFrameApp function definitions
 //
 
 // Called when the application starts.
-BOOL CTabbedMDIApp::InitInstance()
+BOOL CDockingFrameApp::InitInstance()
 {
     // Create the frame window.
     m_frame.Create();   // throws a CWinException on failure

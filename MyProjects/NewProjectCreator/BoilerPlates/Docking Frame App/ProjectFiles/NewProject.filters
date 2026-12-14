@@ -42,7 +42,7 @@
     <ClCompile Include="..\src\pch.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\TabbedMDIApp.cpp">
+    <ClCompile Include="..\src\DockingFrameApp.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\src\Text.cpp">
@@ -77,7 +77,7 @@
     <ClInclude Include="..\src\pch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\TabbedMDIApp.h">
+    <ClInclude Include="..\src\DockingFrameApp.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\src\Text.h">

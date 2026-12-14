@@ -3,14 +3,14 @@
 //
 
 #include "pch.h"
-#include "TabbedMDIApp.h"
+#include "DockingFrameApp.h"
 
 int WINAPI wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPWSTR, _In_ int)
 {
     try
     {
         // Start Win32++.
-        CTabbedMDIApp theApp;
+        CDockingFrameApp theApp;
 
         // Run the application.
         return theApp.Run();

@@ -134,8 +134,8 @@
 		<Unit filename="../src/Output.h" />
 		<Unit filename="../src/Rect.cpp" />
 		<Unit filename="../src/Rect.h" />
-		<Unit filename="../src/TabbedMDIApp.cpp" />
-		<Unit filename="../src/TabbedMDIApp.h" />
+		<Unit filename="../src/DockingFrameApp.cpp" />
+		<Unit filename="../src/DockingFrameApp.h" />
 		<Unit filename="../src/Text.cpp" />
 		<Unit filename="../src/Text.h" />
 		<Unit filename="../src/main.cpp" />

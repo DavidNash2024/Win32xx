@@ -61,7 +61,7 @@ OverrideBuildCmd=0
 BuildCmd=
 
 [Unit4]
-FileName=..\src\SimpleApp.cpp
+FileName=..\src\WindowApp.cpp
 CompileCpp=1
 Folder=Source
 Compile=1
@@ -71,7 +71,7 @@ OverrideBuildCmd=0
 BuildCmd=
 
 [Unit5]
-FileName=..\src\SimpleApp.h
+FileName=..\src\WindowApp.h
 CompileCpp=1
 Folder=Header
 Compile=1

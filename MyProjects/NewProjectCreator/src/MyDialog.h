@@ -12,10 +12,11 @@ public:
     CMyDialog(UINT resID);
     virtual ~CMyDialog() override = default;
 
-    void CopyFromBoilerPlate(const std::wstring& pathName);
+    void CopyFromBoilerPlate(std::wstring_view pathName);
     int  GetSelectedRadioButton();
-    void RenameProjectFiles(const std::wstring& projectName);
-    void ReplaceTextInFiles(const std::wstring& projectName);
+    bool IsValidProjectName(std::wstring_view projectName);
+    void RenameProjectFiles(std::wstring_view projectName);
+    void ReplaceTextInFiles(std::wstring_view projectName);
 
 protected:
     virtual void    OnDestroy() override;

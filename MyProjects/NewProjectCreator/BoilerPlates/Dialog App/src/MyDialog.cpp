@@ -59,7 +59,7 @@ INT_PTR CMyDialog::DialogProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 // Handle the command notifications from controls.
-BOOL CMyDialog::OnCommand(WPARAM wparam, LPARAM)
+BOOL CMyDialog::OnCommand(WPARAM, LPARAM)
 {
 //    UINT id = LOWORD(wparam);
 //    switch (id)

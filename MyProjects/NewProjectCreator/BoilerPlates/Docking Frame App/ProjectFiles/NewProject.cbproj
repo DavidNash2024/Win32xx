@@ -415,10 +415,10 @@
             <Form>Resource.res</Form>
             <BuildOrder>18</BuildOrder>
         </ResourceCompile>
-        <CppCompile Include="..\src\TabbedMDIApp.cpp">
+        <CppCompile Include="..\src\DockingFrameApp.cpp">
             <BuildOrder>21</BuildOrder>
         </CppCompile>
-        <None Include="..\src\TabbedMDIApp.h">
+        <None Include="..\src\DockingFrameApp.h">
             <BuildOrder>22</BuildOrder>
         </None>
         <CppCompile Include="..\src\Text.cpp">

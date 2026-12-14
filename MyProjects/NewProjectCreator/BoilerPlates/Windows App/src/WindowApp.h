@@ -1,5 +1,5 @@
 /////////////////////////////
-// SimpleApp.h
+// WindowApp.h
 //
 
 #pragma once
@@ -7,21 +7,21 @@
 #include "View.h"
 
 ////////////////////////////////////////////////////////////
-// CSimpleApp manages the application. It initializes the
+// CWindowApp manages the application. It initializes the
 // Win32++ framework when it is constructed, and creates the
 // main window when it runs.
-class CSimpleApp : public CWinApp
+class CWindowApp : public CWinApp
 {
 public:
-    CSimpleApp() = default;
-    virtual ~CSimpleApp() override = default;
+    CWindowApp() = default;
+    virtual ~CWindowApp() override = default;
 
 protected:
     virtual BOOL InitInstance() override;
 
 private:
-    CSimpleApp(const CSimpleApp&) = delete;
-    CSimpleApp& operator=(const CSimpleApp&) = delete;
+    CWindowApp(const CWindowApp&) = delete;
+    CWindowApp& operator=(const CWindowApp&) = delete;
 
     CView m_view;
 };

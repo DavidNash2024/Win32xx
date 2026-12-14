@@ -117,8 +117,8 @@
 		<Unit filename="../../../include/wxx_treeview.h" />
 		<Unit filename="../../../include/wxx_wincore.h" />
 		<Unit filename="../../../include/wxx_wincore0.h" />
-		<Unit filename="../src/SimpleApp.cpp" />
-		<Unit filename="../src/SimpleApp.h" />
+		<Unit filename="../src/WindowApp.cpp" />
+		<Unit filename="../src/WindowApp.h" />
 		<Unit filename="../src/View.cpp" />
 		<Unit filename="../src/View.h" />
 		<Unit filename="../src/main.cpp" />

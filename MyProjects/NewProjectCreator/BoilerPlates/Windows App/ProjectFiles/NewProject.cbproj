@@ -359,10 +359,10 @@
             <Form>Resource.res</Form>
             <BuildOrder>2</BuildOrder>
         </ResourceCompile>
-        <CppCompile Include="..\src\SimpleApp.cpp">
+        <CppCompile Include="..\src\WindowApp.cpp">
             <BuildOrder>3</BuildOrder>
         </CppCompile>
-        <None Include="..\src\SimpleApp.h">
+        <None Include="..\src\WindowApp.h">
             <BuildOrder>4</BuildOrder>
         </None>
         <CppCompile Include="..\src\View.cpp">
