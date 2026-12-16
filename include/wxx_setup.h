@@ -89,15 +89,15 @@ namespace Win32xx {}
 using namespace Win32xx;
 #endif
 
+// Win32++ version variable.
+constexpr UINT _WIN32XX_VER = 0x0A40;     // Win32++ version 10.4.0
+
 // Define our own MIN and MAX macros.
 // This avoids inconsistencies with MinGW and other compilers, and
 // avoids conflicts between typical min/max macros and std::min/std::max
 // Warning: These macros are now deprecated. Use std::min and std::max instead.
 #define MAX(a,b)        (((a) > (b)) ? (a) : (b))
 #define MIN(a,b)        (((a) < (b)) ? (a) : (b))
-
-// Version macro
-#define _WIN32XX_VER 0x0A40     // Win32++ version 10.4.0
 
 // Define the TRACE Macro.
 // In debug mode, TRACE send text to the debug/output pane, or an external
@@ -110,7 +110,7 @@ using namespace Win32xx;
   #endif
 #endif
 
-// Define the VERIFY macro
+// Define the VERIFY macro.
 // In debug mode, VERIFY asserts if the expression evaluates to zero.
 // In release mode, VERIFY evaluates the expression, but doesn't assert.
 #ifndef VERIFY

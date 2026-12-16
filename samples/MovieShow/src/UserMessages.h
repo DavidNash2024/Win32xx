@@ -5,13 +5,13 @@
 #pragma once
 
 // Messages called by CViewList.
-#define UWM_PLAYMOVIE                 (WM_APP + 0x0001)
-#define UWM_ONSELECTLISTITEM          (WM_APP + 0x0002)
-#define UWM_ONRCLICKLISTITEM          (WM_APP + 0x0003)
+constexpr UINT UWM_PLAYMOVIE        = WM_APP + 0x0001;
+constexpr UINT UWM_ONSELECTLISTITEM = WM_APP + 0x0002;
+constexpr UINT UWM_ONRCLICKLISTITEM = WM_APP + 0x0003;
 
 // Messages called by CTreeList.
-#define UWM_ONSELECTTREEITEM          (WM_APP + 0x0004)
-#define UWM_GETMOVIESDATA             (WM_APP + 0x0005)
-#define UWM_ONRCLICKTREEITEM          (WM_APP + 0x0006)
-#define UWM_BOXSETCHANGED             (WM_APP + 0x0007)
+constexpr UINT UWM_ONSELECTTREEITEM = WM_APP + 0x0004;
+constexpr UINT UWM_GETMOVIESDATA    = WM_APP + 0x0005;
+constexpr UINT UWM_ONRCLICKTREEITEM = WM_APP + 0x0006;
+constexpr UINT UWM_BOXSETCHANGED    = WM_APP + 0x0007;
 

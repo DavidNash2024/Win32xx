@@ -54,14 +54,14 @@
 
 #include "wxx_dialog.h"
 
-#define ID_APPLY_NOW   0x3021
-#define ID_WIZBACK     0x3023
-#define ID_WIZNEXT     0x3024
-#define ID_WIZFINISH   0x3025
-#define ID_HELP        0xE146
-
 namespace Win32xx
 {
+    constexpr UINT ID_APPLY_NOW = 0x3021;
+    constexpr UINT ID_WIZBACK   = 0x3023;
+    constexpr UINT ID_WIZNEXT   = 0x3024;
+    constexpr UINT ID_WIZFINISH = 0x3025;
+    constexpr UINT ID_HELP      = 0xE146;
+
     /////////////////////////////////////////////////////////////
     // This class provides support for property pages. A property
     // page is an individual page used in a property sheet.

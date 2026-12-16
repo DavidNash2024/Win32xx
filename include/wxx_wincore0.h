@@ -46,77 +46,58 @@
 #include "wxx_appcore0.h"
 #include "wxx_rect.h"
 
-#define POINTS_PER_INCH 72
-
-#ifndef WM_DPICHANGED
-  #define WM_DPICHANGED              0x02E0
-#endif
-
-#ifndef WM_DPICHANGED_BEFOREPARENT
-  #define WM_DPICHANGED_BEFOREPARENT 0x02E2
-#endif
-
-#ifndef WM_DPICHANGED_AFTERPARENT
-  #define WM_DPICHANGED_AFTERPARENT  0x02E3
-#endif
-
-#ifndef WM_GETDPISCALEDSIZE
-  #define WM_GETDPISCALEDSIZE        0x02E4
-#endif
-
-// Messages defined by Win32++
-// WM_APP range: 0x8000 through 0xBFFF
-// Note: The numbers defined for window messages don't always need to be unique. View windows defined by users for example,
-//  could use other user defined messages with the same number as those below without issue.
-#define UWM_DOCKACTIVATE      (WM_APP + 0x3F02) // Message - posted to dock ancestor when a docker is activated.
-#define UWM_DOCKDESTROYED     (WM_APP + 0x3F03) // Message - posted when docker is destroyed.
-#define UWM_DRAWRBBKGND       (WM_APP + 0x3F04) // Message - sent by rebar to parent to perform background drawing. Return TRUE if handled.
-#define UWM_DRAWSBBKGND       (WM_APP + 0x3F05) // Message - sent by statusbar to parent to perform background drawing. Return TRUE if handled.
-#define UWM_GETCDIALOG        (WM_APP + 0x3F06) // Message - returns a pointer to this CWnd if it inherits from CDialog.
-#define UWM_GETCDOCKCONTAINER (WM_APP + 0x3F07) // Message - returns a pointer to this CWnd if it inherits from CDockContainer.
-#define UWM_GETCDOCKER        (WM_APP + 0x3F08) // Message - returns a pointer to this CWnd if it inherits from CDocker.
-#define UWM_GETCFRAMET        (WM_APP + 0x3F09) // Message - returns a pointer to this CWnd if it inherits from CFrameT.
-#define UWM_GETCMENUBAR       (WM_APP + 0x3F0A) // Message - returns a pointer to this CWnd if it inherits from CMenuBar.
-#define UWM_GETCMDIFRAMET     (WM_APP + 0x3F0B) // Message - returns a pointer to this CWnd if it inherits from CMDIFrameT.
-#define UWM_GETCTABBEDMDI     (WM_APP + 0x3F0C) // Message - returns a pointer to this CWnd if it inherits from CTabbedMDI.
-#define UWM_GETCTOOLBAR       (WM_APP + 0x3F0D) // Message - returns a pointer to this CWnd if it inherits from CToolBar.
-#define UWM_GETCWND           (WM_APP + 0x3F0E) // Message - returns a pointer to this CWnd.
-#define UWM_GETFRAMEVIEW      (WM_APP + 0x3F0F) // Message - returns the HWND of the frame's view window. Used by CMenuBar.
-#define UWM_GETMBTHEME        (WM_APP + 0x3F10) // Message - returns a pointer to MenuBarTheme.
-#define UWM_GETRBTHEME        (WM_APP + 0x3F11) // Message - returns a pointer to ReBarTheme.
-#define UWM_GETSBTHEME        (WM_APP + 0x3F12) // Message - returns a pointer to StatusBarTheme.
-#define UWM_GETTBTHEME        (WM_APP + 0x3F13) // Message - returns a pointer to ToolBarTheme.
-#define UWM_MDIACTIVATED      (WM_APP + 0x3F14) // Message - sent by MDI child to MDIFrame when it is activated.
-#define UWM_MDIDESTROYED      (WM_APP + 0x3F15) // Message - sent by MDI client when a MDI child is destroyed.
-#define UWM_MDIGETACTIVE      (WM_APP + 0x3F16) // Message - sent by MDI client when the state of a MDI child is queried.
-#define UWM_POPUPMENU         (WM_APP + 0x3F17) // Message - creates the menubar popup menu.
-#define UWM_TBRESIZE          (WM_APP + 0x3F18) // Message - sent by toolbar to parent. Used by the rebar.
-#define UWM_TBWINPOSCHANGING  (WM_APP + 0x3F19) // Message - sent to parent. Toolbar is resizing.
-
-// Dock and tab messages.
-#define UWN_BARSTART          (WM_APP + 0x3F20) // Notification - sent by CDocker when the docker bar selected for move.
-#define UWN_BARMOVE           (WM_APP + 0x3F21) // Notification - sent by CDocker when the docker bar is moved.
-#define UWN_BAREND            (WM_APP + 0x3F22) // Notification - sent by CDocker when moving the docker bar has ended.
-#define UWN_DOCKSTART         (WM_APP + 0x3F23) // Notification - sent by CDocker when it's about to start undocking.
-#define UWN_DOCKMOVE          (WM_APP + 0x3F24) // Notification - sent by CDocker when the undocked docker is being moved.
-#define UWN_DOCKEND           (WM_APP + 0x3F25) // Notification - sent by CDocker when the docker has been docked.
-#define UMN_TABCHANGED        (WM_APP + 0x3F26) // Notification - sent by CTab when the tab size or position changed.
-#define UWN_TABDRAGGED        (WM_APP + 0x3F27) // Notification - sent by CTab when the tab is being dragged.
-#define UWN_TABCLOSE          (WM_APP + 0x3F28) // Notification - sent by CTab when a tab is about to be closed.
-#define UWN_UNDOCKED          (WM_APP + 0x3F29) // Notification - sent by docker when undocked.
-
-// Print preview messages.
-#define UWM_PREVIEWCLOSE      (WM_APP + 0x3F2A) // Message - sent by CPrintPreview when the 'Close' button is pressed.
-#define UWM_PREVIEWPRINT      (WM_APP + 0x3F2B) // Message - sent by CPrintPreview when the 'Print Now' button is pressed.
-#define UWM_PREVIEWSETUP      (WM_APP + 0x3F2C) // Message - sent by CPrintPreview when the 'Print Setup' is button pressed.
-
-
 namespace Win32xx
 {
+    // Messages defined by Win32++.
+    // WM_APP range: 0x8000 through 0xBFFF.
+    // Note: The numbers defined for window messages don't always need to be unique.
+    // View windows defined by users for example, could use other user defined messages
+    // with the same number as those below without issue.
+    constexpr UINT UWM_DOCKACTIVATE      = WM_APP + 0x3F02; // Message - posted to dock ancestor when a docker is activated.
+    constexpr UINT UWM_DOCKDESTROYED     = WM_APP + 0x3F03; // Message - posted when docker is destroyed.
+    constexpr UINT UWM_DRAWRBBKGND       = WM_APP + 0x3F04; // Message - sent by rebar to parent to perform background drawing. Return TRUE if handled.
+    constexpr UINT UWM_DRAWSBBKGND       = WM_APP + 0x3F05; // Message - sent by statusbar to parent to perform background drawing. Return TRUE if handled.
+    constexpr UINT UWM_GETCDIALOG        = WM_APP + 0x3F06; // Message - returns a pointer to this CWnd if it inherits from CDialog.
+    constexpr UINT UWM_GETCDOCKCONTAINER = WM_APP + 0x3F07; // Message - returns a pointer to this CWnd if it inherits from CDockContainer.
+    constexpr UINT UWM_GETCDOCKER        = WM_APP + 0x3F08; // Message - returns a pointer to this CWnd if it inherits from CDocker.
+    constexpr UINT UWM_GETCFRAMET        = WM_APP + 0x3F09; // Message - returns a pointer to this CWnd if it inherits from CFrameT.
+    constexpr UINT UWM_GETCMENUBAR       = WM_APP + 0x3F0A; // Message - returns a pointer to this CWnd if it inherits from CMenuBar.
+    constexpr UINT UWM_GETCMDIFRAMET     = WM_APP + 0x3F0B; // Message - returns a pointer to this CWnd if it inherits from CMDIFrameT.
+    constexpr UINT UWM_GETCTABBEDMDI     = WM_APP + 0x3F0C; // Message - returns a pointer to this CWnd if it inherits from CTabbedMDI.
+    constexpr UINT UWM_GETCTOOLBAR       = WM_APP + 0x3F0D; // Message - returns a pointer to this CWnd if it inherits from CToolBar.
+    constexpr UINT UWM_GETCWND           = WM_APP + 0x3F0E; // Message - returns a pointer to this CWnd.
+    constexpr UINT UWM_GETFRAMEVIEW      = WM_APP + 0x3F0F; // Message - returns the HWND of the frame's view window. Used by CMenuBar.
+    constexpr UINT UWM_GETMBTHEME        = WM_APP + 0x3F10; // Message - returns a pointer to MenuBarTheme.
+    constexpr UINT UWM_GETRBTHEME        = WM_APP + 0x3F11; // Message - returns a pointer to ReBarTheme.
+    constexpr UINT UWM_GETSBTHEME        = WM_APP + 0x3F12; // Message - returns a pointer to StatusBarTheme.
+    constexpr UINT UWM_GETTBTHEME        = WM_APP + 0x3F13; // Message - returns a pointer to ToolBarTheme.
+    constexpr UINT UWM_MDIACTIVATED      = WM_APP + 0x3F14; // Message - sent by MDI child to MDIFrame when it is activated.
+    constexpr UINT UWM_MDIDESTROYED      = WM_APP + 0x3F15; // Message - sent by MDI client when a MDI child is destroyed.
+    constexpr UINT UWM_MDIGETACTIVE      = WM_APP + 0x3F16; // Message - sent by MDI client when the state of a MDI child is queried.
+    constexpr UINT UWM_POPUPMENU         = WM_APP + 0x3F17; // Message - creates the menubar popup menu.
+    constexpr UINT UWM_TBRESIZE          = WM_APP + 0x3F18; // Message - sent by toolbar to parent. Used by the rebar.
+    constexpr UINT UWM_TBWINPOSCHANGING  = WM_APP + 0x3F19; // Message - sent to parent. Toolbar is resizing.
+    constexpr UINT UWM_WINDOWCREATED     = WM_APP + 0x3F20; // Message - posted when a window is created or attached.
+        
+    // Dock and tab messages.
+    constexpr UINT UWN_BARSTART          = WM_APP + 0x3F21; // Notification - sent by CDocker when the docker bar selected for move.
+    constexpr UINT UWN_BARMOVE           = WM_APP + 0x3F22; // Notification - sent by CDocker when the docker bar is moved.
+    constexpr UINT UWN_BAREND            = WM_APP + 0x3F23; // Notification - sent by CDocker when moving the docker bar has ended.
+    constexpr UINT UWN_DOCKSTART         = WM_APP + 0x3F24; // Notification - sent by CDocker when it's about to start undocking.
+    constexpr UINT UWN_DOCKMOVE          = WM_APP + 0x3F25; // Notification - sent by CDocker when the undocked docker is being moved.
+    constexpr UINT UWN_DOCKEND           = WM_APP + 0x3F26; // Notification - sent by CDocker when the docker has been docked.
+    constexpr UINT UMN_TABCHANGED        = WM_APP + 0x3F27; // Notification - sent by CTab when the tab size or position changed.
+    constexpr UINT UWN_TABDRAGGED        = WM_APP + 0x3F28; // Notification - sent by CTab when the tab is being dragged.
+    constexpr UINT UWN_TABCLOSE          = WM_APP + 0x3F29; // Notification - sent by CTab when a tab is about to be closed.
+    constexpr UINT UWN_UNDOCKED          = WM_APP + 0x3F2A; // Notification - sent by docker when undocked.
 
-    //////////////////////////////////////////
-    // Registered messages defined by Win32++.
-    const UINT UWM_WINDOWCREATED = ::RegisterWindowMessage(_T("UWM_WINDOWCREATED"));    // Posted when a window is created or attached.
+    // Print preview messages.
+    constexpr UINT UWM_PREVIEWCLOSE      = WM_APP + 0x3F2B; // Message - sent by CPrintPreview when the 'Close' button is pressed.
+    constexpr UINT UWM_PREVIEWPRINT      = WM_APP + 0x3F2C; // Message - sent by CPrintPreview when the 'Print Now' button is pressed.
+    constexpr UINT UWM_PREVIEWSETUP      = WM_APP + 0x3F2D; // Message - sent by CPrintPreview when the 'Print Setup' is button pressed.
+
+    // Point size to logical inch.
+    constexpr int POINTS_PER_INCH = 72;
 
     ////////////////////////////////////////////////////////////////
     // The CWnd class manages a generic window. Other classes

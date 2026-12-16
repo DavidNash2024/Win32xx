@@ -5,10 +5,10 @@
 #pragma once
 
 // User defined messages used in this application.
-#define UWM_HISTORYCHANGED        (WM_APP + 0x0001)
-#define UWM_NAVIGATIONCOMPLETED   (WM_APP + 0x0002)
-#define UWM_NAVIGATIONSTARTED     (WM_APP + 0x0003)
-#define UWM_SOURCECHANGED         (WM_APP + 0x0004)
+constexpr UINT UWM_HISTORYCHANGED      = WM_APP + 0x0001;
+constexpr UINT UWM_NAVIGATIONCOMPLETED = WM_APP + 0x0002;
+constexpr UINT UWM_NAVIGATIONSTARTED   = WM_APP + 0x0003;
+constexpr UINT UWM_SOURCECHANGED       = WM_APP + 0x0004;
 
 // UWM_HISTORYCHANGED parameters
 //   wparam - This parameter is not used.

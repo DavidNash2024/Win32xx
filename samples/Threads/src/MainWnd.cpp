@@ -161,8 +161,7 @@ LRESULT CMainWindow::OnSize(UINT, WPARAM, LPARAM)
 LRESULT CMainWindow::OnWindowCreated()
 {
     CString str;
-    ++m_windowsCount;
-    str.Format(L"Created Window %d", m_windowsCount);
+    str << L"Created Window " << ++m_windowsCount;
     AppendText(str);
 
     if (m_windowsCount == m_maxWindows)

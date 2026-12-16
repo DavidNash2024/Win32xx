@@ -6,8 +6,8 @@
 #include "Mainfrm.h"
 #include "resource.h"
 
-#define UWM_ADDCOMBOBAND    (WM_APP + 0x0001)
-#define UWM_ARRANGEBANDS    (WM_APP + 0x0002)
+constexpr UINT UWM_ADDCOMBOBAND = WM_APP + 0x0001;
+constexpr UINT UWM_ARRANGEBANDS = WM_APP + 0x0002;
 
 
 ///////////////////////////////////

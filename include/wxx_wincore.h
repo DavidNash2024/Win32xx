@@ -1222,12 +1222,6 @@ namespace Win32xx
     inline LRESULT CWnd::WndProcDefault(UINT msg, WPARAM wparam, LPARAM lparam)
     {
         LRESULT result = 0;
-        if (msg == UWM_WINDOWCREATED)
-        {
-            OnInitialUpdate();
-            return 0;
-        }
-
         switch (msg)
         {
         case WM_CLOSE:
@@ -1288,7 +1282,6 @@ namespace Win32xx
             if (result != 0) return result;
             break;
         }
-
         case WM_PAINT:
         {
             // OnPaint calls OnDraw when appropriate.
@@ -1299,12 +1292,10 @@ namespace Win32xx
         {
             CDC dc(reinterpret_cast<HDC>(wparam));
             BOOL preventErasure;
-
             preventErasure = OnEraseBkgnd(dc);
             if (preventErasure) return TRUE;
             break;
         }
-
         // A set of messages to be reflected back to the control that generated them.
         case WM_CTLCOLORBTN:
         case WM_CTLCOLOREDIT:
@@ -1326,11 +1317,15 @@ namespace Win32xx
             if (result != 0) return result;    // Message processed so return.
             break;    // Do default processing when message not already processed.
         }
-
         case UWM_GETCWND:
         {
             assert(this == GetCWndPtr(m_wnd));
             return reinterpret_cast<LRESULT>(this);
+        }
+        case UWM_WINDOWCREATED:
+        {
+            OnInitialUpdate();
+            return 0;
         }
 
         default: break;
