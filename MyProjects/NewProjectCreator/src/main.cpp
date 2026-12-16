@@ -3,14 +3,14 @@
 //
 
 #include "pch.h"
-#include "DialogApp.h"
+#include "NewProjectApp.h"
 
 int WINAPI wWinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPWSTR, _In_ int)
 {
     try
     {
         // Start Win32++.
-        CDialogApp theApp;
+        CNewProjectApp theApp;
 
         // Run the application.
         return theApp.Run();

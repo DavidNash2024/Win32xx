@@ -352,19 +352,19 @@
         <None Include="..\..\..\include\wxx_wincore0.h">
             <BuildOrder>62</BuildOrder>
         </None>
-        <CppCompile Include="..\src\DialogApp.cpp">
+        <CppCompile Include="..\src\NewProjectApp.cpp">
             <BuildOrder>0</BuildOrder>
         </CppCompile>
-        <None Include="..\src\DialogApp.h">
+        <None Include="..\src\NewProjectApp.h">
             <BuildOrder>1</BuildOrder>
         </None>
         <CppCompile Include="..\src\main.cpp">
             <BuildOrder>2</BuildOrder>
         </CppCompile>
-        <CppCompile Include="..\src\MyDialog.cpp">
+        <CppCompile Include="..\src\MainDialog.cpp">
             <BuildOrder>3</BuildOrder>
         </CppCompile>
-        <None Include="..\src\MyDialog.h">
+        <None Include="..\src\MainDialog.h">
             <BuildOrder>4</BuildOrder>
         </None>
         <CppCompile Include="..\src\pch.cpp">

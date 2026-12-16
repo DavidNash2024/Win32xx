@@ -1,16 +1,17 @@
 /////////////////////////////
-// MyDialog.h
+// MainDialog.h
 //
 
 #pragma once
 
-///////////////////////////////////////////////////
-// CMyDialog manages the application's main dialog.
-class CMyDialog : public CDialog
+/////////////////////////////////////////////////////
+// CMainDialog manages the application's main dialog.
+//
+class CMainDialog : public CDialog
 {
 public:
-    CMyDialog(UINT resID);
-    virtual ~CMyDialog() override = default;
+    CMainDialog(UINT resID);
+    virtual ~CMainDialog() override = default;
 
     void CopyFromBoilerPlate(std::wstring_view pathName);
     int  GetSelectedRadioButton();
@@ -25,8 +26,8 @@ protected:
     virtual BOOL    OnCommand(WPARAM wparam, LPARAM lparam) override;
 
 private:
-    CMyDialog(const CMyDialog&) = delete;
-    CMyDialog& operator=(const CMyDialog&) = delete;
+    CMainDialog(const CMainDialog&) = delete;
+    CMainDialog& operator=(const CMainDialog&) = delete;
 
     BOOL OnCreateProject();
 

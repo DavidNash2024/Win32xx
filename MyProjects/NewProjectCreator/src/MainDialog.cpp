@@ -1,9 +1,9 @@
 /////////////////////////////
-// MyDialog.cpp
+// MainDialog.cpp
 //
 
 #include "pch.h"
-#include "MyDialog.h"
+#include "MainDialog.h"
 #include "resource.h"
 #include <iostream>
 #include <filesystem>
@@ -11,17 +11,17 @@
 namespace fs = std::filesystem;
 
 /////////////////////////////////
-// CMyDialog function definitions
+// CMainDialog function definitions
 //
 
 // Constructor.
-CMyDialog::CMyDialog(UINT resID) : CDialog(resID)
+CMainDialog::CMainDialog(UINT resID) : CDialog(resID)
 {
 }
 
 // Copies the complete project from the appropriate BoilerPlate folder.
 // Can throw a fs::filesystem_error exception.
-void CMyDialog::CopyFromBoilerPlate(std::wstring_view pathName)
+void CMainDialog::CopyFromBoilerPlate(std::wstring_view pathName)
 {
     int radioButtonID = GetSelectedRadioButton();
     fs::path source;
@@ -45,7 +45,7 @@ void CMyDialog::CopyFromBoilerPlate(std::wstring_view pathName)
 }
 
 // Process the dialog's window messages.
-INT_PTR CMyDialog::DialogProc(UINT msg, WPARAM wparam, LPARAM lparam)
+INT_PTR CMainDialog::DialogProc(UINT msg, WPARAM wparam, LPARAM lparam)
 {
     try
     {
@@ -82,7 +82,7 @@ INT_PTR CMyDialog::DialogProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 // Returns the resource ID of the selected radio button.
-int CMyDialog::GetSelectedRadioButton()
+int CMainDialog::GetSelectedRadioButton()
 {
     int selectedId = 0;
 
@@ -98,7 +98,7 @@ int CMyDialog::GetSelectedRadioButton()
     return selectedId;
 }
 
-bool CMyDialog::IsValidProjectName(std::wstring_view projectName)
+bool CMainDialog::IsValidProjectName(std::wstring_view projectName)
 {
     if (projectName.empty() || projectName.find(L'.') != std::wstring::npos)
         return false;
@@ -107,7 +107,7 @@ bool CMyDialog::IsValidProjectName(std::wstring_view projectName)
 }
 
 // Respond to the command messages (WM_COMMAND) from the dialog's controls.
-BOOL CMyDialog::OnCommand(WPARAM wparam, LPARAM)
+BOOL CMainDialog::OnCommand(WPARAM wparam, LPARAM)
 {
     UINT id = LOWORD(wparam);
     switch (id)
@@ -118,7 +118,7 @@ BOOL CMyDialog::OnCommand(WPARAM wparam, LPARAM)
 }
 
 // Creates the new project using the name specified in the dialog.
-BOOL CMyDialog::OnCreateProject()
+BOOL CMainDialog::OnCreateProject()
 {
     Trace(L"\n*** Creating a new Win32++ project ***\n");
 
@@ -158,7 +158,7 @@ BOOL CMyDialog::OnCreateProject()
             ReplaceTextInFiles(projectName);
 
             CString output;
-            output <<  L"Win32++ Project: '" << projectName << L"' succesfully created";
+            output <<  L"Win32++ Project: '" << projectName << L"' successfully created";
             Trace(L"*** " + output + L" ***\n\n");
             TaskDialogBox(*this, output.c_str(), L"Succeeded!");
             EndDialog(0);
@@ -191,14 +191,14 @@ BOOL CMyDialog::OnCreateProject()
 }
 
 // Called when the dialog window is destroyed.
-void CMyDialog::OnDestroy()
+void CMainDialog::OnDestroy()
 {
     // End the application
     ::PostQuitMessage(0);
 }
 
 // Called before the dialog is about to be displayed.
-BOOL CMyDialog::OnInitDialog()
+BOOL CMainDialog::OnInitDialog()
 {
     // Set the application icon.
     SetIconLarge(IDW_MAIN);
@@ -219,7 +219,7 @@ BOOL CMyDialog::OnInitDialog()
 
 // Renames the project's project files to match the project name.
 // Can throw a fs::filesystem_error exception.
-void CMyDialog::RenameProjectFiles(std::wstring_view projectName)
+void CMainDialog::RenameProjectFiles(std::wstring_view projectName)
 {
     fs::path folderPath = L"..\\..";
     folderPath /= projectName;
@@ -242,7 +242,7 @@ void CMyDialog::RenameProjectFiles(std::wstring_view projectName)
 
 // Replaces the "NewProject" string in the project files with the
 // project name. Can throw a CFileException.
-void CMyDialog::ReplaceTextInFiles(std::wstring_view projectName)
+void CMainDialog::ReplaceTextInFiles(std::wstring_view projectName)
 {
     const std::wstring target = L"NewProject";
     fs::path folderPath = L"..\\..";

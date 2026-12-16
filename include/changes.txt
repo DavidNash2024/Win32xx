@@ -1,5 +1,8 @@
 Version 10.4
 ============
+This version adds the NewProjectCreator utility, used to create new Win32++
+projects. The C++ Builder project files in the samples have been updated to
+support C++ Builder 13.
 
 New Features and Enhancements
 -----------------------------
@@ -19,12 +22,12 @@ New Features and Enhancements
   Refer to the Readme.txt file provided with this utility for more information
   on how to use it.
 
+* Updated Win32++ projects for C++ Builder 13 CE. Previous versions of
+  C++ Builder are no longer supported by Win32++.
+
 * Updated CCriticalSection and CThreadLock.
   CCriticalSection and CThreadLock now use std::recursive_mutex. This replaces
   the InitializeCriticalSection Windows API function call used previously.
-
-* Updated Win32++ projects for C++ Builder 13 CE. Previous versions of
-  C++ Builder are no longer supported by Win32++.
 
 * Updated CPoint, CRect and CSize.
   The constructors for these classes now use the aggregate initialization
@@ -40,10 +43,12 @@ New Features and Enhancements
 
 Changes in detail
 -----------------
-Added MyProjects                         - a folder for new Win32++ projects
-Added NewProjectCreator                  - a utility for creating Win32++ projects
-Added CStringT::GetBuffer                - additional member function overload
-Added CTestArchive                       - a unit test
+Added MyProjects                     - a folder for new Win32++ projects
+Added NewProjectCreator              - a utility for creating new Win32++ projects
+Added CStringT::GetBuffer            - additional member function overload
+Added CTestArchive                   - a unit test for CArchive
+Converted CCriticalSection           - to a type alias
+Converted CThreadLock                - to a type alias
 Removed CWebBrowser
 
 Updated sample projects for C++ Builder 13 support 

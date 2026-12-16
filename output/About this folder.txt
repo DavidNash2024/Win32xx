@@ -1,0 +1,1 @@
+When tools compile the samples, the executable programs are placed in this folder.

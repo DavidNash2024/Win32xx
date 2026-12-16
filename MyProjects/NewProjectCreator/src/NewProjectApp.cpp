@@ -1,23 +1,23 @@
 /////////////////////////////
-// DialogApp.cpp
+// NewProjectApp.cpp
 //
 
 #include "pch.h"
-#include "DialogApp.h"
+#include "NewProjectApp.h"
 #include "resource.h"
 
 
 //////////////////////////////////
-// CDialogApp function definitions
+// CNewProjectApp function definitions
 //
 
 // Constructor.
-CDialogApp::CDialogApp() : m_myDialog(IDD_DIALOG1)
+CNewProjectApp::CNewProjectApp() : m_myDialog(IDD_DIALOG1)
 {
 }
 
 // Called when the application starts.
-BOOL CDialogApp::InitInstance()
+BOOL CNewProjectApp::InitInstance()
 {
     // Display the modal dialog.
     m_myDialog.DoModal();   // throws a CWinException on failure.

@@ -19,9 +19,9 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\src\DialogApp.cpp" />
+    <ClCompile Include="..\src\NewProjectApp.cpp" />
     <ClCompile Include="..\src\main.cpp" />
-    <ClCompile Include="..\src\MyDialog.cpp" />
+    <ClCompile Include="..\src\MainDialog.cpp" />
     <ClCompile Include="..\src\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -84,8 +84,8 @@
     <ClInclude Include="..\..\..\include\wxx_treeview.h" />
     <ClInclude Include="..\..\..\include\wxx_wincore.h" />
     <ClInclude Include="..\..\..\include\wxx_wincore0.h" />
-    <ClInclude Include="..\src\DialogApp.h" />
-    <ClInclude Include="..\src\MyDialog.h" />
+    <ClInclude Include="..\src\NewProjectApp.h" />
+    <ClInclude Include="..\src\MainDialog.h" />
     <ClInclude Include="..\src\resource.h" />
     <ClInclude Include="..\src\pch.h" />
   </ItemGroup>
