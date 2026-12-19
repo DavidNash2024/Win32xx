@@ -4045,8 +4045,8 @@ namespace Win32xx
 
         if (msimg32 != nullptr)
         {
-            using PGRADIENTFILL = BOOL(WINAPI*)(HDC, PTRIVERTEX, ULONG, PVOID, ULONG, ULONG);
-            PGRADIENTFILL pGradientFill = reinterpret_cast<PGRADIENTFILL>(
+            using PGRADIENTFILL = BOOL (WINAPI*)(HDC, PTRIVERTEX, ULONG, PVOID, ULONG, ULONG);
+            auto pGradientFill = reinterpret_cast<PGRADIENTFILL>(
                 reinterpret_cast<void*>(::GetProcAddress(msimg32, "GradientFill")));
 
             if (pGradientFill != nullptr)

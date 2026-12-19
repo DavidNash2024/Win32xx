@@ -275,7 +275,7 @@ namespace Win32xx
     inline BOOL CListView::GetCheckState(int item) const
     {
         assert(IsWindow());
-        return ListView_GetCheckState(*this, item);
+        return ListView_GetCheckState(*this, item) ? TRUE : FALSE;
     }
 
     // Retrieves the attributes of the list-view control's column.

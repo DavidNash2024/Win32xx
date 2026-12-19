@@ -2787,20 +2787,20 @@ namespace Win32xx
         int dpi = GetDeviceCaps(clientDC, LOGPIXELSX);
 
         // Retrieve the monitor's dpi if we can.
-        using PGETDPIFORMONITOR = HRESULT (WINAPI*)(HMONITOR hmonitor,
+        using GetDpiForMonitorFn = HRESULT (WINAPI*)(HMONITOR hmonitor, 
             int dpiType, UINT* dpiX, UINT* dpiY);
         HMODULE shcore = ::GetModuleHandle(_T("shcore"));
         if (shcore)
         {
-            PGETDPIFORMONITOR pGetDpiForMonitor = reinterpret_cast<PGETDPIFORMONITOR>(
+            auto GetDpiForMonitor = reinterpret_cast<GetDpiForMonitorFn>(
                 reinterpret_cast<void*>(::GetProcAddress(shcore, "GetDpiForMonitor")));
 
-            if (pGetDpiForMonitor)
+            if (GetDpiForMonitor)
             {
                 HMONITOR hMonitor = ::MonitorFromWindow(wnd, MONITOR_DEFAULTTOPRIMARY);
                 UINT dpiX;
                 UINT dpiY;
-                HRESULT hr = pGetDpiForMonitor(hMonitor, 0, &dpiX, &dpiY);
+                HRESULT hr = GetDpiForMonitor(hMonitor, 0, &dpiX, &dpiY);
                 if (SUCCEEDED(hr))
                 {
                     dpi = static_cast<int>(dpiX);
@@ -2992,7 +2992,7 @@ namespace Win32xx
                             int currentTabIndex = -1;
                             for (size_t k = tab; k < containerCount; ++k)
                             {
-                                CDocker* pCheckDocker = GetDockFromView(pParentContainer->GetContainerFromIndex(static_cast<int>(k)));
+                                CDocker* pCheckDocker = GetDockFromView(pParentContainer->GetContainerFromIndex(k));
                                 if (pCheckDocker && static_cast<UINT>(pCheckDocker->GetDockID()) == targetID)
                                 {
                                     currentTabIndex = static_cast<int>(k);
@@ -4052,7 +4052,7 @@ namespace Win32xx
         for (size_t u2 = 0; u2 < containerCount; ++u2)
         {
             dockContainerName.Format(_T("Tab%u"), static_cast<UINT>(u2));
-            CDockContainer* pTab = pContainer->GetContainerFromIndex(static_cast<int>(u2));
+            CDockContainer* pTab = pContainer->GetContainerFromIndex(u2);
             if (pTab == nullptr)
                 throw CUserException();
 

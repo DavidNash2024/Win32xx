@@ -176,7 +176,7 @@ namespace Win32xx
         HMODULE user = ::GetModuleHandle(_T("user32.dll"));
         if (user && ::IsWindow(wnd))
         {
-            PGETDPIFORWINDOW pGetDpiForWindow = reinterpret_cast<PGETDPIFORWINDOW>(
+            auto pGetDpiForWindow = reinterpret_cast<PGETDPIFORWINDOW>(
                 reinterpret_cast<void*>(::GetProcAddress(user, "GetDpiForWindow")));
 
             if (pGetDpiForWindow != nullptr)
@@ -2576,7 +2576,7 @@ namespace Win32xx
         if (theme != nullptr)
         {
             using SETWINDOWTHEME = HRESULT (WINAPI*)(HWND, LPCWSTR, LPCWSTR);
-            SETWINDOWTHEME pfn = reinterpret_cast<SETWINDOWTHEME>(
+            auto pfn = reinterpret_cast<SETWINDOWTHEME>(
                 reinterpret_cast<void*>(::GetProcAddress(theme, "SetWindowTheme")));
 
             result = pfn(*this, subAppName, subIdList);

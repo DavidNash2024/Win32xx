@@ -93,6 +93,9 @@ namespace Win32xx
         STDMETHODIMP_(UINT32) GetRibbonHeight() const;
 
     private:
+        CRibbonT(const CRibbonT&) = delete;
+        CRibbonT& operator=(const CRibbonT&) = delete;
+
         Microsoft::WRL::ComPtr<IUIFramework> m_pFramework = nullptr;
         T* m_pWnd;
     };
@@ -119,6 +122,9 @@ namespace Win32xx
             STDMETHODIMP GetValue(__in REFPROPERTYKEY key, __out PROPVARIANT* value) override;
 
         private:
+            CRecentFiles(const CRecentFiles&) = delete;
+            CRecentFiles& operator=(const CRecentFiles&) = delete;
+
             WCHAR m_displayName[MAX_PATH];
             WCHAR m_fullPath[MAX_PATH];
         };

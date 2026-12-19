@@ -225,7 +225,7 @@ namespace Win32xx
         m_stream = std::make_unique<std::fstream>(std::filesystem::path(fileName), openMode);
         if (!m_stream->is_open())
         {
-            const DWORD err = ::GetLastError();
+            const LONG err = static_cast<LONG>(::GetLastError());
             throw CFileException(m_filePath, err ? err : ERROR_OPEN_FAILED);
         }
 
@@ -364,7 +364,7 @@ namespace Win32xx
             m_pStream->write(static_cast<const char*>(buffer), static_cast<std::streamsize>(size));
             if (!m_pStream->good())
             {
-                const DWORD err = ::GetLastError();
+                const LONG err = static_cast<LONG>(::GetLastError());
                 throw CFileException(m_filePath, err ? err : ERROR_WRITE_FAULT);
             }
         }

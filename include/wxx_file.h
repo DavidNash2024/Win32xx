@@ -413,7 +413,7 @@ namespace Win32xx
 
         if (!::ReadFile(m_file, buffer, count, &read, nullptr))
         {
-            DWORD error = ::GetLastError();
+            int error = static_cast<int>(::GetLastError());
             throw CFileException(GetFilePath(), GetApp()->MsgFileRead(), error);
         }
         return read;
@@ -478,7 +478,7 @@ namespace Win32xx
 
         if (buffSize > 0)
         {
-            LPTSTR pBuffer = m_filePath.GetBuffer(buffSize);
+            LPTSTR pBuffer = m_filePath.GetBuffer(static_cast<int>(buffSize));
             ::GetFullPathName(fileName, buffSize, pBuffer, &pFileName);
 
             // Extract the filename before releasing the buffer.

@@ -265,7 +265,7 @@ namespace Win32xx
         CRect GetReBarBandDrawRect(CReBar& rebar, int band);
         int  GetToolbarDropDownWidth(CDC& drawDC, bool isDropDown, bool isWholeDropDown);
         void GetToolbarImagePosition(CToolBar* pTB, CDC& drawDC, UINT state, CRect rc,
-            int item, int* xImagePos, int* yImagePos);
+            UINT item, int* xImagePos, int* yImagePos);
         CImageList GetToolbarStateImages(CToolBar* pTB, UINT state);
         CSize GetToolbarTextSize(CDC& drawDC, CToolBar* pTB, UINT item);
         CRect ExcludeChildRect(const CRect& clientRect, HWND child) const;
@@ -612,15 +612,14 @@ namespace Win32xx
     template <class T>
     inline void CFrameT<T>::AddMRUEntry(LPCTSTR mruEntry)
     {
-        if (mruEntry)
+        if (mruEntry && *mruEntry != _T('\0') && m_maxMRU > 0)
         {
-            RemoveMRUEntry(mruEntry);
-            m_mruEntries.insert(m_mruEntries.begin(), mruEntry);
+            CString entry(mruEntry);
+            RemoveMRUEntry(entry);
+            m_mruEntries.insert(m_mruEntries.begin(), std::move(entry));
+
             if (m_mruEntries.size() > m_maxMRU)
-            {
-                m_mruEntries.erase(m_mruEntries.begin() + static_cast<
-                    std::size_t>(m_maxMRU), m_mruEntries.end());
-            }
+                m_mruEntries.resize(m_maxMRU);
 
             UpdateMRUMenu();
         }
@@ -1322,31 +1321,26 @@ namespace Win32xx
     inline BOOL CFrameT<T>::DrawStatusBarBkgnd(CDC& dc, CStatusBar& statusbar)
     {
         BOOL isDrawn = FALSE;
-
-        // XP Themes are required to modify the statusbar's background.
-        if (IsXPThemed())
+        const StatusBarTheme& sbTheme = GetStatusBarTheme();
+        if (sbTheme.UseThemes)
         {
-            const StatusBarTheme& sbTheme = GetStatusBarTheme();
-            if (sbTheme.UseThemes)
-            {
-                // Create our memory DC.
-                CRect rc = statusbar.GetClientRect();
-                int width = rc.Width();
-                int height = rc.Height();
-                CMemDC memDC(dc);
-                memDC.CreateCompatibleBitmap(dc, width, height);
+            // Create our memory DC.
+            CRect rc = statusbar.GetClientRect();
+            int width = rc.Width();
+            int height = rc.Height();
+            CMemDC memDC(dc);
+            memDC.CreateCompatibleBitmap(dc, width, height);
 
-                // Fill the background with a color gradient.
-                memDC.GradientFill(sbTheme.clrBkgnd1, sbTheme.clrBkgnd2,
-                    statusbar.GetClientRect(), FALSE);
+            // Fill the background with a color gradient.
+            memDC.GradientFill(sbTheme.clrBkgnd1, sbTheme.clrBkgnd2,
+                statusbar.GetClientRect(), FALSE);
 
-                // Copy the Memory DC to the window's DC.
-                dc.BitBlt(0, 0, width, height, memDC, 0, 0, SRCCOPY);
+            // Copy the Memory DC to the window's DC.
+            dc.BitBlt(0, 0, width, height, memDC, 0, 0, SRCCOPY);
 
-                isDrawn = TRUE;
-            }
+            isDrawn = TRUE;
         }
-
+      
         return isDrawn;
     }
 
@@ -1700,7 +1694,7 @@ namespace Win32xx
         pChild->ScreenToClient(childRect);
 
         // Determine our drawing rectangle.
-        int startPad = IsXPThemed() ? 2 : 0;
+        constexpr int startPad = 2;
         CRect drawRect = bandRect;
         CRect borderRect = rebar.GetBandBorders(band);
 
@@ -1765,7 +1759,7 @@ namespace Win32xx
     // the BTNS_WHOLEDROPDOWN and BTNS_DROPDOWN styles.
     template <class T>
     inline void CFrameT<T>::GetToolbarImagePosition(CToolBar* pTB, CDC& drawDC,
-        UINT state, CRect rc, int item, int* xImagePos, int* yImagePos)
+        UINT state, CRect rc, UINT item, int* xImagePos, int* yImagePos)
     {
         // Determine the button state.
         DWORD style = pTB->GetButtonStyle(item);
@@ -1777,7 +1771,7 @@ namespace Win32xx
         int pressedOffset = (state & CDIS_SELECTED) ? 1 : 0;
         CImageList toolbarImages = GetToolbarStateImages(pTB, state);
         CSize szImage = toolbarImages.GetIconSize();
-        CSize textSize = GetToolbarTextSize(drawDC, pTB, item);
+        CSize textSize = GetToolbarTextSize(drawDC, pTB, static_cast<UINT>(item));
         int dropDownWidth = GetToolbarDropDownWidth(drawDC, isDropDown, isWholeDropDown);
         if (isListToolbar)
         {
@@ -1853,10 +1847,10 @@ namespace Win32xx
         WCHAR themeName[31] = L"";
         if (theme != nullptr)
         {
-            using GETCURRENTTHEMENAME = HRESULT (WINAPI*)(LPWSTR, int, LPWSTR, int, LPWSTR, int);
-            GETCURRENTTHEMENAME pfn = reinterpret_cast<GETCURRENTTHEMENAME>(
-                reinterpret_cast<void*>(::GetProcAddress(theme, "GetCurrentThemeName")));
-            pfn(nullptr, 0, themeName, 30, nullptr, 0);
+            using GetCurrentThemeNameFn = HRESULT (WINAPI*)(LPWSTR, int, LPWSTR, int, LPWSTR, int);
+            auto GetCurrentThemeName = reinterpret_cast<GetCurrentThemeNameFn>(reinterpret_cast<void*>(
+                ::GetProcAddress(theme, "GetCurrentThemeName")));
+            GetCurrentThemeName(nullptr, 0, themeName, 30, nullptr, 0);
         }
 
         return CString(themeName);
@@ -1962,16 +1956,16 @@ namespace Win32xx
                 if (ERROR_SUCCESS != key.QueryDWORDValue(_T("StatusBar"), statusBar)) statusBar = 1;
                 if (ERROR_SUCCESS != key.QueryDWORDValue(_T("ToolBar"), toolBar)) toolBar = 1;
 
-                int l = static_cast<int>(left);
-                int t = static_cast<int>(top);
-                int r = static_cast<int>(left + width);
-                int b = static_cast<int>(top + height);
+                DWORD l = left;
+                DWORD t = top;
+                DWORD r = left + width;
+                DWORD b = top + height;
 
                 if (width <= 0 || height <= 0)
                     throw CUserException();
 
-                CPoint midpoint((l + r) / 2, (t + b) / 2);
-                CPoint midtop((l + r) / 2, t);
+                CPoint midpoint(int(l + r) / 2, int(t + b) / 2);
+                CPoint midtop(int(l + r) / 2, (int)t);
                 HMONITOR monitor = ::MonitorFromPoint(midpoint, MONITOR_DEFAULTTONULL);
 
                 // Reposition safely to the primary monitor if offscreen
@@ -1989,15 +1983,15 @@ namespace Win32xx
                     (width <= 0 || height <= 0))
                 {
                     // Auto-adjust to fit work area bounds safely.
-                    if (width > (DWORD)workArea.Width()) width = workArea.Width();
-                    if (height > (DWORD)workArea.Height()) height = workArea.Height();
-                    l = workArea.left;
-                    t = workArea.top;
+                    if (width > DWORD(workArea.Width())) width = DWORD(workArea.Width());
+                    if (height > DWORD(workArea.Height())) height = DWORD(workArea.Height());
+                    l = DWORD(workArea.left);
+                    t = DWORD(workArea.top);
                     r = l + width;
                     b = t + height;
                 }
 
-                values.position = CRect(l, t, r, b);
+                values.position = CRect(int(l), int(t), int(r), int(b));
                 values.showCmd = (SW_MAXIMIZE == showCmd) ? SW_MAXIMIZE : SW_SHOW;
                 values.showStatusBar = (statusBar & 1) ? TRUE : FALSE;
                 values.showToolBar = (toolBar & 1) ? TRUE : FALSE;

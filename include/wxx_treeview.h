@@ -270,7 +270,7 @@ namespace Win32xx
     inline CImageList CTreeView::GetImageList(int imageType) const
     {
         assert(IsWindow());
-        HIMAGELIST images = TreeView_GetImageList( *this, imageType);
+        HIMAGELIST images = TreeView_GetImageList( *this, static_cast<WPARAM>(imageType));
         return CImageList(images);
     }
 

@@ -62,7 +62,6 @@ namespace Win32xx
         COLORREF clrText;       // Color for the menu bar text
     };
 
-
     // Defines the theme colors and options for the ReBar
     struct ReBarTheme
     {
@@ -79,7 +78,6 @@ namespace Win32xx
         BOOL UseLines;          // Displays horizontal lines between bands
     };
 
-
     // Defines the theme colors and options for the StatusBar
     struct StatusBarTheme
     {
@@ -88,7 +86,6 @@ namespace Win32xx
         COLORREF clrBkgnd2;     // Color 2 for statusbar background
         COLORREF clrText;       // Text Color
     };
-
 
     // Defines the theme colors for the ToolBar
     struct ToolBarTheme
@@ -100,30 +97,6 @@ namespace Win32xx
         COLORREF clrPressed2;   // Color 2 for pressed button
         COLORREF clrOutline;    // Color for border outline
     };
-
-    // Returns TRUE if Aero themes are being used.
-    inline BOOL IsAeroThemed()
-    {
-        BOOL isAeroThemed = FALSE;
-        HMODULE module = ::GetModuleHandle(_T("uxtheme.dll"));
-        if (module != nullptr)
-        {
-            // Declare pointers to IsCompositionActive function.
-            typedef BOOL (WINAPI *PFN_ISCOMPOSITIONACTIVE)();
-            PFN_ISCOMPOSITIONACTIVE pIsCompositionActive = reinterpret_cast<PFN_ISCOMPOSITIONACTIVE>(
-                    reinterpret_cast<void*>(::GetProcAddress(module, "IsCompositionActive")));
-
-            if (pIsCompositionActive)
-            {
-                if (pIsCompositionActive())
-                {
-                    isAeroThemed = TRUE;
-                }
-            }
-        }
-
-        return isAeroThemed;
-    }
 
 } // namespace Win32xx
 

@@ -49,7 +49,9 @@ Added CStringT::GetBuffer            - additional member function overload
 Added CTestArchive                   - a unit test for CArchive
 Converted CCriticalSection           - to a type alias
 Converted CThreadLock                - to a type alias
-Removed CWebBrowser
+Removed CWebBrowser                  - class
+Removed IsAeroThemed                 - global function
+Removed IsXPThemed                   - global function
 
 Updated sample projects for C++ Builder 13 support 
 

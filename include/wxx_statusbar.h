@@ -235,18 +235,19 @@ namespace Win32xx
 
         const int oldCount = GetParts();
         const int newCount = std::max(part + 1, oldCount);
-        std::vector<int> partWidths(newCount, 0);
+        std::vector<int> partWidths(static_cast<size_t>(newCount), 0);
 
         if (oldCount > 0)
             GetParts(oldCount, partWidths.data());
         else
             for (int i = 0; i < newCount; ++i)
-                partWidths[i] = 0;
+                partWidths[static_cast<size_t>(i)] = 0;
 
         if (part == 0)
             partWidths[0] = width;
         else
-            partWidths[part] = (width >= 0) ? (partWidths[part - 1] + width) : -1;
+            partWidths[static_cast<size_t>(part)] = (width >= 0) ?
+                (partWidths[static_cast<size_t>(part) - 1] + width) : -1;
 
        return SetParts(newCount, partWidths.data());
     }

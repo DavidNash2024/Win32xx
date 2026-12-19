@@ -334,7 +334,7 @@ namespace Win32xx
         LONG result = ::RegQueryValueEx(m_key, valueName, nullptr, &type, nullptr, &bytes);
         if (result == ERROR_SUCCESS && type == REG_MULTI_SZ)
         {
-            int chars = bytes / sizeof(TCHAR);
+            int chars = static_cast<int>(bytes / sizeof(TCHAR));
             CString multiString;
             result = ::RegQueryValueEx(m_key, valueName, nullptr, &type,
                 reinterpret_cast<LPBYTE>(multiString.GetBuffer(chars)), &bytes);
@@ -407,7 +407,7 @@ namespace Win32xx
         DWORD type = 0;
 
         LONG result = ::RegQueryValueEx(m_key, valueName, nullptr, &type, nullptr, &bytes);
-        int chars = bytes / sizeof(TCHAR);
+        int chars = static_cast<int>(bytes / sizeof(TCHAR));
 
         if (result == ERROR_SUCCESS && type != REG_SZ && type != REG_EXPAND_SZ)
             return ERROR_INVALID_DATA;
@@ -459,22 +459,22 @@ namespace Win32xx
         ::GetSystemDirectory(system.GetBuffer(MAX_PATH), MAX_PATH);
         system.ReleaseBuffer();
 
-        typedef LONG(WINAPI* PFN_SHDeleteKey)(HKEY, LPCTSTR);
+        using SHDeleteKeyFn = LONG (WINAPI*)(HKEY, LPCTSTR);
         LONG result = ERROR_PROC_NOT_FOUND;
         HMODULE hShlwapi = ::LoadLibrary(system + _T("\\shlwapi.dll"));
         if (hShlwapi != nullptr)
         {
 
 #ifdef UNICODE
-            PFN_SHDeleteKey pfnSHDeleteKey = reinterpret_cast<PFN_SHDeleteKey>(
+            auto ShDeleteKey = reinterpret_cast<SHDeleteKeyFn>(
                 reinterpret_cast<void*>(::GetProcAddress(hShlwapi, "SHDeleteKeyW")));
 #else
-            PFN_SHDeleteKey pfnSHDeleteKey = reinterpret_cast<PFN_SHDeleteKey>(
+            auto ShDeleteKey = reinterpret_cast<SHDeleteKeyFn>(
                 reinterpret_cast<void*>(::GetProcAddress(hShlwapi, "SHDeleteKeyA")));
 #endif
 
-            if (pfnSHDeleteKey != nullptr)
-                result = pfnSHDeleteKey(m_key, keyName);
+            if (ShDeleteKey != nullptr)
+                result = ShDeleteKey(m_key, keyName);
 
             ::FreeLibrary(hShlwapi);
         }

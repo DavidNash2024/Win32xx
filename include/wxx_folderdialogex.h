@@ -120,21 +120,21 @@ namespace Win32xx
                 // Set the initial folder if specified.
                 if (!m_initialFolderName.IsEmpty())
                 {
-                    using PSHCREATEITEMFROMPARSINGNAME = HRESULT(WINAPI*)(PCWSTR,
+                    using SHCreateItemFromParsingNameFn = HRESULT(WINAPI*)(PCWSTR,
                         IBindCtx*, REFIID, void**);
 
                     HMODULE shell32 = ::GetModuleHandle(_T("Shell32.dll"));
                     if (shell32 != nullptr)
                     {
-                        PSHCREATEITEMFROMPARSINGNAME pSHCreateItemFromParsingName =
-                            reinterpret_cast<PSHCREATEITEMFROMPARSINGNAME>(
+                        auto SHCreateItemFromParsingName =
+                            reinterpret_cast<SHCreateItemFromParsingNameFn>(
                             reinterpret_cast<void*>(::GetProcAddress(shell32,
                             "SHCreateItemFromParsingName")));
 
-                        if (pSHCreateItemFromParsingName != nullptr)
+                        if (SHCreateItemFromParsingName != nullptr)
                         {
                             IShellItem* pFolder = nullptr;
-                            if (SUCCEEDED(pSHCreateItemFromParsingName(m_initialFolderName,
+                            if (SUCCEEDED(SHCreateItemFromParsingName(m_initialFolderName,
                                 nullptr, IID_PPV_ARGS(&pFolder))))
                             {
                                 pFileDialog->SetFolder(pFolder);

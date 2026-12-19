@@ -182,20 +182,20 @@ namespace Win32xx
     inline int GetWinVersion()
     {
         // Declare a pointer to the RtlGetVersion function.
-        using RTLGETVERSION = LONG (WINAPI*)(PRTL_OSVERSIONINFOW);
+        using RtlGetVersionFn = NTSTATUS (NTAPI*)(PRTL_OSVERSIONINFOW);
 
         HMODULE module = ::GetModuleHandle(_T("ntdll.dll"));
         RTL_OSVERSIONINFOW osvi{};
         if (module)
         {
-            RTLGETVERSION pfn = reinterpret_cast<RTLGETVERSION>(
+            auto RtlGetVersion = reinterpret_cast<RtlGetVersionFn>(
                 reinterpret_cast<void*>(::GetProcAddress(
                 module, "RtlGetVersion")));
 
-            if (pfn != nullptr)
+            if (RtlGetVersion != nullptr)
             {
                 osvi.dwOSVersionInfoSize = sizeof(osvi);
-                LONG status = pfn(&osvi);
+                NTSTATUS status = RtlGetVersion(&osvi);
                 if (status != 0)
                 {
                     ::OutputDebugString(_T("RtlGetVersion failed\n"));
@@ -246,35 +246,6 @@ namespace Win32xx
         return ((state & 0x8000) != 0) ? TRUE : FALSE;
     }
 
-    // Returns TRUE if XP themes are being used.
-    inline BOOL IsXPThemed()
-    {
-        BOOL isXPThemed = FALSE;
-        HMODULE comctl32 = ::GetModuleHandle(_T("comctl32.dll"));
-        if (comctl32)
-        {
-            // Retrieve a pointer to the DllGetVersion function.
-            using PDLLGETVERSION = HRESULT(WINAPI*)(DLLVERSIONINFO*);
-            PDLLGETVERSION pDllGetVersion = reinterpret_cast<PDLLGETVERSION>(
-                reinterpret_cast<void*>(::GetProcAddress(comctl32, "DllGetVersion")));
-
-            if (pDllGetVersion)
-            {
-                // Call the DllGetVersion function from comctl32.dll.
-                DLLVERSIONINFO dvi{};
-                dvi.cbSize = sizeof dvi;
-                if (pDllGetVersion(&dvi) == NOERROR)
-                {
-                    // Test if comctl32.dll is version 6.0 or later.
-                    if (dvi.dwMajorVersion >= 6)
-                        isXPThemed = TRUE;
-                }
-            }
-        }
-
-        return isXPThemed;
-    }
-
     // Loads the common controls using InitCommonControlsEx.
     // Refer to InitCommonControlsEx in the Windows API documentation for more information.
     inline void LoadCommonControls()
@@ -284,18 +255,10 @@ namespace Win32xx
         initStruct.dwSize = sizeof(initStruct);
         initStruct.dwICC = ICC_WIN95_CLASSES | ICC_DATE_CLASSES |
             ICC_INTERNET_CLASSES | ICC_NATIVEFNTCTL_CLASS |
-            ICC_PAGESCROLLER_CLASS | ICC_USEREX_CLASSES;
+            ICC_PAGESCROLLER_CLASS | ICC_USEREX_CLASSES | ICC_LINK_CLASS;
 
         // Call InitCommonControlsEx.
-        VERIFY(::InitCommonControlsEx(&initStruct));
-
-        // Add the SysLink control.
-        // Requires ComCtl32.dll version 6 and requires a manifest.
-        if (IsXPThemed())
-        {
-            initStruct.dwICC = ICC_LINK_CLASS;
-            VERIFY(::InitCommonControlsEx(&initStruct));
-        }
+        ::InitCommonControlsEx(&initStruct);
     }
 
     // The following functions perform string copies. A string of characters is

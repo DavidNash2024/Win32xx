@@ -102,7 +102,7 @@ CAPTION "About WinPlot"
 FONT 8, "MS Shell Dlg", 0, 0
 BEGIN
     ICON            IDW_MAIN,IDC_STATIC,11,17,20,20
-    LTEXT           "WinPlot Version 1.0\n by David Nash",IDC_STATIC,40,10,
+    LTEXT           "WinPlot Version 2026\n by David Nash",IDC_STATIC,40,10,
                     119,17,SS_NOPREFIX
     DEFPUSHBUTTON   "OK",IDOK,198,7,50,14,WS_GROUP
     LTEXT           "Choose function from the menu to input the function to plot",
