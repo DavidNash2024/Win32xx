@@ -78,7 +78,7 @@ namespace Win32xx
     constexpr UINT UWM_TBRESIZE          = WM_APP + 0x3F18; // Message - sent by toolbar to parent. Used by the rebar.
     constexpr UINT UWM_TBWINPOSCHANGING  = WM_APP + 0x3F19; // Message - sent to parent. Toolbar is resizing.
     constexpr UINT UWM_WINDOWCREATED     = WM_APP + 0x3F20; // Message - posted when a window is created or attached.
-        
+
     // Dock and tab messages.
     constexpr UINT UWN_BARSTART          = WM_APP + 0x3F21; // Notification - sent by CDocker when the docker bar selected for move.
     constexpr UINT UWN_BARMOVE           = WM_APP + 0x3F22; // Notification - sent by CDocker when the docker bar is moved.

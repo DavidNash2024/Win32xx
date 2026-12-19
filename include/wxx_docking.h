@@ -2787,7 +2787,7 @@ namespace Win32xx
         int dpi = GetDeviceCaps(clientDC, LOGPIXELSX);
 
         // Retrieve the monitor's dpi if we can.
-        using GetDpiForMonitorFn = HRESULT (WINAPI*)(HMONITOR hmonitor, 
+        using GetDpiForMonitorFn = HRESULT (WINAPI*)(HMONITOR hmonitor,
             int dpiType, UINT* dpiX, UINT* dpiY);
         HMODULE shcore = ::GetModuleHandle(_T("shcore"));
         if (shcore)
@@ -2798,8 +2798,8 @@ namespace Win32xx
             if (GetDpiForMonitor)
             {
                 HMONITOR hMonitor = ::MonitorFromWindow(wnd, MONITOR_DEFAULTTOPRIMARY);
-                UINT dpiX;
-                UINT dpiY;
+                UINT dpiX = 96;
+                UINT dpiY = 96;
                 HRESULT hr = GetDpiForMonitor(hMonitor, 0, &dpiX, &dpiY);
                 if (SUCCEEDED(hr))
                 {

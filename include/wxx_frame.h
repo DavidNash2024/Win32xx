@@ -1340,7 +1340,7 @@ namespace Win32xx
 
             isDrawn = TRUE;
         }
-      
+
         return isDrawn;
     }
 

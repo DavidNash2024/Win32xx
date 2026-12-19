@@ -105,21 +105,15 @@ BOOL CButtonDialog::OnCheck3()
 }
 
 // Set the background color of the dialog
-INT_PTR CButtonDialog::OnCtlColorDlg(UINT msg, WPARAM wparam, LPARAM lparam)
+INT_PTR CButtonDialog::OnCtlColorDlg(UINT, WPARAM, LPARAM)
 {
-    if (IsXPThemed())
-        return reinterpret_cast<INT_PTR>(m_brush.GetHandle());
-    else
-        return FinalWindowProc(msg, wparam, lparam);
+    return reinterpret_cast<INT_PTR>(m_brush.GetHandle());
 }
 
 // Set the background color of static controls
-INT_PTR CButtonDialog::OnCtlColorStatic(UINT msg, WPARAM wparam, LPARAM lparam)
+INT_PTR CButtonDialog::OnCtlColorStatic(UINT, WPARAM, LPARAM)
 {
-    if (IsXPThemed())
-        return reinterpret_cast<INT_PTR>(m_brush.GetHandle());
-    else
-        return FinalWindowProc(msg, wparam, lparam);
+    return reinterpret_cast<INT_PTR>(m_brush.GetHandle());
 }
 
 // Called when a radio button is selected.
@@ -153,15 +147,9 @@ INT_PTR CComboBoxDialog::DialogProc(UINT msg, WPARAM wparam, LPARAM lparam)
     {
         switch (msg)
         {
-            // Set the background color of the dialog
-        case WM_CTLCOLORDLG:
-            if (IsXPThemed()) return reinterpret_cast<INT_PTR>(m_brush.GetHandle());
-            break;
-
-            // Set the background color of static controls
-        case WM_CTLCOLORSTATIC:
-            if (IsXPThemed()) return reinterpret_cast<INT_PTR>(m_brush.GetHandle());
-            break;
+        // Set the background color of the dialog and static controls.
+        case WM_CTLCOLORDLG:    return reinterpret_cast<INT_PTR>(m_brush.GetHandle());
+        case WM_CTLCOLORSTATIC: return reinterpret_cast<INT_PTR>(m_brush.GetHandle());
 
         default: break;
         }
