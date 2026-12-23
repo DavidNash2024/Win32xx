@@ -46,6 +46,8 @@ private:
         CShellFolder& GetParentFolder() {return m_parentFolder;}
         Cpidl& GetFullCpidl() {return m_cpidlFull;}
         Cpidl& GetRelCpidl()  {return m_cpidlRel;}
+        int m_closedImageIndex = -1;
+        int m_openImageIndex = -1;
 
     private:
         Cpidl        m_cpidlFull;       //Fully Qualified PIDL
@@ -60,11 +62,14 @@ private:
 
     void DoContextMenu(CPoint& point);
     void DoItemMenu(HTREEITEM item, CPoint& point);
+    void EnsureImageIndices(TreeItemData& item);
     void EnumObjects(HTREEITEM parentItem, CShellFolder& parentFolder, Cpidl& cpidlParent);
     BOOL GetChildItems(HTREEITEM parentItem);
+    void SetImageListForDpi();
 
     // Member variables
     CContextMenu2 m_ccm2;
+    CImageList m_images;
     std::vector <TreeItemDataPtr> m_pItems; // vector of smart pointers.
 };
 

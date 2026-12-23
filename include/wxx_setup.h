@@ -82,6 +82,13 @@
 #include <shlwapi.h>
 #include <shlobj.h>
 
+// Required by Embarcadero Dev-C++.
+#ifndef WM_DPICHANGED_BEFOREPARENT
+  #define WM_DPICHANGED_BEFOREPARENT      0x02E2
+  #define WM_DPICHANGED_AFTERPARENT       0x02E3
+  #define WM_GETDPISCALEDSIZE             0x02E4
+#endif
+
 // Automatically include the Win32xx namespace.
 // define NO_USING_NAMESPACE to skip this step.
 namespace Win32xx {}

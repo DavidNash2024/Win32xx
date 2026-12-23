@@ -235,6 +235,7 @@ namespace Win32xx
         void CreateMappedBitmap(UINT bitmapID, UINT flags = 0, LPCOLORMAP pColorMap = nullptr,
                 int mapSize = 0);
         void CreateBitmapIndirect(const BITMAP& bitmap);
+        void CreateShellIconBitmap(LPCITEMIDLIST pidl, int size, bool openIcon);
         CSize GetBitmapDimensionEx() const;
         int  GetDIBits(HDC dc, UINT startScan, UINT scanLines,  LPVOID pBits, LPBITMAPINFO pBMI,
                 UINT colorUse) const;
@@ -1316,6 +1317,59 @@ namespace Win32xx
             throw CResourceException(GetApp()->MsgGdiBitmap());
 
         Assign(bitmap);
+    }
+
+    // Retrieves a Shell icon bitmap at the specified pixel size.
+    inline void CBitmap::CreateShellIconBitmap(LPCITEMIDLIST pidl, int size, bool openIcon)
+    {
+        if (openIcon)
+        {
+            BITMAPINFO bitmapInfo{};
+            bitmapInfo.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+            bitmapInfo.bmiHeader.biWidth = size;
+            bitmapInfo.bmiHeader.biHeight = -size;
+            bitmapInfo.bmiHeader.biPlanes = 1;
+            bitmapInfo.bmiHeader.biBitCount = 32;
+            bitmapInfo.bmiHeader.biCompression = BI_RGB;
+                        
+            void* pixels = nullptr;
+            CreateDIBSection(nullptr, &bitmapInfo, DIB_RGB_COLORS, &pixels, nullptr, 0);
+            SHFILEINFO fileInfo{};
+            if (!::SHGetFileInfo(reinterpret_cast<LPCTSTR>(pidl), 0, &fileInfo,
+                sizeof(fileInfo), SHGFI_PIDL | SHGFI_ICON | SHGFI_SMALLICON | SHGFI_OPENICON))
+                throw CResourceException(GetApp()->MsgGdiBitmap());
+
+            BOOL isDrawn = FALSE;
+            if (fileInfo.hIcon != nullptr)
+            {
+                CMemDC memoryDC(nullptr);
+                memoryDC.SelectObject(*this);
+                isDrawn = memoryDC.DrawIconEx(0, 0, fileInfo.hIcon, size, size,
+                    0, nullptr, DI_NORMAL);          
+                ::DestroyIcon(fileInfo.hIcon);
+            }
+
+            if (!isDrawn || fileInfo.hIcon == nullptr)
+                throw CResourceException(GetApp()->MsgGdiBitmap());
+        }
+        else
+        {
+            HBITMAP bitmap = nullptr;
+            IShellItemImageFactory* imageFactory = nullptr;
+            HRESULT result = ::SHCreateItemFromIDList(pidl, IID_PPV_ARGS(&imageFactory));
+            if (SUCCEEDED(result))
+            {
+                const SIZE requestedSize{ size, size };
+                result = imageFactory->GetImage(requestedSize,
+                    SIIGBF_ICONONLY | SIIGBF_RESIZETOFIT, &bitmap);
+                imageFactory->Release();
+                if (SUCCEEDED(result))
+                    Assign(bitmap);
+            }
+
+            if (!SUCCEEDED(result))
+                throw CResourceException(GetApp()->MsgGdiBitmap());
+        }        
     }
 
     // Retrieves the BITMAP structure.

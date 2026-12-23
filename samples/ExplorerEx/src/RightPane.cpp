@@ -3,7 +3,6 @@
 //
 
 #include "pch.h"
-#include "LeftPane.h"
 #include "RightPane.h"
 
 using namespace std;
@@ -16,25 +15,6 @@ using namespace std;
 CRightPane::CRightPane()
 {
     SetView(m_view);
-}
-
-// Adds a new docker. The id specifies the dock type.
-// The id is used by LoadDockRegistrySettings to restore the
-// previous splitter window arrangement.
-DockPtr CRightPane::NewDockerFromID(int id)
-{
-    DockPtr docker;
-    switch (id)
-    {
-    case ID_DOCK_LEFTPANE:
-        docker = make_unique<CLeftPane>();
-        break;
-    default:
-        TRACE("Unknown Dock ID\n");
-        break;
-    }
-
-    return docker;
 }
 
 // Handle the window's messages.

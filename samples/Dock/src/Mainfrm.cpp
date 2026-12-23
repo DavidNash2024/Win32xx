@@ -199,7 +199,7 @@ void CMainFrame::OnInitialUpdate()
     // Attempt to load  dock settings from the registry.
     if (!LoadDockRegistrySettings(GetRegistryKeyName()))
     {
-        // Load the default dock arrangement if loading from the registry fails.
+        // Load from registry failed, so load the default dock arrangement.
         LoadDefaultDockers();
     }
     else

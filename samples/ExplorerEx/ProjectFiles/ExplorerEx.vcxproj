@@ -20,7 +20,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\ExplorerApp.cpp" />
-    <ClCompile Include="..\src\LeftPane.cpp" />
     <ClCompile Include="..\src\main.cpp" />
     <ClCompile Include="..\src\Mainfrm.cpp" />
     <ClCompile Include="..\src\MyListView.cpp" />
@@ -91,7 +90,6 @@
     <ClInclude Include="..\..\..\include\wxx_wincore0.h" />
     <ClInclude Include="..\src\AboutDialog.h" />
     <ClInclude Include="..\src\ExplorerApp.h" />
-    <ClInclude Include="..\src\LeftPane.h" />
     <ClInclude Include="..\src\Mainfrm.h" />
     <ClInclude Include="..\src\MyListView.h" />
     <ClInclude Include="..\src\MyTreeView.h" />

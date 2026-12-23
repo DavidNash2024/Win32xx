@@ -99,6 +99,36 @@ void CMyTreeView::DoItemMenu(HTREEITEM item, CPoint& point)
     }
 }
 
+// Adds the closed and open folder images to the tree's image list.
+void CMyTreeView::EnsureImageIndices(TreeItemData& item)
+{
+    if (item.m_closedImageIndex >= 0 && item.m_openImageIndex >= 0)
+        return;
+
+    CBitmap closedBitmap;
+    closedBitmap.CreateShellIconBitmap(item.GetFullCpidl().GetPidl(), DpiScaleInt(16), false);
+    CBitmap openBitmap;
+    openBitmap.CreateShellIconBitmap(item.GetFullCpidl().GetPidl(), DpiScaleInt(16), true);
+
+    const int imageCount = m_images.GetImageCount();
+    int closedIndex = m_images.Add(closedBitmap, nullptr);
+    int openIndex = -1;
+    if (closedIndex == imageCount)
+        openIndex = m_images.Add(openBitmap, nullptr);
+
+    if (closedIndex != imageCount || openIndex != imageCount + 1)
+    {
+        if (openIndex == imageCount + 1)
+            m_images.Remove(openIndex);
+        if (closedIndex == imageCount)
+            m_images.Remove(closedIndex);
+        throw CWinException(L"Failed to add the folder icons to the tree image list");
+    }
+
+    item.m_closedImageIndex = closedIndex;
+    item.m_openImageIndex = openIndex;
+}
+
 // Enumerates a child folder, and adds the new entries to the tree view.
 void CMyTreeView::EnumObjects(HTREEITEM parentItem, CShellFolder& parentFolder, Cpidl& cpidlParent)
 {
@@ -271,12 +301,7 @@ BOOL CMyTreeView::GetRootItems()
 // Called when a window handle (HWND) is attached to CMyTreeView.
 void CMyTreeView::OnAttach()
 {
-    // Get a copy of the system image lists
-    SHFILEINFO  sfi{};
-    HIMAGELIST hSmall = reinterpret_cast<HIMAGELIST>(::SHGetFileInfo(L"C:\\", 0,
-        &sfi, sizeof(SHFILEINFO), SHGFI_SYSICONINDEX | SHGFI_SMALLICON));
-
-    SetImageList(hSmall, TVSIL_NORMAL);
+    SetImageListForDpi();
 }
 
 // Called when the window is destroyed.
@@ -329,24 +354,13 @@ LRESULT CMyTreeView::OnTVNGetDispInfo(LPNMTVDISPINFO pDI)
             StrCopy(pDI->item.pszText, sfi.szDisplayName, pDI->item.cchTextMax);
     }
 
-    // Add the unselected image.
-    if (pDI->item.mask & TVIF_IMAGE)
+    if ((pDI->item.mask & (TVIF_IMAGE | TVIF_SELECTEDIMAGE)) != 0)
     {
-        SHFILEINFO sfi{};
-
-        // Get the unselected image for this item.
-        if (pItem->GetFullCpidl().GetFileInfo(0, sfi, SHGFI_PIDL | SHGFI_SYSICONINDEX | SHGFI_SMALLICON))
-            pDI->item.iImage = sfi.iIcon;
-    }
-
-    // Add the selected image.
-    if (pDI->item.mask & TVIF_SELECTEDIMAGE)
-    {
-        SHFILEINFO sfi{};
-
-        // Get the selected image for this item.
-        if (pItem->GetFullCpidl().GetFileInfo(0, sfi, SHGFI_PIDL | SHGFI_SYSICONINDEX | SHGFI_SMALLICON | SHGFI_OPENICON))
-            pDI->item.iSelectedImage = sfi.iIcon;
+        EnsureImageIndices(*pItem);
+        if (pDI->item.mask & TVIF_IMAGE)
+            pDI->item.iImage = pItem->m_closedImageIndex;
+        if (pDI->item.mask & TVIF_SELECTEDIMAGE)
+            pDI->item.iSelectedImage = pItem->m_openImageIndex;
     }
 
     return 0;
@@ -437,6 +451,18 @@ BOOL CMyTreeView::SelectFromListView(Cpidl& cpidlFull)
     return FALSE;
 }
 
+// Creates an image list sized for this tree view's current DPI.
+void CMyTreeView::SetImageListForDpi()
+{
+    const int iconSize = DpiScaleInt(16);
+    m_images.Create(iconSize, iconSize, ILC_COLOR32, 0, 16);
+    SetImageList(m_images, TVSIL_NORMAL);
+
+    // Reset the item indentation.
+    int imageWidth = m_images.GetIconSize().cx;
+    SetIndent(imageWidth);
+}
+
 // Process the tree view's window messages.
 LRESULT CMyTreeView::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 {
@@ -444,6 +470,16 @@ LRESULT CMyTreeView::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
     {
         switch (msg)
         {
+        case WM_DPICHANGED_AFTERPARENT:
+            for (const auto& item : m_pItems)
+            {
+                item->m_closedImageIndex = -1;
+                item->m_openImageIndex = -1;
+            }
+            SetImageListForDpi();
+            RedrawWindow();
+            return 0;
+
         case WM_DRAWITEM:
         case WM_MENUCHAR:
         case WM_MEASUREITEM:

@@ -72,6 +72,7 @@ private:
         FILETIME  m_fileTime;
         CString   m_fileType;
         bool      m_isFolder;
+        int       m_imageIndex = -1;
 
     private:
         Cpidl        m_cpidlFull;     // Fully Qualified PIDL
@@ -88,6 +89,7 @@ private:
     void DoContextMenu(CPoint& ptScreen);
     void DoDefault(int item);
     void DoItemMenu(LPINT pItems, UINT items, CPoint& ptScreen);
+    int  EnsureImageIndex(ListItemData& item);
     void EnumObjects(CShellFolder& cPFolder, Cpidl& cpidlFull);
     void GetFileSizeText(ULONGLONG fileSize, LPWSTR string);
     void GetLastWriteTime(FILETIME modified, LPWSTR string);
@@ -98,6 +100,8 @@ private:
     Cpidl         m_cpidlCurFull;    // Fully qualified pidl
     CShellFolder  m_csfCurFolder;    // Current Folder
     CContextMenu2 m_ccm2;
+    CImageList    m_largeImages;
+    CImageList    m_smallImages;
     std::vector <ListItemDataPtr> m_pItems; // vector of smart pointers.
 };
 

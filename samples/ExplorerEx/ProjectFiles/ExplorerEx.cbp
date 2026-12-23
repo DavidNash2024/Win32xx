@@ -122,8 +122,6 @@
 		<Unit filename="../src/AboutDialog.h" />
 		<Unit filename="../src/ExplorerApp.cpp" />
 		<Unit filename="../src/ExplorerApp.h" />
-		<Unit filename="../src/LeftPane.cpp" />
-		<Unit filename="../src/LeftPane.h" />
 		<Unit filename="../src/Mainfrm.cpp" />
 		<Unit filename="../src/Mainfrm.h" />
 		<Unit filename="../src/MyListView.cpp" />

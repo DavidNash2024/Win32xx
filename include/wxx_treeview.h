@@ -265,7 +265,7 @@ namespace Win32xx
     }
 
     // Retrieves the handle to the normal or state image list associated with
-    // a tree-view control.
+    // a tree-view control. Image type is TVSIL_NORMAL or TVSIL_STATE.
     // Refer to TreeView_GetImageList in the Windows API documentation for more information.
     inline CImageList CTreeView::GetImageList(int imageType) const
     {
@@ -656,8 +656,8 @@ namespace Win32xx
         return TreeView_SetBkColor( *this, color);
     }
 
-    // Sets the normal or state image list for a tree-view control
-    // and redraws the control using the new images.
+    // Sets the normal or state image list for a tree-view control and redraws
+    // the control using the new images. Image type is TVSIL_NORMAL or TVSIL_STATE.
     // Refer to TreeView_SetImageList in the Windows API documentation for more information.
     inline CImageList CTreeView::SetImageList(HIMAGELIST images, int type /*= TVSIL_NORMAL*/)
     {

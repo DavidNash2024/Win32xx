@@ -13,7 +13,7 @@ constexpr COLORREF lightgray = RGB(192, 192, 192);
 //
 
 // Constructor.
-CMainFrame::CMainFrame()  : m_pLeftPane(0), m_showHidden(FALSE)
+CMainFrame::CMainFrame()  : m_rightPane(nullptr), m_showHidden(FALSE)
 {
 }
 
@@ -21,13 +21,13 @@ CMainFrame::CMainFrame()  : m_pLeftPane(0), m_showHidden(FALSE)
 HWND CMainFrame::Create(HWND parent)
 {
     // Set m_rightPane as the view window of the frame.
-    SetView(m_rightPane);
+    SetView(m_treeView);
 
     // Set the registry key name, and load the initial window position.
     // Use a registry key name like "CompanyName\\Application".
-    LoadRegistrySettings(L"Win32++\\Explorer Sample");
+    LoadRegistrySettings(L"Win32++\\ExplorerEx Sample");
 
-    return CFrame::Create(parent);
+    return CDockFrame::Create(parent);
 }
 
 // Creates the popup menu for the "View Menu" toolbar button.
@@ -66,11 +66,28 @@ void CMainFrame::DoPopupMenu()
 // Load the default arrangement of the window panes.
 void CMainFrame::LoadDefaultWindowPanes()
 {
-    // Add the right window pane
-    int width = GetWindowRect().Width() / 3;
-    DWORD dockStyle = DS_DOCKED_LEFT | DS_NO_UNDOCK | DS_NO_CAPTION;
-    m_pLeftPane = m_rightPane.AddDockedChild(
-        std::make_unique<CLeftPane>(), dockStyle, width, ID_DOCK_LEFTPANE);
+    // Add the right window pane.
+    int width = 2 * GetWindowRect().Width() / 3;
+    DWORD dockStyle = DS_DOCKED_RIGHT | DS_NO_UNDOCK | DS_NO_CAPTION;
+    AddDockedChild(std::make_unique<CRightPane>(), dockStyle, width, ID_DOCK_RIGHTPANE);
+}
+
+// Adds a new docker. The id specifies the dock type. The id is used by
+// LoadDockRegistrySettings to restore the previous docking window arrangement.
+DockPtr CMainFrame::NewDockerFromID(int id)
+{
+    DockPtr docker;
+    switch (id)
+    {
+    case ID_DOCK_RIGHTPANE:
+        docker = std::make_unique<CRightPane>();
+        break;
+    default:
+        TRACE("Unknown Dock ID\n");
+        break;
+    }
+
+    return docker;
 }
 
 // Process input from the menu and toolbar.
@@ -111,7 +128,7 @@ int CMainFrame::OnCreate(CREATESTRUCT& cs)
     // UseToolBar(FALSE);            // Don't use a ToolBar.
 
     // call the base class function
-    return CFrame::OnCreate(cs);
+    return CDockFrame::OnCreate(cs);
 }
 
 // Issue a close request to the frame to end the program.
@@ -169,23 +186,21 @@ BOOL CMainFrame::OnHelp()
 // Called after the frame window is created.
 void CMainFrame::OnInitialUpdate()
 {
-    if (m_rightPane.LoadDockRegistrySettings(GetRegistryKeyName()))
+    // Attempt to load  dock settings from the registry.
+    if (!LoadDockRegistrySettings(GetRegistryKeyName()))
     {
-        m_pLeftPane = m_rightPane.GetDockFromID(ID_DOCK_LEFTPANE);
-        if (m_pLeftPane == 0)
-        {
-            m_rightPane.CloseAllDockers();
-            LoadDefaultWindowPanes();
-        }
-    }
-    else
+        // Load from registry failed, so load the default dock arrangement.
         LoadDefaultWindowPanes();
+    }
+
+    m_rightPane = GetDockFromID(ID_DOCK_RIGHTPANE);
+    assert(m_rightPane);
 
     // Load the ListView column widths from the registry.
     LoadListViewRegistrySettings();
 
     // All windows are now created, so populate the treeview.
-    GetTreeView().GetRootItems();
+    m_treeView.GetRootItems();
 
     // Uncheck the hidden menu item
     GetFrameMenu().CheckMenuItem(IDM_SHOW_HIDDEN, MF_UNCHECKED);
@@ -215,7 +230,7 @@ LRESULT CMainFrame::OnNotify(WPARAM wparam, LPARAM lparam)
 
     } //switch LPNMHDR
 
-    return CFrame::OnNotify(wparam, lparam);
+    return CDockFrame::OnNotify(wparam, lparam);
 }
 
 // Toggle the show state of hidden items.
@@ -289,10 +304,10 @@ BOOL CMainFrame::OnViewSmallIcon()
 
 BOOL CMainFrame::SaveRegistrySettings()
 {
-    if (!CFrame::SaveRegistrySettings())
+    if (!CDockFrame::SaveRegistrySettings())
         return FALSE;
 
-    if (!m_rightPane.SaveDockRegistrySettings(GetRegistryKeyName()))
+    if (!SaveDockRegistrySettings(GetRegistryKeyName()))
         return FALSE;
 
     CString appName = GetRegistryKeyName();
@@ -312,8 +327,7 @@ BOOL CMainFrame::SaveRegistrySettings()
         CString valueName;
         valueName.Format(L"Column%d", i);
         int columnWidth = GetListView().GetColumnWidth(i);
-        if (key.SetDWORDValue(valueName, static_cast<DWORD>(columnWidth)) != ERROR_SUCCESS)
-            return FALSE;
+        key.SetDWORDValue(valueName, static_cast<DWORD>(columnWidth));
     }
 
     return TRUE;

@@ -359,6 +359,37 @@ void CMyListView::DoItemMenu(LPINT pItems, UINT items, CPoint& point)
     }
 }
 
+// Adds both icon sizes together so each item has the same index in both lists.
+int CMyListView::EnsureImageIndex(ListItemData& item)
+{
+    if (item.m_imageIndex >= 0)
+        return item.m_imageIndex;
+
+    CBitmap smallBitmap;
+    smallBitmap.CreateShellIconBitmap(item.GetFullCpidl().GetPidl(), DpiScaleInt(16), false);
+    CBitmap largeBitmap;
+    largeBitmap.CreateShellIconBitmap(item.GetFullCpidl().GetPidl(), DpiScaleInt(32), false);
+
+    const int smallCount = m_smallImages.GetImageCount();
+    const int largeCount = m_largeImages.GetImageCount();
+    if (smallCount != largeCount)
+        throw CWinException(L"The list-view image lists are out of sync");
+
+    int smallIndex = m_smallImages.Add(smallBitmap, nullptr);
+    int largeIndex = m_largeImages.Add(largeBitmap, nullptr);
+    if (smallIndex < 0 || largeIndex < 0 || smallIndex != largeIndex)
+    {
+        if (smallIndex == smallCount)
+            m_smallImages.Destroy();
+        if (largeIndex == largeCount)
+            m_largeImages.Destroy();
+        throw CWinException(L"Failed to add the item icon to the image lists");
+    }
+
+    item.m_imageIndex = smallIndex;
+    return item.m_imageIndex;
+}
+
 // Enumerates the items in the specified folder, and inserts each item into
 // the list-view. The LVITEM param parameter holds a pointer to the
 // ListItemData.
@@ -651,18 +682,9 @@ LRESULT CMyListView::OnLVNDispInfo(NMLVDISPINFO* pdi)
         }
     }
 
-    // Add the unselected image.
+    // Add the image from this view's DPI-sized image lists.
     if (pdi->item.mask & LVIF_IMAGE)
-    {
-        SHFILEINFO sfi{};
-
-        // Get the unselected image for this item.
-        UINT flags = SHGFI_PIDL | SHGFI_SYSICONINDEX | SHGFI_SMALLICON;
-        if (pItem->GetFullCpidl().GetFileInfo(0, sfi, flags))
-        {
-            pdi->item.iImage = sfi.iIcon;
-        }
-    }
+        pdi->item.iImage = EnsureImageIndex(*pItem);
 
     return 0;
 }
@@ -749,20 +771,16 @@ BOOL CMyListView::SetHeaderSortImage(int  columnIndex, int showArrow)
     return FALSE;
 }
 
-// Sets the image lists for the list-view control.
+// Sets the image lists for the list-view control at its current DPI.
 void CMyListView::SetImageLists()
 {
-    SHFILEINFO  sfi{};
+    const int smallSize = DpiScaleInt(16);
+    const int largeSize = DpiScaleInt(32);
 
-    // Get the system image list
-    HIMAGELIST hLargeImages = reinterpret_cast<HIMAGELIST>(::SHGetFileInfo(L"C:\\", 0, &sfi,
-                                sizeof(SHFILEINFO), SHGFI_SYSICONINDEX));
-
-    HIMAGELIST hSmallImages = reinterpret_cast<HIMAGELIST>(::SHGetFileInfo(L"C:\\", 0, &sfi,
-                                sizeof(SHFILEINFO), SHGFI_SYSICONINDEX | SHGFI_SMALLICON));
-
-    SetImageList(hLargeImages, LVSIL_NORMAL);
-    SetImageList(hSmallImages, LVSIL_SMALL);
+    m_smallImages.Create(smallSize, smallSize, ILC_COLOR32, 0, 16);
+    m_largeImages.Create(largeSize, largeSize, ILC_COLOR32, 0, 16);
+    SetImageList(m_smallImages, LVSIL_SMALL);
+    SetImageList(m_largeImages, LVSIL_NORMAL);
 }
 
 // Called when the user clicks on a column in the listview's header.
@@ -824,6 +842,13 @@ LRESULT CMyListView::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
     {
         switch (msg)
         {
+        case WM_DPICHANGED_AFTERPARENT:
+            for (const auto& item : m_pItems)
+                item->m_imageIndex = -1;
+            SetImageLists();
+            RedrawWindow();
+            return 0;
+
         case WM_DRAWITEM:
         case WM_MENUCHAR:
         case WM_MEASUREITEM:

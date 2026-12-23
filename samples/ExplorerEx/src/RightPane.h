@@ -16,7 +16,6 @@ public:
     virtual ~CRightPane() override = default;
 
 protected:
-    virtual DockPtr NewDockerFromID(int id) override;
     virtual LRESULT WndProc(UINT msg, WPARAM wparam, LPARAM lparam) override;
 
 private:

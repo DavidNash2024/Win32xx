@@ -36,9 +36,6 @@
     <ClCompile Include="..\src\pch.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\LeftPane.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\src\RightPane.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -223,9 +220,6 @@
     </ClInclude>
     <ClInclude Include="..\..\..\include\wxx_thread.h">
       <Filter>Win32++</Filter>
-    </ClInclude>
-    <ClInclude Include="..\src\LeftPane.h">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\src\RightPane.h">
       <Filter>Header Files</Filter>

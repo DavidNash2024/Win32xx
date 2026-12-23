@@ -1,7 +1,7 @@
 [Project]
 FileName=ExplorerEx.dev
 Name=ExplorerEx
-UnitCount=19
+UnitCount=17
 Type=0
 Ver=2
 ObjFiles=
@@ -241,7 +241,7 @@ OverrideBuildCmd=0
 BuildCmd=
 
 [Unit16]
-FileName=..\src\LeftPane.cpp
+FileName=..\src\RightPane.cpp
 CompileCpp=1
 Folder=Source
 Compile=1
@@ -251,7 +251,7 @@ OverrideBuildCmd=0
 BuildCmd=
 
 [Unit17]
-FileName=..\src\LeftPane.h
+FileName=..\src\AboutDialog.h
 CompileCpp=1
 Folder=Header
 Compile=1
