@@ -362,6 +362,12 @@
         <None Include="..\src\ExplorerApp.h">
             <BuildOrder>1</BuildOrder>
         </None>
+        <CppCompile Include="..\src\LeftPane.cpp">
+            <BuildOrder>69</BuildOrder>
+        </CppCompile>
+        <None Include="..\src\LeftPane.h">
+            <BuildOrder>70</BuildOrder>
+        </None>
         <CppCompile Include="..\src\main.cpp">
             <BuildOrder>4</BuildOrder>
         </CppCompile>
@@ -397,12 +403,6 @@
             <Form>Resource.res</Form>
             <BuildOrder>12</BuildOrder>
         </ResourceCompile>
-        <CppCompile Include="..\src\RightPane.cpp">
-            <BuildOrder>13</BuildOrder>
-        </CppCompile>
-        <None Include="..\src\RightPane.h">
-            <BuildOrder>14</BuildOrder>
-        </None>
         <CppCompile Include="..\src\ShellWrapper.cpp">
             <BuildOrder>15</BuildOrder>
         </CppCompile>

@@ -4617,39 +4617,39 @@ namespace Win32xx
         BOOL isVerified = TRUE;
 
         // Check dock ancestor
-        for (const DockPtr& dockPtr : GetAllChildren())
+        for (const CDocker* pDock : GetDockAncestor()->GetAllDockers())
         {
-            if (GetDockAncestor() != dockPtr->m_pDockAncestor)
+            if (GetDockAncestor() != pDock->m_pDockAncestor)
                 isVerified = FALSE;
         }
 
         // Check presence of dock parent.
-        for (const DockPtr& dockPtr : GetAllChildren())
+        for (const CDocker* pDock : GetDockAncestor()->GetAllDockers())
         {
-            if (dockPtr->IsUndocked() && dockPtr->m_pDockParent != nullptr)
+            if (pDock->IsUndocked() && pDock->m_pDockParent != nullptr)
                 isVerified = FALSE;
 
-            if (dockPtr->IsDocked() && dockPtr->m_pDockParent == nullptr)
+            if (pDock->IsDocked() && pDock->m_pDockParent == nullptr)
                 isVerified = FALSE;
         }
 
         // Check dock parent/child relationship.
-        for (const DockPtr& dockPtr : GetAllChildren())
+        for (const CDocker* pDock : GetDockAncestor()->GetAllDockers())
         {
-            for (CDocker* pDocker : dockPtr->m_dockChildren)
+            for (CDocker* pDocker : pDock->m_dockChildren)
             {
-                if (pDocker->m_pDockParent != dockPtr.get())
+                if (pDocker->m_pDockParent != pDock)
                     isVerified = FALSE;
 
-                if (pDocker->GetParent() != dockPtr.get()->GetHwnd())
+                if (pDocker->GetParent() != pDock->GetHwnd())
                     isVerified = FALSE;
             }
         }
 
         // Check dock parent chain.
-        for (const DockPtr& dockPtr : GetAllChildren())
+        for (const CDocker* pDock : GetDockAncestor()->GetAllDockers())
         {
-            CDocker* pDockTopLevel = dockPtr->GetTopmostDocker();
+            CDocker* pDockTopLevel = pDock->GetTopmostDocker();
             if (pDockTopLevel->IsDocked())
                 isVerified = FALSE;
         }

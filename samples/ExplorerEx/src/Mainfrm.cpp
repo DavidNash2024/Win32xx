@@ -13,7 +13,7 @@ constexpr COLORREF lightgray = RGB(192, 192, 192);
 //
 
 // Constructor.
-CMainFrame::CMainFrame()  : m_rightPane(nullptr), m_showHidden(FALSE)
+CMainFrame::CMainFrame()  : m_leftPane(nullptr), m_showHidden(FALSE)
 {
 }
 
@@ -21,7 +21,7 @@ CMainFrame::CMainFrame()  : m_rightPane(nullptr), m_showHidden(FALSE)
 HWND CMainFrame::Create(HWND parent)
 {
     // Set m_rightPane as the view window of the frame.
-    SetView(m_treeView);
+    SetView(m_listView);
 
     // Set the registry key name, and load the initial window position.
     // Use a registry key name like "CompanyName\\Application".
@@ -66,10 +66,11 @@ void CMainFrame::DoPopupMenu()
 // Load the default arrangement of the window panes.
 void CMainFrame::LoadDefaultWindowPanes()
 {
-    // Add the right window pane.
-    int width = 2 * GetWindowRect().Width() / 3;
-    DWORD dockStyle = DS_DOCKED_RIGHT | DS_NO_UNDOCK | DS_NO_CAPTION;
-    AddDockedChild(std::make_unique<CRightPane>(), dockStyle, width, ID_DOCK_RIGHTPANE);
+    // Add the left window pane as a child docker. This keeps the tree-view
+    // width constant when the frame is resized.
+    int width =  GetWindowRect().Width() / 3;
+    DWORD dockStyle = DS_DOCKED_LEFT | DS_NO_UNDOCK | DS_NO_CAPTION;
+    AddDockedChild(std::make_unique<CLeftPane>(), dockStyle, width, ID_DOCK_LEFTPANE);
 }
 
 // Adds a new docker. The id specifies the dock type. The id is used by
@@ -79,8 +80,8 @@ DockPtr CMainFrame::NewDockerFromID(int id)
     DockPtr docker;
     switch (id)
     {
-    case ID_DOCK_RIGHTPANE:
-        docker = std::make_unique<CRightPane>();
+    case ID_DOCK_LEFTPANE:
+        docker = std::make_unique<CLeftPane>();
         break;
     default:
         TRACE("Unknown Dock ID\n");
@@ -156,8 +157,8 @@ void CMainFrame::LoadListViewRegistrySettings()
         valueName.Format(L"Column%d", i);
 
         DWORD columnWidth = 0;
-        if (key.QueryDWORDValue(valueName, columnWidth) == ERROR_SUCCESS)
-            GetListView().SetColumnWidth(i, static_cast<int>(columnWidth));
+        if (key.QueryDWORDValue(valueName, columnWidth) == ERROR_SUCCESS && columnWidth <= 0x7FFFFFFFu)
+            GetListView().SetColumnWidthDips(i, static_cast<int>(columnWidth));
     }
 }
 
@@ -193,14 +194,14 @@ void CMainFrame::OnInitialUpdate()
         LoadDefaultWindowPanes();
     }
 
-    m_rightPane = GetDockFromID(ID_DOCK_RIGHTPANE);
-    assert(m_rightPane);
+    m_leftPane = GetDockFromID(ID_DOCK_LEFTPANE);
+    assert(m_leftPane);
 
     // Load the ListView column widths from the registry.
     LoadListViewRegistrySettings();
 
     // All windows are now created, so populate the treeview.
-    m_treeView.GetRootItems();
+    GetTreeView().GetRootItems();
 
     // Uncheck the hidden menu item
     GetFrameMenu().CheckMenuItem(IDM_SHOW_HIDDEN, MF_UNCHECKED);
@@ -326,8 +327,9 @@ BOOL CMainFrame::SaveRegistrySettings()
     {
         CString valueName;
         valueName.Format(L"Column%d", i);
-        int columnWidth = GetListView().GetColumnWidth(i);
-        key.SetDWORDValue(valueName, static_cast<DWORD>(columnWidth));
+        int columnWidth = GetListView().GetColumnWidthDips(i);
+        if (key.SetDWORDValue(valueName, static_cast<DWORD>(columnWidth)) != ERROR_SUCCESS)
+            return FALSE;
     }
 
     return TRUE;

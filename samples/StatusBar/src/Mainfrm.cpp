@@ -66,28 +66,24 @@ void CMainFrame::DrawStatusBar(LPDRAWITEMSTRUCT pDrawItem)
 // Draws the StatusBar's background when StatusBar themes are enabled.
 BOOL CMainFrame::DrawStatusBarBkgnd(CDC& dc, CStatusBar& statusbar)
 {
-    // The background can be set here if XP themes are enabled.
-    if (IsXPThemed())
+    const StatusBarTheme& sbTheme = GetStatusBarTheme();
+    if (sbTheme.UseThemes)
     {
-        const StatusBarTheme& sbTheme = GetStatusBarTheme();
-        if (sbTheme.UseThemes)
-        {
-            // Exclude the progress bar window from the update region.
-            CRect rc = m_progressBar.GetWindowRect();
-            statusbar.ScreenToClient(rc);
-            dc.ExcludeClipRect(rc);
+        // Exclude the progress bar window from the update region.
+        CRect rc = m_progressBar.GetWindowRect();
+        statusbar.ScreenToClient(rc);
+        dc.ExcludeClipRect(rc);
 
-            // Fill the background with a color gradient
-            rc = statusbar.GetClientRect();
-            CMemDC memDC(dc);
-            memDC.CreateCompatibleBitmap(dc, rc.Width(), rc.Height());
-            COLORREF fillColor1 = RGB(125, 230, 255);
-            COLORREF fillColor2 = RGB(250, 150, 150);
-            memDC.GradientFill(fillColor1, fillColor2, rc, FALSE);
-            dc.BitBlt(0, 0, rc.Width(), rc.Height(), memDC, 0, 0, SRCCOPY);
+        // Fill the background with a color gradient.
+        rc = statusbar.GetClientRect();
+        CMemDC memDC(dc);
+        memDC.CreateCompatibleBitmap(dc, rc.Width(), rc.Height());
+        COLORREF fillColor1 = RGB(125, 230, 255);
+        COLORREF fillColor2 = RGB(250, 150, 150);
+        memDC.GradientFill(fillColor1, fillColor2, rc, FALSE);
+        dc.BitBlt(0, 0, rc.Width(), rc.Height(), memDC, 0, 0, SRCCOPY);
 
-            return TRUE;
-        }
+        return TRUE;
     }
 
     return FALSE;
@@ -159,7 +155,6 @@ int CMainFrame::OnCreate(CREATESTRUCT& cs)
 BOOL CMainFrame::OnFileExit()
 {
     Close();
-
     return TRUE;
 }
 
@@ -168,9 +163,7 @@ BOOL CMainFrame::OnHelp()
 {
     // Ensure only one dialog displayed even for multiple hits of the F1 button.
     if (!m_aboutDialog.IsWindow())
-    {
         m_aboutDialog.DoModal(*this);
-    }
 
     return TRUE;
 }

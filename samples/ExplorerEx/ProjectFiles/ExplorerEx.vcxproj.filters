@@ -36,7 +36,7 @@
     <ClCompile Include="..\src\pch.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\RightPane.cpp">
+    <ClCompile Include="..\src\LeftPane.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -221,13 +221,13 @@
     <ClInclude Include="..\..\..\include\wxx_thread.h">
       <Filter>Win32++</Filter>
     </ClInclude>
-    <ClInclude Include="..\src\RightPane.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\..\include\wxx_messagepump0.h">
       <Filter>Win32++</Filter>
     </ClInclude>
     <ClInclude Include="..\src\AboutDialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\LeftPane.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

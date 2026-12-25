@@ -34,6 +34,8 @@ public:
     void DisplayFolder(CShellFolder& parentFolder, Cpidl& cpidlParent, Cpidl& cpidlRel);
     void DoDisplay();
     CHeader& GetListHeader() { return m_header; }
+    int GetColumnWidthDips(int column) const;
+    BOOL SetColumnWidthDips(int column, int width);
     BOOL SetHeaderSortImage(int  columnIndex, int showArrow);
     void SortColumn(int column, bool isSortDown);
     void ViewLargeIcons();
@@ -44,6 +46,7 @@ public:
 protected:
     virtual void OnAttach() override;
     virtual void OnDestroy() override;
+    virtual LRESULT OnNotify(WPARAM wparam, LPARAM lparam) override;
     virtual LRESULT OnLVColumnClick(LPNMITEMACTIVATE pnmitem);
     virtual LRESULT OnLVNDispInfo(NMLVDISPINFO* pdi);
     virtual LRESULT OnNMRClick(LPNMHDR pNMHDR);
@@ -73,6 +76,7 @@ private:
         CString   m_fileType;
         bool      m_isFolder;
         int       m_imageIndex = -1;
+        int       m_imageDpi = 0;
 
     private:
         Cpidl        m_cpidlFull;     // Fully Qualified PIDL
@@ -93,9 +97,12 @@ private:
     void EnumObjects(CShellFolder& cPFolder, Cpidl& cpidlFull);
     void GetFileSizeText(ULONGLONG fileSize, LPWSTR string);
     void GetLastWriteTime(FILETIME modified, LPWSTR string);
+    int GetMinimumColumnWidth(int column) const;
+    BOOL SetColumnWidthWithMinimum(int column, int width);
     void SetImageLists();
 
     // Member variables
+    int           m_columnDpi = USER_DEFAULT_SCREEN_DPI;
     CHeader       m_header;          // The list-view's header control
     Cpidl         m_cpidlCurFull;    // Fully qualified pidl
     CShellFolder  m_csfCurFolder;    // Current Folder

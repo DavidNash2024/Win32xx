@@ -33,6 +33,9 @@ New Features and Enhancements
   The constructors for these classes now use the aggregate initialization
   provided by C++17.
 
+* Updated the samples.
+  The ExplorerEx sample is Per Monitor DPI aware.
+
 * Added the TestCArchive unit test.
   This program tests the features of the CArchive class.
 

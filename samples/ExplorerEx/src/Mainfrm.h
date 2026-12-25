@@ -5,11 +5,9 @@
 #pragma once
 
 #include "AboutDialog.h"
-#include "RightPane.h"
-#include "MyTreeView.h"
+#include "LeftPane.h"
+#include "MyListView.h"
 
-// The docker identifier for the right window pane.
-const int ID_DOCK_RIGHTPANE = 1;
 
 ///////////////////////////////////////////////////////////
 // CMainFrame manages the application's main window.
@@ -23,8 +21,8 @@ public:
     virtual HWND Create(HWND parent = nullptr) override;
 
     // Accessors
-    CMyListView& GetListView() const { return static_cast<CMyListView&>(m_rightPane->GetView()); }
-    CMyTreeView& GetTreeView() const { return static_cast<CMyTreeView&>(GetView()); }
+    CMyListView& GetListView() const { return static_cast<CMyListView&>(GetView()); }
+    CMyTreeView& GetTreeView() const { return static_cast<CMyTreeView&>(m_leftPane->GetView()); }
     bool GetShowHidden() { return m_showHidden; }
 
 protected:
@@ -61,8 +59,8 @@ private:
 
     // Member variables
     CAboutDialog m_aboutDialog;
-    CDocker* m_rightPane;
-    CMyTreeView m_treeView;
+    CDocker* m_leftPane;
+    CMyListView m_listView;
     bool m_showHidden;
 };
 

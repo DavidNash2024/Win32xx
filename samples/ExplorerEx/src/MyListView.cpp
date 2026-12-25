@@ -362,7 +362,8 @@ void CMyListView::DoItemMenu(LPINT pItems, UINT items, CPoint& point)
 // Adds both icon sizes together so each item has the same index in both lists.
 int CMyListView::EnsureImageIndex(ListItemData& item)
 {
-    if (item.m_imageIndex >= 0)
+    const int dpi = GetWindowDpi(*this);
+    if (item.m_imageIndex >= 0 && item.m_imageDpi == dpi)
         return item.m_imageIndex;
 
     CBitmap smallBitmap;
@@ -387,6 +388,7 @@ int CMyListView::EnsureImageIndex(ListItemData& item)
     }
 
     item.m_imageIndex = smallIndex;
+    item.m_imageDpi = dpi;
     return item.m_imageIndex;
 }
 
@@ -495,6 +497,12 @@ ULONGLONG CMyListView::FileTimeToULL(FILETIME ft)
     return static_cast<ULONGLONG>(ft.dwHighDateTime) << 32 | ft.dwLowDateTime;
 }
 
+// Returns a column's width in DPI-independent pixels.
+int CMyListView::GetColumnWidthDips(int column) const
+{
+    return MulDiv(GetColumnWidth(column), USER_DEFAULT_SCREEN_DPI, GetWindowDpi(*this));
+}
+
 // Retrieves the file's size and stores the text in string.
 void CMyListView::GetFileSizeText(ULONGLONG fileSize, LPWSTR string)
 {
@@ -556,6 +564,16 @@ void CMyListView::GetLastWriteTime(FILETIME modified, LPWSTR string)
     StrCopy(string, dateTime, maxChars);
 }
 
+// Returns the minimum width of a column at the current DPI.
+int CMyListView::GetMinimumColumnWidth(int column) const
+{
+    constexpr int minimumWidths[] = {80, 50, 70, 90};
+    if (column < 0 || column >= 4)
+        return 0;
+
+    return DpiScaleInt(minimumWidths[column]);
+}
+
 // Called when the window handle (HWND) is attached to CMyListView.
 void CMyListView::OnAttach()
 {
@@ -566,20 +584,21 @@ void CMyListView::OnAttach()
     LVCOLUMN lvc{};
     lvc.mask = LVCF_FMT | LVCF_WIDTH | LVCF_TEXT | LVCF_SUBITEM;
     int columns = 4;   // Number of columns
-    int colSizes[4] = {150, 70, 100, 120}; // Width of columns in pixels
+    int colSizes[4] = {150, 70, 100, 120}; // Widths of columns at 96 DPI
 
     for (int i = 0; i < columns; i++)
     {
         CString str = LoadString(IDS_COLUMN1 + i);
         lvc.iSubItem = i;
         lvc.pszText = const_cast<LPWSTR>(str.c_str());
-        lvc.cx = colSizes[i];
+        lvc.cx = DpiScaleInt(colSizes[i]);
 
         if (i == 1) lvc.fmt = LVCFMT_RIGHT; // right-aligned column
         else lvc.fmt = LVCFMT_LEFT;         // left-aligned column
 
         InsertColumn(i, lvc);
     }
+    m_columnDpi = GetWindowDpi(*this);
 
     // Set initial the view style as report
     ViewReport();
@@ -589,6 +608,22 @@ void CMyListView::OnAttach()
     LONG_PTR style = static_cast<LONG_PTR>(m_header.GetClassLongPtr(GCL_STYLE));
     style = style & ~CS_DBLCLKS;
     m_header.SetClassLongPtr(GCL_STYLE, style);
+}
+
+
+// Called when a list-view child sends a notification.
+LRESULT CMyListView::OnNotify(WPARAM wparam, LPARAM lparam)
+{
+    LPNMHDR header = reinterpret_cast<LPNMHDR>(lparam);
+    if (header->hwndFrom == GetHeader() && header->code == HDN_ITEMCHANGING)
+    {
+        NMHEADER* itemChange = reinterpret_cast<NMHEADER*>(lparam);
+        if (itemChange->pitem && (itemChange->pitem->mask & HDI_WIDTH) &&
+            itemChange->pitem->cxy < GetMinimumColumnWidth(itemChange->iItem))
+            return TRUE;
+    }
+
+    return CListView::OnNotify(wparam, lparam);
 }
 
 // Called when the window is destroyed.
@@ -738,6 +773,22 @@ void CMyListView::PreCreate(CREATESTRUCT& cs)
     cs.dwExStyle |= WS_EX_CLIENTEDGE;
 }
 
+// Sets a column's DPI-independent width while enforcing its minimum width.
+BOOL CMyListView::SetColumnWidthDips(int column, int width)
+{
+    return SetColumnWidthWithMinimum(column, DpiScaleInt(width));
+}
+
+// Sets a column width without allowing it below its minimum.
+BOOL CMyListView::SetColumnWidthWithMinimum(int column, int width)
+{
+    int minimumWidth = GetMinimumColumnWidth(column);
+    if (width < minimumWidth)
+        width = minimumWidth;
+
+    return CListView::SetColumnWidth(column, width);
+}
+
 // Sets the up and down sort arrows in the listview's header.
 BOOL CMyListView::SetHeaderSortImage(int  columnIndex, int showArrow)
 {
@@ -843,11 +894,40 @@ LRESULT CMyListView::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
         switch (msg)
         {
         case WM_DPICHANGED_AFTERPARENT:
-            for (const auto& item : m_pItems)
-                item->m_imageIndex = -1;
+        {
+            SetRedraw(FALSE);
+            int dpi = GetWindowDpi(*this);
+            int columnCount = m_header.GetItemCount();
+            for (int column = 0; column < columnCount; column++)
+            {
+                int width = MulDiv(GetColumnWidth(column), dpi, m_columnDpi);
+                SetColumnWidthWithMinimum(column, width);
+            }
+            m_columnDpi = dpi;
             SetImageLists();
+
+            // Refresh visible callback images against the new, empty image lists.
+            for (int itemIndex = GetNextItem(-1, LVNI_VISIBLEONLY);
+                itemIndex != -1; itemIndex = GetNextItem(itemIndex, LVNI_VISIBLEONLY))
+            {
+                LVITEM item{};
+                item.mask = LVIF_PARAM;
+                item.iItem = itemIndex;
+                if (GetItem(item))
+                {
+                    auto* itemData = reinterpret_cast<ListItemData*>(item.lParam);
+                    itemData->m_imageIndex = -1;
+                    itemData->m_imageDpi = 0;
+
+                    item.mask = LVIF_IMAGE;
+                    item.iImage = I_IMAGECALLBACK;
+                    SetItem(item);
+                }
+            }
+            SetRedraw(TRUE);
             RedrawWindow();
             return 0;
+        }
 
         case WM_DRAWITEM:
         case WM_MENUCHAR:

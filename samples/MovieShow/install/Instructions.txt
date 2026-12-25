@@ -1,0 +1,7 @@
+Compile the MovieShow sample and place the executable file in the 'files'
+sub-folder. Compile the code with x64 to match the dll currently in the
+'files sub-folder.
+
+Assuming NSIS (Nullsoft Scriptable Install System) is installed, right click 
+on the MovieShow.nsi file and choose either: "Compile NSIS Script"; or
+"Open with" makensisw.exe. 

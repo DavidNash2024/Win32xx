@@ -2,9 +2,13 @@ MovieShow Example
 =================
 This program manages a video library.
 
-The code assumes the video files already have the relevant meta data. 
-The meta data includes the movie name, actors, genre, plot description, 
+This program assumes the video files already have the relevant meta data.
+The meta data includes the movie name, actors, genre, plot description,
 cover image, etc.
+
+The code uses MediaInfo.dll to extract the meta data from the video file and
+display it. This 3rd party software available from MediaArea at:
+https://mediaarea.net/en/MediaInfo/Download/Windows
 
 The frame uses a toolbar without a menu. The frame's view has resizable
 treeview, listview and dialog windows. Popup menus are initiated with
@@ -34,20 +38,13 @@ the word in one or more of the following: Title, Actors or Description.
 A splash screen is used to announce time consuming tasks, such as loading
 the library, updating the library, and saving the library.
 
-The code uses MediaInfo.dll. This is 3rd party software available from
-MediaArea at:
-https://mediaarea.net/en/MediaInfo/Download/Windows
-
 MovieShow currently supports m4v, mp4 and mov file types. It could be easily
-modified to support any file type supported by MediaInfo.
+modified to support any other file type supported by MediaInfo.
 
 The install folder contains a NSIS (Nullsoft Scriptable Install System)
 project file. NSIS can be used to build a Windows setup file for the
 MovieShow application. This file will register MovieShow in the Windows
 Start Menu and provide an uninstall file.
-
-A compiled setup file (SetupMovieShow.exe) is provided on the install folder
-that installs a 64 bit version of MovieShow. 
 
 NSIS is 3rd party software available from:
 https://sourceforge.net/projects/nsis/

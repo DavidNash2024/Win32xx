@@ -122,14 +122,14 @@
 		<Unit filename="../src/AboutDialog.h" />
 		<Unit filename="../src/ExplorerApp.cpp" />
 		<Unit filename="../src/ExplorerApp.h" />
+		<Unit filename="../src/LeftPane.cpp" />
+		<Unit filename="../src/LeftPane.h" />
 		<Unit filename="../src/Mainfrm.cpp" />
 		<Unit filename="../src/Mainfrm.h" />
 		<Unit filename="../src/MyListView.cpp" />
 		<Unit filename="../src/MyListView.h" />
 		<Unit filename="../src/MyTreeView.cpp" />
 		<Unit filename="../src/MyTreeView.h" />
-		<Unit filename="../src/RightPane.cpp" />
-		<Unit filename="../src/RightPane.h" />
 		<Unit filename="../src/ShellWrapper.cpp" />
 		<Unit filename="../src/ShellWrapper.h" />
 		<Unit filename="../src/main.cpp" />

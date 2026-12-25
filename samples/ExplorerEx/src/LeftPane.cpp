@@ -1,24 +1,25 @@
-//////////////////////////
-// RightPane.cpp
+/////////////////////////////
+// LeftPane.cpp
 //
 
 #include "pch.h"
-#include "RightPane.h"
+#include "LeftPane.h"
 
-using namespace std;
-
-//////////////////////////////////
-// CRightPane function definitions
+/////////////////////////////////
+// CLeftPane function definitions
 //
 
 // Constructor.
-CRightPane::CRightPane()
+CLeftPane::CLeftPane()
 {
     SetView(m_view);
+
+    // Set the width of the splitter bar
+    SetBarWidth(6);
 }
 
 // Handle the window's messages.
-LRESULT CRightPane::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
+LRESULT CLeftPane::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 {
     try
     {

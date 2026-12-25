@@ -1331,7 +1331,7 @@ namespace Win32xx
             bitmapInfo.bmiHeader.biPlanes = 1;
             bitmapInfo.bmiHeader.biBitCount = 32;
             bitmapInfo.bmiHeader.biCompression = BI_RGB;
-                        
+
             void* pixels = nullptr;
             CreateDIBSection(nullptr, &bitmapInfo, DIB_RGB_COLORS, &pixels, nullptr, 0);
             SHFILEINFO fileInfo{};
@@ -1345,7 +1345,7 @@ namespace Win32xx
                 CMemDC memoryDC(nullptr);
                 memoryDC.SelectObject(*this);
                 isDrawn = memoryDC.DrawIconEx(0, 0, fileInfo.hIcon, size, size,
-                    0, nullptr, DI_NORMAL);          
+                    0, nullptr, DI_NORMAL);
                 ::DestroyIcon(fileInfo.hIcon);
             }
 
@@ -1369,7 +1369,7 @@ namespace Win32xx
 
             if (!SUCCEEDED(result))
                 throw CResourceException(GetApp()->MsgGdiBitmap());
-        }        
+        }
     }
 
     // Retrieves the BITMAP structure.
