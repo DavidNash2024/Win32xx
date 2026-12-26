@@ -12,8 +12,8 @@
 
 using namespace std;
 
-////////////////////////////////////
-// CMyTabbedMDI function definitions
+/////////////////////////////////////
+// CMyTabbedMDI function definitions.
 //
 
 // Adds a new MDI. The mdiChild parameter specifies the MDI type.

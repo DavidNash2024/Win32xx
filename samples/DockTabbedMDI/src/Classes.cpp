@@ -13,8 +13,8 @@
 constexpr COLORREF lightgray = RGB(192, 192, 192);
 constexpr COLORREF red       = RGB(255, 0, 0);
 
-////////////////////////////////////
-// CViewClasses function definitions
+/////////////////////////////////////
+// CViewClasses function definitions.
 //
 
 // Destructor.
@@ -28,14 +28,14 @@ void CViewClasses::OnAttach()
 {
     SetDPIImages();
 
-    // Adjust style to show lines and [+] button
+    // Adjust style to show lines and [+] button.
     DWORD style = GetStyle();
     style |= TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT;
     SetStyle(style);
 
     DeleteAllItems();
 
-    // Add some tree-view items
+    // Add some tree-view items.
     HTREEITEM htiRoot = InsertItem(L"TreeView", 0, 0);
     HTREEITEM htiCTreeViewApp = InsertItem(L"CTreeViewApp", 1, 1, htiRoot);
     InsertItem(L"CTreeViewApp()", 3, 3, htiCTreeViewApp);
@@ -50,7 +50,7 @@ void CViewClasses::OnAttach()
     InsertItem(L"OnInitialUpdate()", 4, 4, htiView);
     InsertItem(L"WndProc()", 4, 4, htiView);
 
-    // Expand some tree-view items
+    // Expand some tree-view items.
     Expand(htiRoot, TVE_EXPAND);
     Expand(htiCTreeViewApp, TVE_EXPAND);
 }
@@ -137,8 +137,8 @@ LRESULT CViewClasses::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-///////////////////////////////////////
-// CContainClasses function definitions
+////////////////////////////////////////
+// CContainClasses function definitions.
 //
 
 // Constructor.
@@ -176,7 +176,7 @@ BOOL CContainClasses::OnFileNew()
 // Displays the application's help about dialog.
 BOOL CContainClasses::OnHelpAbout()
 {
-    // Send a message to the frame requesting the help dialog
+    // Send a message to the frame requesting the help dialog.
     GetAncestor().SendMessage(WM_HELP);
 
     return TRUE;
@@ -239,8 +239,8 @@ LRESULT CContainClasses::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-////////////////////////////////////
-// CDockClasses function definitions
+/////////////////////////////////////
+// CDockClasses function definitions.
 //
 
 // Constructor.
@@ -248,7 +248,7 @@ CDockClasses::CDockClasses()
 {
     SetView(m_classes);
 
-    // Set the width of the splitter bar
+    // Set the width of the splitter bar.
     SetBarWidth(8);
 }
 

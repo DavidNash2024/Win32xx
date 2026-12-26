@@ -9,8 +9,8 @@
 constexpr COLORREF red     = RGB(255, 0, 0);
 constexpr COLORREF magenta = RGB(255, 0, 255);
 
-/////////////////////////////////
-// CViewClasses function definitions
+/////////////////////////////////////
+// CViewClasses function definitions.
 //
 
 // Destructor.
@@ -125,8 +125,8 @@ LRESULT CViewClasses::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-/////////////////////////////////
-// CViewFiles function definitions
+///////////////////////////////////
+// CViewFiles function definitions.
 //
 
 // Destructor.
@@ -258,8 +258,8 @@ LRESULT CViewFiles::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-///////////////////////////////////
-// CViewSimple function definitions
+////////////////////////////////////
+// CViewSimple function definitions.
 //
 
 // Called when part of the window needs to be redrawn.
@@ -330,8 +330,8 @@ LRESULT CViewSimple::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-/////////////////////////////////
-// CViewText function definitions
+//////////////////////////////////
+// CViewText function definitions.
 //
 
 // Called when a window handle (HWND) is attached to this object.

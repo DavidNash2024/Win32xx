@@ -5,7 +5,7 @@
 
 #include "resource.h"
 
-////////////////////////////////////////////////////////
+/////////////////////////////////////////////////
 // CAboutDialog manages the dialog which displays
 // information about this program.
 class CAboutDialog : public CDialog

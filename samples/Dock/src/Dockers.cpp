@@ -6,8 +6,8 @@
 #include "Dockers.h"
 
 
-////////////////////////////////////
-//  CDockSimple function definitions
+/////////////////////////////////////
+//  CDockSimple function definitions.
 //
 
 // Constructor.
@@ -76,8 +76,8 @@ LRESULT CDockSimple::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
     return 0;
 }
 
-/////////////////////////////////
-// CDockText function definitions
+//////////////////////////////////
+// CDockText function definitions.
 //
 
 // Constructor.
@@ -146,8 +146,8 @@ LRESULT CDockText::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
     return 0;
 }
 
-////////////////////////////////////
-// CDockClasses function definitions
+/////////////////////////////////////
+// CDockClasses function definitions.
 //
 
 // Constructor.
@@ -217,8 +217,8 @@ LRESULT CDockClasses::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-///////////////////////////////////
-//  CDockFiles function definitions
+////////////////////////////////////
+//  CDockFiles function definitions.
 //
 
 // Constructor.

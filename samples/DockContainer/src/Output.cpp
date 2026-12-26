@@ -62,8 +62,8 @@ LRESULT CViewOutput::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-//////////////////////////////////////
-// CContainOutput function definitions
+///////////////////////////////////////
+// CContainOutput function definitions.
 //
 
 // Constructor.
@@ -107,8 +107,8 @@ LRESULT CContainOutput::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
     return 0;
 }
 
-///////////////////////////////////
-// CDockOutput function definitions
+////////////////////////////////////
+// CDockOutput function definitions.
 //
 
 // Constructor.

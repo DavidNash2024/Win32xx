@@ -5,8 +5,8 @@
 #include "pch.h"
 #include "DockingApp.h"
 
-///////////////////////////////////
-// CDockingApp function definitions
+////////////////////////////////////
+// CDockingApp function definitions.
 //
 
 // Called when the applications starts.

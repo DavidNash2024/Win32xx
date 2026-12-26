@@ -8,8 +8,8 @@
 #include "resource.h"
 
 
-/////////////////////////////////
-// CViewText function definitions
+//////////////////////////////////
+// CViewText function definitions.
 //
 
 // Called when a window handle (HWND) is attached to CViewText.

@@ -38,7 +38,7 @@ INT_PTR CViewDialog::DialogProc(UINT msg, WPARAM wparam, LPARAM lparam)
 {
     try
     {
-        // Pass resizing messages on to the resizer
+        // Pass resizing messages on to the resizer.
         m_resizer.HandleMessage(msg, wparam, lparam);
 
         switch (msg)
@@ -110,7 +110,7 @@ BOOL CViewDialog::OnCommand(WPARAM wparam, LPARAM)
 // Called before the dialog is displayed.
 BOOL CViewDialog::OnInitDialog()
 {
-    // Attach CWnd objects to the dialog items
+    // Attach CWnd objects to the dialog items.
     AttachItem(IDC_BUTTON1, m_button);
     AttachItem(IDC_CHECK1,  m_checkA);
     AttachItem(IDC_CHECK2,  m_checkB);
@@ -206,8 +206,8 @@ BOOL CViewDialog::OnRangeOfRadioIDs(UINT idFirst, UINT idLast, UINT idClicked)
 }
 
 
-//////////////////////////////////////
-// CContainDialog function definitions
+///////////////////////////////////////
+// CContainDialog function definitions.
 //
 
 // Constructor.
@@ -252,8 +252,8 @@ LRESULT CContainDialog::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-///////////////////////////////////
-// CDockDialog function definitions
+////////////////////////////////////
+// CDockDialog function definitions.
 //
 
 // Constructor.

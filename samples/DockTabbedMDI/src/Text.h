@@ -56,8 +56,8 @@ private:
 };
 
 
-////////////////////////////////////////////////////
-// CDockText manages a docker that uses CContainText
+/////////////////////////////////////////////////////
+// CDockText manages a docker that uses CContainText.
 // as its view.
 class CDockText : public CDocker
 {

@@ -1,6 +1,6 @@
 ///////////////////////////////////////////////////////
 // Output.h - Declaration of the CViewOutput, CContainOutput,
-//          and CDockOutput classes
+//          and CDockOutput classes.
 //
 
 #pragma once

@@ -17,7 +17,7 @@ struct RectData
 class CViewRect : public CWnd
 {
 public:
-    CViewRect() : m_cxClientMax(0), m_cyClientMax(0) {}
+    CViewRect() {}
     virtual ~CViewRect() override = default;
 
 protected:
@@ -38,7 +38,5 @@ private:
 
     // Member variables
     std::vector<RectData> m_rects;
-    int m_cxClientMax;
-    int m_cyClientMax;
 };
 

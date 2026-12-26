@@ -30,7 +30,7 @@ private:
 };
 
 
-/////////////////////////////////////////
+//////////////////////////////////////////
 // CViewFiles manages a list view control.
 // The list view control displays files.
 class CViewFiles : public CListView

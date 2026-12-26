@@ -13,8 +13,8 @@ const int ID_MDI_WEB = 5;
 const int ID_MDI_RECT = 6;
 
 
-////////////////////////////////////////
-// Declaration of the CMyTabbedMDI class
+/////////////////////////////////////////
+// Declaration of the CMyTabbedMDI class.
 //
 class CMyTabbedMDI : public CTabbedMDI
 {

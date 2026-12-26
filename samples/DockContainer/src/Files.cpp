@@ -1,4 +1,4 @@
-//////////////////////////////////////////////
+////////////////////////////////////////////////////////
 // Files.cpp - Definitions for CViewFiles, CContainFiles
 //             and DockFiles classes
 
@@ -8,8 +8,8 @@
 
 constexpr COLORREF magenta = RGB(255, 0, 255);
 
-//////////////////////////////////
-// CViewFiles function definitions
+///////////////////////////////////
+// CViewFiles function definitions.
 //
 
 // Destructor.
@@ -156,8 +156,8 @@ LRESULT CViewFiles::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-/////////////////////////////////////
-// CContainFiles function definitions
+//////////////////////////////////////
+// CContainFiles function definitions.
 //
 
 // Constructor.
@@ -202,8 +202,8 @@ LRESULT CContainFiles::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-///////////////////////////////////
-//  CDockFiles function definitions
+////////////////////////////////////
+//  CDockFiles function definitions.
 //
 
 // Constructor.

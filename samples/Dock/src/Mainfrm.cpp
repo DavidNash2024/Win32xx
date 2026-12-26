@@ -10,8 +10,8 @@ using namespace std;
 
 constexpr COLORREF lightgray = RGB(192, 192, 192);
 
-//////////////////////////////////
-// CMainFrame function definitions
+///////////////////////////////////
+// CMainFrame function definitions.
 //
 
 // Constructor.
@@ -36,7 +36,7 @@ HWND CMainFrame::Create(HWND parent)
 // Loads a default configuration of dockers.
 void CMainFrame::LoadDefaultDockers()
 {
-    // Note: The  DockIDs are used for saving/restoring the dockers state in the registry
+    // Note: The  DockIDs are used for saving/restoring the dockers state in the registry.
 
     CDocker* pDockLeft = AddDockedChild(make_unique<CDockClasses>(), DS_DOCKED_LEFT, DpiScaleInt(200), ID_DOCK_CLASSES1);
     CDocker* pDockRight = AddDockedChild(make_unique<CDockClasses>(), DS_DOCKED_RIGHT, DpiScaleInt(200), ID_DOCK_CLASSES2);
@@ -48,7 +48,7 @@ void CMainFrame::LoadDefaultDockers()
     pDockTop->AddDockedChild(make_unique<CDockSimple>(), DS_DOCKED_RIGHT, DpiScaleInt(100), ID_DOCK_SIMPLE1);
     pDockBottom->AddDockedChild(make_unique<CDockSimple>(), DS_DOCKED_RIGHT, DpiScaleInt(100), ID_DOCK_SIMPLE2);
 
-    // Adjust dock styles as per menu selections
+    // Adjust dock styles as per menu selections.
     SetDockStyles();
 }
 
@@ -138,7 +138,7 @@ int CMainFrame::OnCreate(CREATESTRUCT& cs)
     // UseThemes(FALSE);             // Don't use themes.
     // UseToolBar(FALSE);            // Don't use a ToolBar.
 
-    // call the base class function
+    // Call the base class function.
     return CDockFrame::OnCreate(cs);
 }
 
@@ -301,10 +301,10 @@ BOOL CMainFrame::OnStylesDefault()
 // Specify the CREATESTRUCT parameters before the window is created.
 void CMainFrame::PreCreate(CREATESTRUCT& cs)
 {
-    // Call base class to set defaults
+    // Call base class to set defaults.
     CDockFrame::PreCreate(cs);
 
-    // Hide the window initially by removing the WS_VISIBLE style
+    // Hide the window initially by removing the WS_VISIBLE style.
     cs.style &= ~WS_VISIBLE;
 }
 
@@ -342,10 +342,10 @@ void CMainFrame::SetDockStyles()
     {
         DWORD style = docker->GetDockStyle();
 
-        // Filter unwanted styles
+        // Filter unwanted styles.
         style &= 0xF000F;
 
-        // Add styles selected from the menu
+        // Add styles selected from the menu.
         if (m_use3DBorder)              style |= DS_CLIENTEDGE;
         if (m_disableUndocking)         style |= DS_NO_UNDOCK;
         if (m_disableResize)            style |= DS_NO_RESIZE;

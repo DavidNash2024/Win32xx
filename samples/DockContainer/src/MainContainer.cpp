@@ -6,8 +6,8 @@
 #include "MainContainer.h"
 
 
-///////////////////////////////////////
-// CMainContainer function definitions
+////////////////////////////////////////
+// CMainContainer function definitions.
 //
 
 

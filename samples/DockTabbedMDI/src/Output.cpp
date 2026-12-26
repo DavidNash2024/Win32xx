@@ -9,8 +9,8 @@
 #include "resource.h"
 
 
-///////////////////////////////////
-// CViewOutput function definitions
+////////////////////////////////////
+// CViewOutput function definitions.
 //
 
 // Called when a window handle (HWND) is attached to CViewOutput.
@@ -62,8 +62,8 @@ LRESULT CViewOutput::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-//////////////////////////////////////
-// CContainOutput function definitions
+///////////////////////////////////////
+// CContainOutput function definitions.
 //
 
 // Constructor.
@@ -108,8 +108,8 @@ LRESULT CContainOutput::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-///////////////////////////////////
-// CDockOutput function definitions
+////////////////////////////////////
+// CDockOutput function definitions.
 //
 
 // Constructor.

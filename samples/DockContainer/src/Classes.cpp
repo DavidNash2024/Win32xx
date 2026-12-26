@@ -1,4 +1,4 @@
-///////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////
 // Classes.cpp - Definitions for the CViewClasses, CContainClasses
 //               and CDockClasses classes
 //
@@ -11,8 +11,8 @@
 constexpr COLORREF lightgray = RGB(192, 192, 192);
 constexpr COLORREF red = RGB(255, 0, 0);
 
-////////////////////////////////////
-// CViewClasses function definitions
+/////////////////////////////////////
+// CViewClasses function definitions.
 //
 
 // Destructor.
@@ -24,10 +24,10 @@ CViewClasses::~CViewClasses()
 // Called when a window handle (HWND) is attached to CViewClasses.
 void CViewClasses::OnAttach()
 {
-    // Set the image lists
+    // Set the image lists.
     SetDPIImages();
 
-    // Adjust style to show lines and [+] button
+    // Adjust style to show lines and [+] button.
     DWORD dwStyle = GetStyle();
     dwStyle |= TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT;
     SetStyle(dwStyle);
@@ -49,7 +49,7 @@ void CViewClasses::OnAttach()
     InsertItem(L"OnInitialUpdate()", 4, 4, htiView);
     InsertItem(L"WndProc()", 4, 4, htiView);
 
-    // Expand some tree-view items
+    // Expand some tree-view items.
     Expand(htiRoot, TVE_EXPAND);
     Expand(htiCTreeViewApp, TVE_EXPAND);
 }
@@ -136,8 +136,8 @@ LRESULT CViewClasses::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-///////////////////////////////////////
-// CContainClasses function definitions
+////////////////////////////////////////
+// CContainClasses function definitions.
 //
 
 // Constructor.
@@ -152,7 +152,7 @@ CContainClasses::CContainClasses()
 // Process the command messages (WM_COMMAND).
 BOOL CContainClasses::OnCommand(WPARAM wparam, LPARAM)
 {
-    // OnCommand responds to menu and and toolbar input
+    // OnCommand responds to menu and and toolbar input.
     UINT id = LOWORD(wparam);
     switch(id)
     {
@@ -237,8 +237,8 @@ LRESULT CContainClasses::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-////////////////////////////////////
-// CDockClasses function definitions
+/////////////////////////////////////
+// CDockClasses function definitions.
 //
 
 // Constructor.
@@ -246,7 +246,7 @@ CDockClasses::CDockClasses()
 {
     SetView(m_classes);
 
-    // Set the width of the splitter bar
+    // Set the width of the splitter bar.
     SetBarWidth(8);
 }
 

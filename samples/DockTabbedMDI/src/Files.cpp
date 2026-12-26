@@ -9,8 +9,8 @@
 
 constexpr COLORREF magenta = RGB(255, 0, 255);
 
-//////////////////////////////////
-// CViewFiles function definitions
+///////////////////////////////////
+// CViewFiles function definitions.
 //
 
 // Destructor.
@@ -22,22 +22,22 @@ CViewFiles::~CViewFiles()
 // Insert 4 list view items.
 void CViewFiles::InsertItems()
 {
-    // Add 4th item
+    // Add 4th item.
     int item = InsertItem(0, L"ListViewApp.h", 2);
     SetItemText(item, 1, L"1 KB");
     SetItemText(item, 2, L"C Header file");
 
-    // add 3rd item
+    // add 3rd item.
     item = InsertItem(item, L"ListViewApp.cpp", 1);
     SetItemText(item, 1, L"3 KB");
     SetItemText(item, 2, L"C++ Source file");
 
-    // add 2nd item
+    // add 2nd item.
     item = InsertItem(item, L"main.cpp", 1);
     SetItemText(item, 1, L"1 KB");
     SetItemText(item, 2, L"C++ Source file");
 
-    // add 1st item
+    // add 1st item.
     item = InsertItem(item, L"ListView", 0);
     SetItemText(item, 2, L"Folder");
 }
@@ -50,7 +50,7 @@ void CViewFiles::OnAttach()
 
     SetDPIImages();
 
-    // Set the report style
+    // Set the report style.
     DWORD style = GetStyle();
     SetStyle((style & ~LVS_TYPEMASK) | LVS_REPORT);
 
@@ -61,7 +61,7 @@ void CViewFiles::OnAttach()
     SetExtendedStyle(LVS_EX_DOUBLEBUFFER);
 }
 
-// Respond to a mouse click on the window
+// Respond to a mouse click on the window.
 LRESULT CViewFiles::OnMouseActivate(UINT msg, WPARAM wparam, LPARAM lparam)
 {
     // Set window focus. The docker will now report this as active.
@@ -151,8 +151,8 @@ LRESULT CViewFiles::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-/////////////////////////////////////
-// CContainFiles function definitions
+//////////////////////////////////////
+// CContainFiles function definitions.
 //
 
 // Constructor.
@@ -197,8 +197,8 @@ LRESULT CContainFiles::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-//////////////////////////////////
-// CDockFiles function definitions
+///////////////////////////////////
+// CDockFiles function definitions.
 //
 
 // Constructor.

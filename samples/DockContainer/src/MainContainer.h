@@ -4,7 +4,7 @@
 
 #pragma once
 
-/////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////
 // CMainContainer manages the dock frame's dock container.
 // It ensures the dock frame's dock container has at least
 // one tab that can't be undocked or closed.

@@ -14,8 +14,8 @@ using namespace std;
 
 constexpr COLORREF lightgray = RGB(192, 192, 192);
 
-//////////////////////////////////
-// CMainFrame function definitions
+///////////////////////////////////
+// CMainFrame function definitions.
 //
 
 // Constructor for CMainFrame.
@@ -57,7 +57,7 @@ void CMainFrame::LoadDefaultDockers()
 {
     // Note: The  DockIDs are used for saving/restoring the dockers state in the registry.
 
-    DWORD style = DS_CLIENTEDGE; // The style added to each docker
+    DWORD style = DS_CLIENTEDGE; // The style added to each docker.
 
     // Add the right most dockers.
     CDocker* pDockRight = AddDockedChild(make_unique<CDockClasses>(), DS_DOCKED_RIGHT | style, DpiScaleInt(200), ID_DOCK_CLASSES1);

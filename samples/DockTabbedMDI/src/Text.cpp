@@ -8,8 +8,8 @@
 #include "resource.h"
 
 
-/////////////////////////////////
-// CViewText function definitions
+//////////////////////////////////
+// CViewText function definitions.
 //
 
 // Called when a window handle (HWND) is attached to CViewText.
@@ -171,17 +171,17 @@ LRESULT CContainText::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 
-/////////////////////////////////
-// CDockText function definitions
+//////////////////////////////////
+// CDockText function definitions.
 //
 
 // Constructor.
 CDockText::CDockText()
 {
-    // Set the view window to our edit control
+    // Set the view window to our edit control.
     SetView(m_view);
 
-    // Set the width of the splitter bar
+    // Set the width of the splitter bar.
     SetBarWidth(8);
 }
 

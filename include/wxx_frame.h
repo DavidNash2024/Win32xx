@@ -2233,8 +2233,6 @@ namespace Win32xx
     template <class T>
     inline LRESULT CFrameT<T>::OnDpiChanged(UINT, WPARAM, LPARAM lparam)
     {
-        T::SetRedraw(FALSE);
-
         // Resize the frame, using the suggested new window size.
         RECT* const pWindowRect = reinterpret_cast<RECT*>(lparam);
         assert(pWindowRect);
@@ -2265,11 +2263,8 @@ namespace Win32xx
         // Update the menu icons.
         ClearMenuIcons();
         SetupMenuIcons();
-
         RecalcLayout();
 
-        T::SetRedraw(TRUE);
-        T::RedrawWindow();
         return 0;
     }
 

@@ -42,20 +42,9 @@ LRESULT CViewRect::OnMouseActivate(UINT msg, WPARAM wparam, LPARAM lparam)
 }
 
 // Called when the window is resized.
-LRESULT CViewRect::OnSize(UINT, WPARAM wparam, LPARAM lparam)
+LRESULT CViewRect::OnSize(UINT, WPARAM, LPARAM)
 {
-    // If not minimized, save the window size.
-    if (wparam != SIZE_MINIMIZED)
-    {
-        m_cxClientMax = LOWORD (lparam) ;
-        if (m_cxClientMax < 1)
-            m_cxClientMax = 1;
-
-        m_cyClientMax = HIWORD (lparam) ;
-        if (m_cyClientMax < 1)
-            m_cyClientMax = 1;
-    }
-
+    RedrawWindow();
     return 0;
 }
 
@@ -64,15 +53,17 @@ LRESULT CViewRect::OnTimer(UINT, WPARAM, LPARAM)
 {
     if (m_rects.size() < 100)
     {
-        int red, green, blue;
-        int left, right, top, bottom;
-        left = rand() % m_cxClientMax;
-        right = rand() % m_cxClientMax;
-        top = rand() % m_cyClientMax;
-        bottom = rand() % m_cyClientMax;
-        red = rand() & 255;
-        green = rand() & 255;
-        blue = rand() & 255;
+        CRect clientRect = GetClientRect();
+        if (clientRect.Width() <= 0 || clientRect.Height() <= 0)
+            return 0;
+
+        int left = rand() % clientRect.Width();
+        int right = rand() % clientRect.Width();
+        int top = rand() % clientRect.Height();
+        int bottom = rand() % clientRect.Height();
+        byte red = rand() & 255;
+        byte green = rand() & 255;
+        byte blue = rand() & 255;
 
         CClientDC RectDC(*this);
         COLORREF color(RGB(red, green, blue));
@@ -82,9 +73,10 @@ LRESULT CViewRect::OnTimer(UINT, WPARAM, LPARAM)
         int rcTop = (top < bottom) ? top : bottom;
         int rcRight = (left > right) ? left : right;
         int rcBottom = (top > bottom) ? top : bottom;
-        RectDC.Rectangle(rcLeft, rcTop, rcRight, rcBottom);
+        CRect rect(rcLeft, rcTop, rcRight, rcBottom);
+        RectDC.Rectangle(rect);
 
-        RectData rectData(color, CRect(rcLeft, rcTop, rcRight, rcBottom));
+        RectData rectData(color, rect);
         m_rects.push_back(rectData);
     }
     else

@@ -16,8 +16,8 @@ using namespace std;
 
 constexpr COLORREF lightgray = RGB(192, 192, 192);
 
-//////////////////////////////////
-// CMainFrame function definitions
+///////////////////////////////////
+// CMainFrame function definitions.
 //
 
 // Constructor for CMainFrame.
@@ -60,13 +60,13 @@ void CMainFrame::LoadDefaultDockers()
 {
     // Note: The  DockIDs are used for saving/restoring the dockers state in the registry.
 
-    DWORD style = DS_CLIENTEDGE; // The style added to each docker
+    DWORD style = DS_CLIENTEDGE; // The style added to each docker.
 
-    // Add the parent dockers
+    // Add the parent dockers.
     CDocker* pDockRight  = AddDockedChild(make_unique<CDockClasses>(), DS_DOCKED_RIGHT | style, DpiScaleInt(250), ID_DOCK_CLASSES1);
     CDocker* pDockBottom = AddDockedChild(make_unique<CDockText>(), DS_DOCKED_BOTTOM | style, DpiScaleInt(100), ID_DOCK_TEXT1);
 
-    // Add the remaining dockers
+    // Add the remaining dockers.
     pDockRight->AddDockedChild(make_unique<CDockFiles>(), DS_DOCKED_CONTAINER | style, DpiScaleInt(250), ID_DOCK_FILES1);
     pDockRight->AddDockedChild(make_unique<CDockDialog>(), DS_DOCKED_CONTAINER | style, DpiScaleInt(250), ID_DOCK_DIALOG);
 
@@ -232,7 +232,7 @@ int CMainFrame::OnCreate(CREATESTRUCT& cs)
     // UseThemes(FALSE);             // Don't use themes.
     // UseToolBar(FALSE);            // Don't use a ToolBar.
 
-    // call the base class function
+    // Call the base class function.
     return CDockFrame::OnCreate(cs);
 }
 
@@ -275,7 +275,7 @@ BOOL CMainFrame::OnFileExit()
 // Creates the popup menu when the "New" toolbar button is pressed.
 BOOL CMainFrame::OnFileNew()
 {
-    // Position the popup menu
+    // Position the popup menu.
     CToolBar& tb = GetToolBar();
     RECT rc = tb.GetItemRect(tb.CommandToIndex(IDM_FILE_NEW));
     tb.ClientToScreen(rc);
@@ -284,11 +284,11 @@ BOOL CMainFrame::OnFileNew()
     tpm.cbSize = sizeof(TPMPARAMS);
     tpm.rcExclude = rc;
 
-    // Load the popup menu
+    // Load the popup menu.
     CMenu topMenu(IDM_NEWMENU);
     CMenu popupMenu = topMenu.GetSubMenu(0);
 
-    // Start the popup menu
+    // Start the popup menu.
     popupMenu.TrackPopupMenuEx(TPM_LEFTALIGN | TPM_LEFTBUTTON | TPM_VERTICAL, rc.left, rc.bottom, *this, &tpm);
     return TRUE;
 }
@@ -353,11 +353,11 @@ BOOL CMainFrame::OnHideSingleTab()
 // Called after the frame window is created.
 void CMainFrame::OnInitialUpdate()
 {
-    // Load dock settings
+    // Load dock settings.
     if (!LoadDockRegistrySettings(GetRegistryKeyName()))
         LoadDefaultDockers();
 
-    // Load MDI child settings
+    // Load MDI child settings.
     if (!m_myTabbedMDI.LoadRegistrySettings(GetRegistryKeyName()))
         LoadDefaultMDIs();
 
@@ -366,7 +366,7 @@ void CMainFrame::OnInitialUpdate()
     SetContainerTabsAtTop(false);
     SetMDITabsAtTop(true);
 
-    // Get a copy of the Frame's menu
+    // Get a copy of the Frame's menu.
     CMenu frameMenu = GetFrameMenu();
 
     // Modify the menu
@@ -374,7 +374,7 @@ void CMainFrame::OnInitialUpdate()
     CMenu winMenu = m_myTabbedMDI.GetListMenu();
     frameMenu.InsertPopupMenu(menuPos, MF_BYPOSITION, winMenu, L"&Window");
 
-    // Replace the frame's menu with our modified menu
+    // Replace the frame's menu with our modified menu.
     SetFrameMenu(frameMenu);
 
     // PreCreate initially set the window as invisible, so show it now.
@@ -403,13 +403,13 @@ BOOL CMainFrame::OnMDITabsAtTop()
 // Called when menu items are about to be displayed.
 void CMainFrame::OnMenuUpdate(UINT id)
 {
-    // Only for the Menu IDs we wish to modify
+    // Only for the Menu IDs we wish to modify.
     if (id >= IDM_EDIT_UNDO && id <= IDM_EDIT_DELETE)
     {
-        // Get the pointer to the active view
+        // Get the pointer to the active view.
         CWnd* pView = m_pActiveDocker->GetActiveView();
 
-        // Enable the Edit menu items for CViewText views, disable them otherwise
+        // Enable the Edit menu items for CViewText views, disable them otherwise.
         CMenu editMenu = GetFrameMenu().GetSubMenu(1);
         UINT flags = (dynamic_cast<CViewText*>(pView))? MF_ENABLED : MF_GRAYED;
         editMenu.EnableMenuItem(id, MF_BYCOMMAND | flags);
@@ -442,10 +442,10 @@ void CMainFrame::OnMenuUpdate(UINT id)
 // Sets the CREATESTRUCT parameters before the window is created.
 void CMainFrame::PreCreate(CREATESTRUCT& cs)
 {
-    // Call base class to set defaults
+    // Call base class to set defaults.
     CDockFrame::PreCreate(cs);
 
-    // Hide the window initially by removing the WS_VISIBLE style
+    // Hide the window initially by removing the WS_VISIBLE style.
     cs.style &= ~WS_VISIBLE;
 }
 
@@ -472,10 +472,10 @@ BOOL CMainFrame::SaveRegistrySettings()
 {
     CDockFrame::SaveRegistrySettings();
 
-    // Save the docker settings
+    // Save the docker settings.
     SaveDockRegistrySettings(GetRegistryKeyName());
 
-    // Save the tabbedMDI settings
+    // Save the tabbedMDI settings.
     m_myTabbedMDI.SaveRegistrySettings(GetRegistryKeyName());
 
     return TRUE;
@@ -486,7 +486,7 @@ void CMainFrame::SetContainerTabsAtTop(bool atTop)
 {
     m_isContainerTabsAtTop = atTop;
 
-    // Set the Tab position for each container
+    // Set the Tab position for each container.
     for (const DockPtr& ptr : GetAllDockChildren())
     {
         CDockContainer* pContainer = ptr->GetContainer();
@@ -507,14 +507,14 @@ void CMainFrame::SetMDITabsAtTop(bool atTop)
 // Specifies the images for some of the menu items.
 void CMainFrame::SetupMenuIcons()
 {
-    // Load the default set of icons from the toolbar
+    // Load the default set of icons from the toolbar.
     std::vector<UINT> data = GetToolBarData();
     if (GetMenuIconHeight() >= 24)
         SetMenuIcons(data, lightgray, IDW_MAIN);
     else
         SetMenuIcons(data, lightgray, IDB_TOOLBAR16);
 
-    // Add some extra icons for menu items
+    // Add some extra icons for menu items.
     AddMenuIcon(IDM_FILE_NEWRECT, IDI_RECT);
     AddMenuIcon(IDM_FILE_NEWTEXT, IDI_TEXT);
     AddMenuIcon(IDM_FILE_NEWLIST, IDI_FILEVIEW);

@@ -7,7 +7,7 @@
 #include "AboutDialog.h"
 #include "MainContainer.h"
 
-// The docker identifiers (dock IDs)
+// The docker identifiers (dock IDs).
 const int ID_DOCK_CLASSES1 = 1;
 const int ID_DOCK_CLASSES2 = 2;
 const int ID_DOCK_FILES1 = 3;
