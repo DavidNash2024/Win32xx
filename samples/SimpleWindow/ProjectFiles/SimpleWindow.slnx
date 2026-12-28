@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Simple.vcxproj" Id="19ceea56-2973-4e6a-818e-17db81197ab5" />
+  <Project Path="SimpleWindow.vcxproj" Id="19ceea56-2973-4e6a-818e-17db81197ab5" />
 </Solution>

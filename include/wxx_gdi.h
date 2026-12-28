@@ -1319,7 +1319,7 @@ namespace Win32xx
         Assign(bitmap);
     }
 
-    // Retrieves a Shell icon bitmap at the specified pixel size.
+    // Creates a Shell icon bitmap from specified PIDL at the specified pixel size.
     inline void CBitmap::CreateShellIconBitmap(LPCITEMIDLIST pidl, int size, bool openIcon)
     {
         if (openIcon)

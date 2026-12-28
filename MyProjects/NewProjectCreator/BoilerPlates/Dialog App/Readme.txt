@@ -1,11 +1,10 @@
-Dialog Example
-==============
-This program simply displays a modal dialog. It might prove a useful
-starting point for your own dialog based projects.
+Dialog Application
+==================
+This program simply displays a modal dialog.
 
 
-Features demonstrated in this example
-=====================================
+Features demonstrated in this application
+=========================================
 * Using a dialog as an application
 * Using CDialog to display a dialog defined in a resource script (resource.rc)
 

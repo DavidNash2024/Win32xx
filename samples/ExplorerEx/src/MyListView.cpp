@@ -790,7 +790,7 @@ BOOL CMyListView::SetColumnWidthWithMinimum(int column, int width)
 }
 
 // Sets the up and down sort arrows in the listview's header.
-BOOL CMyListView::SetHeaderSortImage(int  columnIndex, int showArrow)
+BOOL CMyListView::SetHeaderSortImage(int columnIndex, int showArrow)
 {
     HWND    hHeader = 0;
     HDITEM  hdrItem{};

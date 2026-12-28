@@ -1,6 +1,6 @@
-DockTabbedMDI Example
-=====================
-This example demonstrates tabbed MDIs in addition to "container" docking.
+DockTabbedMDI Application
+=========================
+This application demonstrates tabbed MDIs and "container" docking.
 
 Dock containers are a specialised view window for dockers.  They are a tab
 control which provide support for tab undocking, and "container within container
@@ -25,9 +25,8 @@ The CMyTabbedMDI class is inherited from CTabbedMDI.
 Refer to the documentation for further information on the use of the CDocker,
 CContainer and CTabbedMDI classes.
 
-
-Features demonstrated in this example
-=====================================
+Features demonstrated in this application
+=========================================
 * Use of RichEdit, ListView and TreeView windows as view windows.
 * Adding containers as view windows to CDocker.
 * Adding view windows to CDockContainer.

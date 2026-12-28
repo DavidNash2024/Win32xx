@@ -36,7 +36,7 @@ public:
     CHeader& GetListHeader() { return m_header; }
     int GetColumnWidthDips(int column) const;
     BOOL SetColumnWidthDips(int column, int width);
-    BOOL SetHeaderSortImage(int  columnIndex, int showArrow);
+    BOOL SetHeaderSortImage(int columnIndex, int showArrow);
     void SortColumn(int column, bool isSortDown);
     void ViewLargeIcons();
     void ViewList();

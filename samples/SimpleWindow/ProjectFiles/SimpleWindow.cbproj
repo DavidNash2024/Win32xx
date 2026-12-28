@@ -8,7 +8,7 @@
         <Platform Condition="'$(Platform)'==''">Win64x</Platform>
         <TargetedPlatforms>1048576</TargetedPlatforms>
         <AppType>Application</AppType>
-        <ProjectName Condition="'$(ProjectName)'==''">Simple</ProjectName>
+        <ProjectName Condition="'$(ProjectName)'==''">SimpleWindow</ProjectName>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
         <Base>true</Base>
@@ -86,7 +86,7 @@
         <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;$(DCC_Namespace)</DCC_Namespace>
         <Multithreaded>true</Multithreaded>
         <_TCHARMapping>wchar_t</_TCHARMapping>
-        <SanitizedProjectName>Simple</SanitizedProjectName>
+        <SanitizedProjectName>SimpleWindow</SanitizedProjectName>
         <IncludePath>..\..\..\include\;..\src\;$(IncludePath)</IncludePath>
         <ILINK_LibraryPath>..\..\..\include\;..\src\;$(ILINK_LibraryPath)</ILINK_LibraryPath>
         <VerInfo_Locale>3081</VerInfo_Locale>
@@ -479,11 +479,11 @@
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName=".\C++ Builder\Win64\Debug\Simple.exe" Configuration="Debug" Class="ProjectOutput"/>
-                <DeployFile LocalName=".\C++ Builder\Win64x\Release\Simple.exe" Configuration="Release" Class="ProjectOutput"/>
-                <DeployFile LocalName=".\C++ Builder\Win64x\Release\Simple.exe" Configuration="Release" Class="ProjectOutput">
+                <DeployFile LocalName=".\C++ Builder\Win64\Debug\SimpleWindow.exe" Configuration="Debug" Class="ProjectOutput"/>
+                <DeployFile LocalName=".\C++ Builder\Win64x\Release\SimpleWindow.exe" Configuration="Release" Class="ProjectOutput"/>
+                <DeployFile LocalName=".\C++ Builder\Win64x\Release\SimpleWindow.exe" Configuration="Release" Class="ProjectOutput">
                     <Platform Name="Win64x">
-                        <RemoteName>Simple.exe</RemoteName>
+                        <RemoteName>SimpleWindow.exe</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>

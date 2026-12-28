@@ -6,9 +6,7 @@ Extension | Description
 ----------+------------
 cbp       | A project file used by CodeBlocks
 cbproj    | A project file used by Embarcadero RAD Studio 12
-sln       | A project file used by Visual Studio 2003 and above
 slnx      | A project file used by Visual Studio 2026 and above
-vcproj    | A project file used by Visual Studio 2003, VS2005 or VS2008
 vcxproj   | A project file used by Visual Studio 2010 and above
 filters   | An additional project file used by Visual Studio 2010 and above
 dev       | A project file used by Embarcadero Dev-C++
@@ -31,16 +29,14 @@ Supported Compilers and Integrated Development Environments (IDEs)
 Win32++ supports the following:
 * CodeBlocks
 * Embarcadero Dev-C++
-* Embarcadero Rad Studio 12 Community Edition
-* Mingw-64 32bit and 64bit Compiler
-* Visual Studio 2015
-* Visual Studio 2015 Community
-* Visual Studio 2017
-* Visual Studio 2017 Community
+* Embarcadero Rad Studio 13 Community Edition
+* CodeBlocks and the MinGW-64 Compiler
 * Visual Studio 2019
 * Visual Studio 2019 Community
 * Visual Studio 2022
 * Visual Studio 2022 Community
+* Visual Studio 2026
+* Visual Studio 2026 Community
 
 Supported Operating Systems
 ===========================
@@ -58,14 +54,6 @@ The programs compiled with Win32++ can run on the following operating systems:
 * Windows 10 x32
 * Windows 10 x64
 * Windows 11
-* Windows Server 2003 x32
-* Windows Server 2003 x64
-* Windows Server 2008 x32
-* Windows Server 2008 x64
-* Windows Server 2012
-* Windows Server 2016
-* Windows Server 2019
-* Windows Server 2022
 
 Win32++ is Unicode compliant. Unicode applications can run on all supported
 operating systems. Unicode applications are not supported on older operating
@@ -81,10 +69,12 @@ directory structure. The directory structure will look like this:
 
 .\help
 .\include
+.\MyProjects
 .\output
 .\samples
 .\tools
 .\tutorials
+.\UnitTests
 
 The files that form the Win32++ library are contained in the include
 folder.

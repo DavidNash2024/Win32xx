@@ -32,9 +32,11 @@ UpdateProperty
   Sets a property value for a bound Command, for example, setting a Command to 
   enabled or disabled depending on the state of a View.  
 
-This example demonstrates how to override IUICommandHandler::Execute to respond
-to button clicks on the ribbon, and IUICommandHandler::UpdateProperty to
-configure parts of the ribbon.
+Features demonstrated in this application
+=========================================
+* Inheriting CMainFrame from CRibbonFrame to create a frame with a ribbon.
+* Overriding IUICommandHandler::Execute to respond to button clicks on the ribbon
+* Overriding IUICommandHandler::UpdateProperty to configure parts of the ribbon.
   
 Prerequisites:
 ==============

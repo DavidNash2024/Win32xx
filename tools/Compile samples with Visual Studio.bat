@@ -129,8 +129,8 @@ MSBuild ScintillaDemo\ProjectFiles\ScintillaDemo.slnx /p:Configuration=Debug /p:
 MSBuild ScintillaDemo\ProjectFiles\ScintillaDemo.slnx /p:Configuration=Release /p:Platform=x64                 >>"..\output\VisualStudio.log"
 MSBuild Scribble\ProjectFiles\Scribble.slnx /p:Configuration=Debug /p:Platform=x64                             >>"..\output\VisualStudio.log"
 MSBuild Scribble\ProjectFiles\Scribble.slnx /p:Configuration=Release /p:Platform=x64                           >>"..\output\VisualStudio.log"
-MSBuild Simple\ProjectFiles\Simple.slnx /p:Configuration=Debug /p:Platform=x64                                 >>"..\output\VisualStudio.log"
-MSBuild Simple\ProjectFiles\Simple.slnx /p:Configuration=Release /p:Platform=x64                               >>"..\output\VisualStudio.log"
+MSBuild SimpleWindow\ProjectFiles\SimpleWindow.slnx /p:Configuration=Debug /p:Platform=x64                     >>"..\output\VisualStudio.log"
+MSBuild SimpleWindow\ProjectFiles\SimpleWindow.slnx /p:Configuration=Release /p:Platform=x64                   >>"..\output\VisualStudio.log"
 MSBuild Splitter\ProjectFiles\Splitter.slnx /p:Configuration=Debug /p:Platform=x64                             >>"..\output\VisualStudio.log"
 MSBuild Splitter\ProjectFiles\Splitter.slnx /p:Configuration=Release /p:Platform=x64                           >>"..\output\VisualStudio.log"
 MSBuild StatusBar\ProjectFiles\StatusBar.slnx /p:Configuration=Debug /p:Platform=x64                           >>"..\output\VisualStudio.log"
@@ -231,7 +231,7 @@ copy RoundWindow\ProjectFiles\x64\Debug\RoundWindow.exe                     "..\
 copy ScintillaDemo\ProjectFiles\x64\Debug\ScintillaDemo.exe                 "..\output\VisualStudio\Debug"    >>"..\output\VisualStudio.log"
 copy ScintillaDemo\DLLs\x64\Scintilla.dll                                   "..\output\VisualStudio\Debug"    >>"..\output\VisualStudio.log"
 copy Scribble\ProjectFiles\x64\Debug\Scribble.exe                           "..\output\VisualStudio\Debug"    >>"..\output\VisualStudio.log"
-copy Simple\ProjectFiles\x64\Debug\Simple.exe                               "..\output\VisualStudio\Debug"    >>"..\output\VisualStudio.log"
+copy SimpleWindow\ProjectFiles\x64\Debug\SimpleWindow.exe                   "..\output\VisualStudio\Debug"    >>"..\output\VisualStudio.log"
 copy Splitter\ProjectFiles\x64\Debug\Splitter.exe                           "..\output\VisualStudio\Debug"    >>"..\output\VisualStudio.log"
 copy StatusBar\ProjectFiles\x64\Debug\StatusBar.exe                         "..\output\VisualStudio\Debug"    >>"..\output\VisualStudio.log"
 copy TabDemo\ProjectFiles\x64\Debug\TabDemo.exe                             "..\output\VisualStudio\Debug"    >>"..\output\VisualStudio.log"
@@ -316,7 +316,7 @@ copy RoundWindow\ProjectFiles\x64\Release\RoundWindow.exe                     ".
 copy ScintillaDemo\ProjectFiles\x64\Release\ScintillaDemo.exe                 "..\output\VisualStudio\Release"    >>"..\output\VisualStudio.log"
 copy ScintillaDemo\DLLs\x64\Scintilla.dll                                     "..\output\VisualStudio\Release"    >>"..\output\VisualStudio.log"
 copy Scribble\ProjectFiles\x64\Release\Scribble.exe                           "..\output\VisualStudio\Release"    >>"..\output\VisualStudio.log"
-copy Simple\ProjectFiles\x64\Release\Simple.exe                               "..\output\VisualStudio\Release"    >>"..\output\VisualStudio.log"
+copy SimpleWindow\ProjectFiles\x64\Release\SimpleWindow.exe                   "..\output\VisualStudio\Release"    >>"..\output\VisualStudio.log"
 copy Splitter\ProjectFiles\x64\Release\Splitter.exe                           "..\output\VisualStudio\Release"    >>"..\output\VisualStudio.log"
 copy StatusBar\ProjectFiles\x64\Release\StatusBar.exe                         "..\output\VisualStudio\Release"    >>"..\output\VisualStudio.log"
 copy TabDemo\ProjectFiles\x64\Release\TabDemo.exe                             "..\output\VisualStudio\Release"    >>"..\output\VisualStudio.log"
@@ -397,5 +397,4 @@ copy Tutorial11\ProjectFiles\x64\Release\Tutorial11.exe     "..\output\VisualStu
 
 REM: Pop the directory change off the stack
 popd
-
 

@@ -1,8 +1,7 @@
-Frame Example
-=============
-This project demonstrates the use of the CFrame class to display a frame
-window. A frame uses a separate view window that is displayed over its 
-client area.
+Frame Application
+=================
+This application uses of the CFrame class to display a frame window. A frame
+uses a separate view window that is displayed over its client area.
 
 CFrame provides a set of features including:
 - A ReBar that hold the frame's ToolBar and MenuBar
@@ -14,7 +13,6 @@ CFrame provides a set of features including:
 - Themes support to set colours for the ReBar, MenuBar and ToolBar
 - Most Recently Used (MRU) list support
 - The ability to save its settings in the registry 
-
 
 The application starts as follows:
 - In WinMain we create an instance of CFrameApp called theApp. CFrameApp 
@@ -31,13 +29,8 @@ The application starts as follows:
 - CMainFrame::OnInitialUpdate is called once the creation of the frame window
    and all its child windows is complete.    
 
-
-This is a very simple project which could be used as a starting point for your
-own frame based applications.
-
-
-Features demonstrated in this example
-=====================================
+Features demonstrated in this application
+=========================================
 * Use of CFrame to display the window frame
 * ToolBar configuration
 * Enabling/Disabling various frame features in OnCreate, namely:

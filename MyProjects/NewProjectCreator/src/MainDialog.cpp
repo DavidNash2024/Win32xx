@@ -230,6 +230,7 @@ void CMainDialog::RenameProjectFiles(std::wstring_view projectName)
     {
         fs::path oldPath = entry.path();
         fs::path newFilename(projectName);
+        newFilename += oldPath.stem().extension(); // for a filename like X.vcxproj.filters
         newFilename += oldPath.extension();
         fs::path newPath = folderPath / newFilename;
         fs::rename(oldPath, newPath);

@@ -1,6 +1,6 @@
 [Project]
-FileName=Simple.dev
-Name=Simple
+FileName=SimpleWindow.dev
+Name=SimpleWindow
 UnitCount=7
 Type=0
 Ver=2
@@ -18,7 +18,7 @@ Icon=
 ExeOutput=.\Dev-C++\Release
 ObjectOutput=.\Dev-C++\Release
 OverrideOutput=1
-OverrideOutputName=Simple.exe
+OverrideOutputName=SimpleWindow.exe
 HostApplication=
 Folders=Header,Resource,Source,Win32++
 CommandLine=
