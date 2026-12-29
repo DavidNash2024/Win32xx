@@ -288,6 +288,8 @@ LRESULT CViewList::OnLVColumnClick(LPNMLISTVIEW pListView)
     hdrItem.mask = HDI_FORMAT;
     int column = pListView->iSubItem;
     VERIFY(Header_GetItem(GetHeader(), column, &hdrItem));
+
+    // Toggle the sort order.
     bool isSortDown = (hdrItem.fmt & HDF_SORTUP) ? true : false;
 
     // Perform the sort.

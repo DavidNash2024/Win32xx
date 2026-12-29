@@ -46,10 +46,10 @@ void CTestWindow::OnInitialUpdate()
     SetIconSmall(IDW_MAIN);
     SetIconLarge(IDW_MAIN);
 
-    // Post a message to MainWnd when the window is created. The MainWnd window
-    //  is in a different thread, so PostMessage is preferred over SendMessage.
-    //  SendMessage would wait for the MainWnd thread to respond.
-    ::PostMessage(m_mainWindow, UWM_WINDOWCREATED, 0, 0);
+    // Post a message to MainWnd when the test window is created. The MainWnd
+    // window is in a different thread, so PostMessage is preferred over
+    // SendMessage. SendMessage would wait for the MainWnd thread to respond.
+    ::PostMessage(m_mainWindow, UWM_TESTWINDOWCREATED, 0, 0);
 }
 
 // Handle the window's messages.

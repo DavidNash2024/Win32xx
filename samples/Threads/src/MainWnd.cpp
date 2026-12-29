@@ -177,11 +177,11 @@ LRESULT CMainWindow::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
     {
         switch (msg)
         {
-        case UWM_APPENDTEXT:     return OnAppendText(wparam);
-        case UWM_CLOSETHREAD:    return OnCloseThread(wparam);
-        case UWM_WINDOWCREATED:  return OnWindowCreated();
-        case WM_DPICHANGED:      return OnDpiChanged(msg, wparam, lparam);
-        case WM_SIZE:            return OnSize(msg, wparam, lparam);
+        case UWM_APPENDTEXT:        return OnAppendText(wparam);
+        case UWM_CLOSETHREAD:       return OnCloseThread(wparam);
+        case UWM_TESTWINDOWCREATED: return OnWindowCreated();
+        case WM_DPICHANGED:         return OnDpiChanged(msg, wparam, lparam);
+        case WM_SIZE:               return OnSize(msg, wparam, lparam);
 
         default: return WndProcDefault(msg, wparam, lparam);
         }

@@ -169,6 +169,9 @@ void CMainFrame::OnMenuUpdate(UINT id)
 
     default: break;
     }
+
+    // Call base class function.
+    CDockFrame::OnMenuUpdate(id);
 }
 
 // Hides or shows the ListView window pane.

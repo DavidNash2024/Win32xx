@@ -100,7 +100,8 @@ int CMainDialog::GetSelectedRadioButton()
 
 bool CMainDialog::IsValidProjectName(std::wstring_view projectName)
 {
-    if (projectName.empty() || projectName.find(L'.') != std::wstring::npos)
+    // Empty strings and any of the .^*<> characters are invalid.
+    if (projectName.empty() || projectName.find_first_of(L".^*<>") != std::wstring::npos)
         return false;
 
     return true;

@@ -1038,7 +1038,7 @@ namespace Win32xx
         m_ofn.lpstrFileTitle    = ofn.lpstrFileTitle;
         m_ofn.nMaxFileTitle     = std::max(maxPath, ofn.nMaxFileTitle);
         m_ofn.lpstrInitialDir   = ofn.lpstrInitialDir;
-        m_ofn.Flags             = ofn.Flags | OFN_ENABLEHOOK;
+        m_ofn.Flags             = ofn.Flags;
         m_ofn.nFileOffset       = ofn.nFileOffset;
         m_ofn.nFileExtension    = ofn.nFileExtension;
         m_ofn.lpstrDefExt       = ofn.lpstrDefExt;
@@ -1606,7 +1606,7 @@ namespace Win32xx
         m_cf.hDC            = cf.hDC;
         m_cf.lpLogFont      = &m_logFont;
         m_cf.iPointSize     = cf.iPointSize;
-        m_cf.Flags          = cf.Flags | CF_ENABLEHOOK;
+        m_cf.Flags          = cf.Flags;
         m_cf.rgbColors      = cf.rgbColors;
         m_cf.lCustData      = cf.lCustData;
         m_cf.lpfnHook       = reinterpret_cast<LPCCHOOKPROC>(CDHookProc);
