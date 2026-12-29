@@ -296,7 +296,7 @@ namespace Win32xx
 
         // Create methods
         void CreateFontIndirect(const LOGFONT& logFont);
-        void CreatePointFont(int pointSize, LPCTSTR faceName, HDC dc = nullptr,
+        void CreatePointFont(int fontHeight, LPCTSTR faceName, HDC dc = nullptr,
                 BOOL isBold = FALSE, BOOL isItalic = FALSE);
         void CreatePointFontIndirect(const LOGFONT& logFont, HDC dc = nullptr);
         void CreateFont(int height, int width, int escapement,
@@ -1753,13 +1753,14 @@ namespace Win32xx
     }
 
     // Creates a font of a specified typeface and point size.
+    // fontHeight is in 1/10ths of a point (e.g., 120 for 12 pt, 140 for 14 pt).
     // Refer to CreateFontIndirect in the Windows API documentation for more information.
-    inline void CFont::CreatePointFont(int pointSize, LPCTSTR faceName,
+    inline void CFont::CreatePointFont(int fontHeight, LPCTSTR faceName,
         HDC dc /*= nullptr*/, BOOL isBold /*= FALSE*/, BOOL isItalic /*= FALSE*/)
     {
         LOGFONT logFont{};
         logFont.lfCharSet = DEFAULT_CHARSET;
-        logFont.lfHeight = pointSize;
+        logFont.lfHeight = fontHeight;
 
         StrCopy(logFont.lfFaceName, faceName, LF_FACESIZE);
 

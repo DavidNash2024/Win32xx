@@ -15,11 +15,11 @@
 // associated with creating windows are normally performed here.
 int CView::OnCreate(CREATESTRUCT&)
 {
-    // Set the window's icon
+    // Set the window's icon.
     SetIconSmall(IDW_MAIN);
     SetIconLarge(IDW_MAIN);
 
-    // Set the window title
+    // Set the window title.
     SetWindowText(LoadString(IDW_MAIN));
 
     // Center the window over the parent.
@@ -78,6 +78,8 @@ void CView::PreCreate(CREATESTRUCT& cs)
     // Set some optional parameters for the window.
     cs.dwExStyle = WS_EX_CLIENTEDGE;      // Extended style
     cs.lpszClass = L"View Window";        // Window Class
+    cs.x = DpiScaleInt(50);               // top x
+    cs.y = DpiScaleInt(50);               // top y
     cs.cx = DpiScaleInt(400);             // width
     cs.cy = DpiScaleInt(300);             // height
 }

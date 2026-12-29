@@ -103,14 +103,6 @@ void CMainWindow::OnDestroy()
     ::PostQuitMessage(0);
 }
 
-// Called when all test windows are created.
-void CMainWindow::OnAllWindowsCreated()
-{
-    CString str;
-    str.Format(L"%d Test windows created in separate threads", m_maxWindows);
-    AppendText(str);
-}
-
 // Called in response to a UWM_APPENDTEXT message.
 LRESULT CMainWindow::OnAppendText(WPARAM wparam)
 {
@@ -158,14 +150,16 @@ LRESULT CMainWindow::OnSize(UINT, WPARAM, LPARAM)
 }
 
 // Called when a test window is created.
-LRESULT CMainWindow::OnWindowCreated()
+LRESULT CMainWindow::OnTestWindowCreated()
 {
     CString str;
     str << L"Created Window " << ++m_windowsCount;
     AppendText(str);
-
     if (m_windowsCount == m_maxWindows)
-        OnAllWindowsCreated();
+    {
+        str = L"All Test windows created in separate threads";
+        AppendText(str);
+    }
 
     return 0;
 }
@@ -179,7 +173,7 @@ LRESULT CMainWindow::WndProc(UINT msg, WPARAM wparam, LPARAM lparam)
         {
         case UWM_APPENDTEXT:        return OnAppendText(wparam);
         case UWM_CLOSETHREAD:       return OnCloseThread(wparam);
-        case UWM_TESTWINDOWCREATED: return OnWindowCreated();
+        case UWM_TESTWINDOWCREATED: return OnTestWindowCreated();
         case WM_DPICHANGED:         return OnDpiChanged(msg, wparam, lparam);
         case WM_SIZE:               return OnSize(msg, wparam, lparam);
 

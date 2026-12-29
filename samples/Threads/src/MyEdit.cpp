@@ -11,11 +11,11 @@
 
 void CMyEdit::DPISetFont()
 {
-    m_font.CreatePointFont(100, L"Courier New");
-    m_font = DpiScaleFont(m_font, 10);
+    constexpr int pointSize = 10;
+    m_font.CreatePointFont(pointSize * 10, L"Courier New");
+    m_font = DpiScaleFont(m_font, pointSize);
     SetFont(m_font);
 }
-
 
 // Called after the edit window is created.
 void CMyEdit::OnAttach()

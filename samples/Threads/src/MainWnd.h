@@ -33,10 +33,9 @@ private:
     void AppendText(LPCWSTR text);
 
     // Message handlers
-    void    OnAllWindowsCreated();
     LRESULT OnAppendText(WPARAM wparam);
     LRESULT OnCloseThread(WPARAM wparam);
-    LRESULT OnWindowCreated();
+    LRESULT OnTestWindowCreated();
 
     CCriticalSection m_cs;              // Used to ensure thread safe access to m_threads.
     CMyEdit m_edit;                     // Child window edit control.

@@ -32,14 +32,13 @@ void CMyWinThread::CloseThread()
         m_testWnd.Close();
 
     CString str;
-    str.Format(L"Test Window %d destroyed", m_threadNumber);
+    str << L"Test Window " << m_threadNumber  << "destroyed ";
 
     // We use SendMessage here to keep the str pointer in scope.
     ::SendMessage(m_mainWindow, UWM_APPENDTEXT, (WPARAM)&str, 0);
 
     // Also send the text to the debugger output.
-    Trace(str);
-    Trace("\n");
+    Trace(str); Trace("\n");
 
     // All the thread's windows have ended, so we can post a WM_QUIT to end the thread.
     PostThreadMessage(WM_QUIT, 0, 0);

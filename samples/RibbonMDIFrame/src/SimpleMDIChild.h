@@ -6,7 +6,7 @@
 
 // User defined window message sent when the Simple MDI Child is created.
 // WPARAM is a pointer to the view window.
-#define UWM_SIMPLECREATED       (WM_APP + 0x0001)
+constexpr UINT UWM_SIMPLECREATED = WM_APP + 0x0001;
 
 
 ///////////////////////////////////////////////////////////
