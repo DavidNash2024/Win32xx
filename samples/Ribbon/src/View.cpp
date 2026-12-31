@@ -83,6 +83,9 @@ int CView::OnCreate(CREATESTRUCT&)
     // Set the window title.
     SetWindowText(LoadString(IDS_APP_TITLE).c_str());
 
+    // Position the window over the parent.
+    CenterWindow();
+
     if (GetWinVersion() >= 2601)        // Ribbon is only supported on Windows 7 and above.
     {
         if (SUCCEEDED(m_ribbon.CreateRibbon(*this)))

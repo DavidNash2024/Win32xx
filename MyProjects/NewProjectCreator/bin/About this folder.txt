@@ -1,2 +1,2 @@
-The executable program is placed in this folder, When the code for
+The executable program is placed in this folder, when the code for
 NewProjectCreator is compiled.

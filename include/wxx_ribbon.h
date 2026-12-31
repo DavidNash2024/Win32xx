@@ -565,7 +565,6 @@ namespace Win32xx
         }
 
         result = ::UIInitPropertyFromIUnknownArray(UI_PKEY_RecentItems, psa, pvarValue);
-
         ::SafeArrayDestroy(psa);  // Calls release for each element in the array.
         return result;
     }
