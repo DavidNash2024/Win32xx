@@ -181,7 +181,7 @@ namespace Win32xx
         // Fill the TASKDIALOGCONFIG struct.
         TASKDIALOGCONFIG tc{};
         tc.cbSize = sizeof(tc);
-        tc.hInstance = reinterpret_cast<HINSTANCE>(&__ImageBase);
+        tc.hInstance = GetCurrentModule();
         tc.hwndParent = parent;
         tc.pszWindowTitle = caption;
         tc.pszMainInstruction = text;

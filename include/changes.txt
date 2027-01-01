@@ -49,6 +49,7 @@ Changes in detail
 Added NewProjectCreator                  - Win32++ project creator utility
 Added MyProjects                         - The folder for new Win32++ projects
 Added CTestArchive                       - unit test for CArchive
+Added GetCurrentModule                   - global function
 Added CBitmap::CreateShellIconBitmap     - member function
 Added CStringT::GetBuffer                - additional member function overload
 Converted CCriticalSection               - to a type alias

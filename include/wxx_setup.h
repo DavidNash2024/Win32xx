@@ -96,9 +96,6 @@ namespace Win32xx {}
 using namespace Win32xx;
 #endif
 
-// Win32++ version variable.
-constexpr UINT _WIN32XX_VER = 0x0A40;     // Win32++ version 10.4.0
-
 // Define our own MIN and MAX macros.
 // This avoids inconsistencies with MinGW and other compilers, and
 // avoids conflicts between typical min/max macros and std::min/std::max
@@ -138,13 +135,15 @@ constexpr UINT _WIN32XX_VER = 0x0A40;     // Win32++ version 10.4.0
 
 namespace Win32xx
 {
+    // Win32++ version variable.
+    constexpr UINT _WIN32XX_VER = 0x0A40;     // Win32++ version 10.4.0
+
     class CArchive;
 
     ////////////////////////////////////////////////////////////////////
     // The CObject class provides support for serialization by CArchive.
     // Any class that uses CArchive to serialize data can inherit from
     // CObject.
-
     class CObject
     {
     public:
@@ -176,6 +175,20 @@ namespace Win32xx
     ////////////////////
     // Global Functions.
     //
+
+    // Retrieve the base address (the HINSTANCE or HMODULE) of the currently
+    // executing module (EXE or DLL).
+    inline HMODULE GetCurrentModule()
+    {
+    HMODULE hModule = nullptr;
+    GetModuleHandleExW(
+        GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+        GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+        reinterpret_cast<LPCWSTR>(&GetCurrentModule),
+        &hModule
+    );
+    return hModule;
+}
 
     // Retrieves the window version
     // Return values and window versions:

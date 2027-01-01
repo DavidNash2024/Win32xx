@@ -52,8 +52,6 @@
 #include "wxx_exception.h"
 #include "wxx_messagepump.h"
 
-extern "C" IMAGE_DOS_HEADER __ImageBase;
-
 namespace Win32xx
 {
 
@@ -258,7 +256,7 @@ namespace Win32xx
         m_tlsData = ::TlsAlloc();
 
         // Set the instance handle.
-        m_instance = reinterpret_cast<HINSTANCE>(&__ImageBase);
+        m_instance = GetCurrentModule();
         m_resource = m_instance;
 
         // Retrieve the system directory string.
