@@ -220,17 +220,17 @@ namespace Win32xx
         // Register the window class for use as a custom control in the dialog.
         WNDCLASS wc{};
 
-        if (!::GetClassInfo(GetApp()->GetInstanceHandle(), className, &wc))
+        if (!::GetClassInfo(GetCurrentModule(), className, &wc))
         {
             wc.lpszClassName = className;
             wc.lpfnWndProc = ::DefWindowProc;
-            wc.hInstance = GetApp()->GetInstanceHandle();
+            wc.hInstance = GetCurrentModule();
             wc.hbrBackground = static_cast<HBRUSH>(GetStockObject(GRAY_BRUSH));
             wc.hCursor = ::LoadCursor(nullptr, IDC_ARROW);
             VERIFY(::RegisterClass(&wc));
         }
 
-        assert(::GetClassInfo(GetApp()->GetInstanceHandle(), className, &wc));
+        assert(::GetClassInfo(GetCurrentModule(), className, &wc));
     }
 
     // Handle the WM_ERASEBKGND message.

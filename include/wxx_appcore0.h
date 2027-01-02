@@ -240,7 +240,6 @@ namespace Win32xx
         void RemoveGDIObjectFromMap(HGDIOBJ gdiObject);
         void RemoveImageListFromMap(HIMAGELIST images);
         void RemoveMenuFromMap(HMENU menu);
-        void SetCallback();
         void SetTlsData();
         std::unordered_map<HDC, std::weak_ptr<CDC_Data>> m_mapCDCData;
         std::unordered_map<HGDIOBJ, std::weak_ptr<CGDI_Data>> m_mapCGDIData;
@@ -255,7 +254,6 @@ namespace Win32xx
         HINSTANCE m_instance;         // handle to the application's instance
         HINSTANCE m_resource;         // handle to the application's resources
         DWORD m_tlsData;              // Thread Local Storage data
-        WNDPROC m_callback;           // callback address of CWnd::StaticWindowProc
         CHGlobal m_devMode;           // Used by CPrintDialog and CPageSetupDialog
         CHGlobal m_devNames;          // Used by CPrintDialog and CPageSetupDialog
         HMODULE m_msimg32;            // Used for runtime dynamic linking of GradientFill

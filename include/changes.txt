@@ -36,6 +36,9 @@ New Features and Enhancements
 * Updated the samples.
   The ExplorerEx sample is Per Monitor DPI aware.
 
+* Added the GetCurrentModule global function.
+  This can be used in place of GetApp()->GetInstanceHandle().
+
 * Added the TestCArchive unit test.
   This program tests the features of the CArchive class.
 
@@ -54,6 +57,7 @@ Added CBitmap::CreateShellIconBitmap     - member function
 Added CStringT::GetBuffer                - additional member function overload
 Converted CCriticalSection               - to a type alias
 Converted CThreadLock                    - to a type alias
+Removed CAXHost                          - class
 Removed CWebBrowser                      - class
 Removed IsAeroThemed                     - global function
 Removed IsXPThemed                       - global function

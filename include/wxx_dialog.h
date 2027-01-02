@@ -154,8 +154,8 @@ namespace Win32xx
     //
 
     // Resize Dialog Styles
-    const int RD_STRETCH_HEIGHT = 0x0001;  // The item has a variable height.
-    const int RD_STRETCH_WIDTH  = 0x0002;  // The item has a variable width.
+    constexpr int RD_STRETCH_HEIGHT = 0x0001;  // The item has a variable height.
+    constexpr int RD_STRETCH_WIDTH  = 0x0002;  // The item has a variable width.
 
 
     ////////////////////////////////////////////////////////////////
@@ -482,7 +482,7 @@ namespace Win32xx
         pTLSData->pWnd = this;
 
         // Create a modal dialog.
-        HINSTANCE instance = GetApp()->GetInstanceHandle();
+        HINSTANCE instance = GetCurrentModule();
         if (m_pDlgTemplate != nullptr)
         {
             result = ::DialogBoxIndirect(instance, m_pDlgTemplate, parent,
@@ -526,7 +526,7 @@ namespace Win32xx
         // Store the CWnd pointer in Thread Local Storage.
         pTLSData->pWnd = this;
 
-        HINSTANCE instance = GetApp()->GetInstanceHandle();
+        HINSTANCE instance = GetCurrentModule();
         HWND wnd = nullptr;
 
         // Create the modeless dialog.

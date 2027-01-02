@@ -250,32 +250,30 @@ namespace Win32xx
     //
 
     // Constructor.
-    inline CWinApp::CWinApp() : m_callback(nullptr), m_msimg32(nullptr)
+    inline CWinApp::CWinApp() : m_msimg32(nullptr)
     {
         CThreadLock appLock(m_appLock);
-        m_tlsData = ::TlsAlloc();
-
-        // Set the instance handle.
-        m_instance = GetCurrentModule();
-        m_resource = m_instance;
-
-        // Retrieve the system directory string.
-        CString system;
-        ::GetSystemDirectory(system.GetBuffer(MAX_PATH), MAX_PATH);
-        system.ReleaseBuffer();
-
-        // Load the library just once for this app.
-        m_msimg32 = ::LoadLibrary(system + _T("\\msimg32.dll"));
-
         if (m_pCWinApp == nullptr)
         {
             // An exception is thrown if all TLS indexes are already allocated by this app.
             // At least 64 TLS indexes per process are allowed.
             // Win32++ requires only one TLS index.
+            m_tlsData = ::TlsAlloc();
             if (m_tlsData != TLS_OUT_OF_INDEXES)
             {
+                // Set the instance handle.
+                m_instance = GetCurrentModule();
+                m_resource = m_instance;
+                
+                // Retrieve the system directory string.
+                CString system;
+                ::GetSystemDirectory(system.GetBuffer(MAX_PATH), MAX_PATH);
+                system.ReleaseBuffer();
+                
+                // Load the library just once for this app.
+                m_msimg32 = ::LoadLibrary(system + _T("\\msimg32.dll"));
+
                 SetTlsData();
-                SetCallback();
                 LoadCommonControls();
 
                 // Initialize the COM library.
@@ -283,7 +281,7 @@ namespace Win32xx
                 //       concurrency model. OleInitialize calls CoInitializeEx
                 //       with COINIT_APARTMENTTHREADED, and provides support
                 //       for other OLE functionality.
-                VERIFY(SUCCEEDED(OleInitialize(nullptr)));
+                VERIFY(SUCCEEDED(::OleInitialize(nullptr)));
 
                 // Store the pointer to this CWinApp object.
                 CWinApp::m_pCWinApp = this;
@@ -318,8 +316,8 @@ namespace Win32xx
             ::TlsFree(m_tlsData);
         }
 
-        OleUninitialize();
-        FreeLibrary(m_msimg32);
+        ::OleUninitialize();
+        ::FreeLibrary(m_msimg32);
         if (m_resource != m_instance)
             ::FreeLibrary(m_resource);
 
@@ -364,7 +362,7 @@ namespace Win32xx
         // This HWND should not be in the map yet.
         assert(GetCWndFromMap(wnd) == nullptr);
 
-        // Add the (HWND, CWnd*) pair to the map
+        // Add the (HWND, CWnd*) pair to the map.
         m_mapHWND[wnd] = pWnd;
     }
 
@@ -639,13 +637,6 @@ namespace Win32xx
         m_devNames.FreeChecked();
     }
 
-    // Registers a temporary window class so we can get the callback
-    // address of CWnd::StaticWindowProc.
-    inline void CWinApp::SetCallback()
-    {
-        m_callback = CWnd::StaticWindowProc;
-    }
-
     // Sets the current cursor and returns the previous one.
     // Note:The cursor will be set to the window's class cursor (if one is set) each time the
     // mouse is moved over the window. You can specify different cursors for different
@@ -683,8 +674,7 @@ namespace Win32xx
         m_resource = resource;
     }
 
-    // Creates the Thread Local Storage data for the current thread if none already exists,
-    // and returns a pointer to the TLS data.
+    // Creates the Thread Local Storage data for the current thread if none already exists.
     inline void CWinApp::SetTlsData()
     {
         CThreadLock TLSLock(m_appLock);
@@ -693,7 +683,11 @@ namespace Win32xx
         if (pTLSData == nullptr)
         {
             m_allTLSData.push_back(std::make_unique<TLSData>());
-            VERIFY(::TlsSetValue(m_tlsData, m_allTLSData.back().get()));
+            if (!::TlsSetValue(m_tlsData, m_allTLSData.back().get()))
+            {
+                m_allTLSData.pop_back();
+                throw CResourceException(_T("Unable to set Thread Local Storage data."));
+            }
         }
     }
 

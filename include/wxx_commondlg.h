@@ -1024,7 +1024,7 @@ namespace Win32xx
         m_ofn.lStructSize       = sizeof(m_ofn);
         m_ofn.FlagsEx           = ofn.FlagsEx;
         m_ofn.hwndOwner         = nullptr;            // Set this in DoModal.
-        m_ofn.hInstance         = GetApp()->GetInstanceHandle();
+        m_ofn.hInstance         = GetCurrentModule();
         m_ofn.lpstrCustomFilter = ofn.lpstrCustomFilter;
         m_ofn.nMaxCustFilter    = std::max(maxPath, ofn.nMaxCustFilter);
         m_ofn.nFilterIndex      = ofn.nFilterIndex;
@@ -1282,7 +1282,7 @@ namespace Win32xx
 
         m_fr.lStructSize        = sizeof(m_fr);
         m_fr.hwndOwner          = nullptr;        // Set this in Create
-        m_fr.hInstance          = GetApp()->GetInstanceHandle();
+        m_fr.hInstance          = GetCurrentModule();
         m_fr.Flags              = fr.Flags | FR_ENABLEHOOK;
         m_fr.lpstrFindWhat      = const_cast<LPTSTR>(m_findWhat.c_str());
         m_fr.lpstrReplaceWith   = const_cast<LPTSTR>(m_replaceWith.c_str());
@@ -1611,7 +1611,7 @@ namespace Win32xx
         m_cf.lCustData      = cf.lCustData;
         m_cf.lpfnHook       = reinterpret_cast<LPCCHOOKPROC>(CDHookProc);
         m_cf.lpTemplateName = cf.lpTemplateName;
-        m_cf.hInstance      = GetApp()->GetInstanceHandle();
+        m_cf.hInstance      = GetCurrentModule();
         m_cf.nFontType      = cf.nFontType;
         m_cf.nSizeMin       = cf.nSizeMin;
         m_cf.nSizeMax       = cf.nSizeMax;

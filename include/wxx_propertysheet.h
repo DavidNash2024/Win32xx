@@ -181,7 +181,7 @@ namespace Win32xx
 
         m_psp.dwSize        = sizeof(m_psp);
         m_psp.dwFlags       |= PSP_USECALLBACK;
-        m_psp.hInstance     = GetApp()->GetInstanceHandle();
+        m_psp.hInstance     = GetCurrentModule();
         m_psp.pszTemplate   = MAKEINTRESOURCE(templateID);
         m_psp.pszTitle      = m_title;
         m_psp.pfnDlgProc    = (DLGPROC)CPropertyPage::StaticDialogProc;
@@ -530,7 +530,7 @@ namespace Win32xx
         m_psh.dwSize = sizeof(m_psh);
         m_psh.dwFlags     = PSH_PROPSHEETPAGE | PSH_USECALLBACK;
         m_psh.hwndParent  = parent;
-        m_psh.hInstance   = GetApp()->GetInstanceHandle();
+        m_psh.hInstance   = GetCurrentModule();
         m_psh.pfnCallback = reinterpret_cast<PFNPROPSHEETCALLBACK>(
             reinterpret_cast<void*>(CPropertySheet::Callback));
     }
@@ -543,7 +543,7 @@ namespace Win32xx
         m_psh.dwSize = sizeof(m_psh);
         m_psh.dwFlags     = PSH_PROPSHEETPAGE | PSH_USECALLBACK;
         m_psh.hwndParent  = parent;
-        m_psh.hInstance   = GetApp()->GetInstanceHandle();
+        m_psh.hInstance   = GetCurrentModule();
         m_psh.pfnCallback = reinterpret_cast<PFNPROPSHEETCALLBACK>(
             reinterpret_cast<void*>(CPropertySheet::Callback));
     }

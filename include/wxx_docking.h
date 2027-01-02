@@ -68,24 +68,24 @@
 namespace Win32xx
 {
     // Docking Styles
-    const int DS_DOCKED_LEFT         = 0x00001; // Dock the child left
-    const int DS_DOCKED_RIGHT        = 0x00002; // Dock the child right
-    const int DS_DOCKED_TOP          = 0x00004; // Dock the child top
-    const int DS_DOCKED_BOTTOM       = 0x00008; // Dock the child bottom
-    const int DS_NO_DOCKCHILD_LEFT   = 0x00010; // Prevent a child docking left
-    const int DS_NO_DOCKCHILD_RIGHT  = 0x00020; // Prevent a child docking right
-    const int DS_NO_DOCKCHILD_TOP    = 0x00040; // Prevent a child docking at the top
-    const int DS_NO_DOCKCHILD_BOTTOM = 0x00080; // Prevent a child docking at the bottom
-    const int DS_NO_RESIZE           = 0x00100; // Prevent resizing
-    const int DS_NO_CAPTION          = 0x00200; // Prevent display of caption when docked
-    const int DS_NO_CLOSE            = 0x00400; // Prevent closing of a docker while docked
-    const int DS_NO_UNDOCK           = 0x00800; // Prevent manual undocking of a docker
-    const int DS_CLIENTEDGE          = 0x01000; // Has a 3D border when docked
-    const int DS_DOCKED_CONTAINER    = 0x04000; // Dock a container within a container
-    const int DS_DOCKED_LEFTMOST     = 0x10000; // Leftmost outer docking
-    const int DS_DOCKED_RIGHTMOST    = 0x20000; // Rightmost outer docking
-    const int DS_DOCKED_TOPMOST      = 0x40000; // Topmost outer docking
-    const int DS_DOCKED_BOTTOMMOST   = 0x80000; // Bottommost outer docking
+    constexpr int DS_DOCKED_LEFT         = 0x00001; // Dock the child left
+    constexpr int DS_DOCKED_RIGHT        = 0x00002; // Dock the child right
+    constexpr int DS_DOCKED_TOP          = 0x00004; // Dock the child top
+    constexpr int DS_DOCKED_BOTTOM       = 0x00008; // Dock the child bottom
+    constexpr int DS_NO_DOCKCHILD_LEFT   = 0x00010; // Prevent a child docking left
+    constexpr int DS_NO_DOCKCHILD_RIGHT  = 0x00020; // Prevent a child docking right
+    constexpr int DS_NO_DOCKCHILD_TOP    = 0x00040; // Prevent a child docking at the top
+    constexpr int DS_NO_DOCKCHILD_BOTTOM = 0x00080; // Prevent a child docking at the bottom
+    constexpr int DS_NO_RESIZE           = 0x00100; // Prevent resizing
+    constexpr int DS_NO_CAPTION          = 0x00200; // Prevent display of caption when docked
+    constexpr int DS_NO_CLOSE            = 0x00400; // Prevent closing of a docker while docked
+    constexpr int DS_NO_UNDOCK           = 0x00800; // Prevent manual undocking of a docker
+    constexpr int DS_CLIENTEDGE          = 0x01000; // Has a 3D border when docked
+    constexpr int DS_DOCKED_CONTAINER    = 0x04000; // Dock a container within a container
+    constexpr int DS_DOCKED_LEFTMOST     = 0x10000; // Leftmost outer docking
+    constexpr int DS_DOCKED_RIGHTMOST    = 0x20000; // Rightmost outer docking
+    constexpr int DS_DOCKED_TOPMOST      = 0x40000; // Topmost outer docking
+    constexpr int DS_DOCKED_BOTTOMMOST   = 0x80000; // Bottommost outer docking
 
     // Class declarations
     class CDockContainer;

@@ -500,8 +500,7 @@ namespace Win32xx
 
         // Create the window.
         HWND wnd = ::CreateWindowEx(exStyle, classString, windowName, style, x,
-            y, width, height, parent, idOrMenu, GetApp()->GetInstanceHandle(),
-            lparam);
+            y, width, height, parent, idOrMenu, GetCurrentModule(), lparam);
 
         // Tidy up
         pTLSData->pWnd = nullptr;
@@ -515,8 +514,8 @@ namespace Win32xx
         // Automatically subclass predefined window class types.
         if (className)
         {
-            VERIFY(::GetClassInfo(GetApp()->GetInstanceHandle(), className, &wc));
-            if (wc.lpfnWndProc != GetApp()->m_callback)
+            VERIFY(::GetClassInfo(GetCurrentModule(), className, &wc));
+            if (wc.lpfnWndProc != CWnd::StaticWindowProc)
             {
                 Subclass(wnd);
 
@@ -1032,7 +1031,7 @@ namespace Win32xx
         WNDCLASS wcTest{};
         BOOL done = FALSE;
 
-        if (::GetClassInfo(GetApp()->GetInstanceHandle(), wc.lpszClassName, &wcTest))
+        if (::GetClassInfo(GetCurrentModule(), wc.lpszClassName, &wcTest))
         {
             wc = wcTest;
             done = TRUE;
@@ -1040,7 +1039,7 @@ namespace Win32xx
         else
         {
             // Set defaults.
-            wc.hInstance    = GetApp()->GetInstanceHandle();
+            wc.hInstance    = GetCurrentModule();
             wc.lpfnWndProc  = CWnd::StaticWindowProc;
 
             // Register the WNDCLASS structure.
